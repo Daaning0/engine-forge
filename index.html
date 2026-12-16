@@ -118,7 +118,7 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
 .vis{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
 .engbox{flex:1.15 1 0;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 60%,#1f1a16 0%,#0d1014 70%)}
 .engbox canvas,.dynobox canvas{position:absolute;inset:0;width:100%;height:100%}
-.gauges{position:absolute;left:10px;top:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.gauges{position:absolute;left:10px;top:10px;z-index:1;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .gg{background:rgba(10,12,16,.78);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.15}
 .gg small{display:block;color:var(--dim);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:11px}
 .gg b{font-size:22px}
@@ -730,6 +730,15 @@ const LESSONS = [
 ];
 if (typeof module !== 'undefined') module.exports = { LESSONS };
 </script>
+<script>// Remember errors thrown while workshop3d.js loads, so the game can fall back to the 2D engine view.
+// (Opened from file://, the browser hides the error's filename, so check which script is running instead.)
+window.__w3dOnError = function (e) {
+  var cur = document.currentScript, re = /workshop3d\.js([?#]|$)/;
+  if ((cur && re.test(cur.src)) || re.test(e.filename || '')) window.__w3dLoadError = e.error || e.message || true;
+};
+window.addEventListener('error', window.__w3dOnError);
+</script>
+<script src="workshop3d.js"></script>
 <script>{
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -1186,8 +1195,47 @@ const shop = { ct: null, d: null, a: null, tab: 'block', dirty: true, rpm: 850, 
 const engView = makeEngineView($('#engcv')), dyno = makeDyno($('#dynocv'));
 const roE = new ResizeObserver(() => { engView.resize(); dyno.resize(); shop.dirty = true; }); roE.observe($('#engbox')); roE.observe($('#dynobox'));
 
+// ═══════════ 3D WORKSHOP VIEW (workshop3d.js) ═══════════
+// If workshop3d.js defines window.Workshop3D = { mount, update, tick }, it draws the engine in
+// #engbox instead of the 2D cutaway. If it is missing, incomplete, or throws (while loading, or
+// from any of those calls), the 2D view is used for the rest of the session.
+const w3 = { api: null, mounted: false, key: '', box: $('#engbox'), keep: [$('#engcv'), $('#gauges')] };
+{
+  window.removeEventListener('error', window.__w3dOnError);
+  const W = window.Workshop3D;
+  if (window.__w3dLoadError) console.warn('workshop3d.js threw while loading; using the 2D engine view.', window.__w3dLoadError);
+  else if (W && ['mount', 'update', 'tick'].every(k => typeof W[k] === 'function')) w3.api = W;
+  else if (W) console.warn('window.Workshop3D needs mount, update and tick functions; using the 2D engine view.');
+}
+function w3Keep() { for (const el of w3.keep) if (!el.isConnected) w3.box.appendChild(el); } // the game still needs #engcv and #gauges
+function w3Fail(err) {
+  if (!w3.api) return;
+  console.warn('Workshop3D threw; switching to the 2D engine view.', err);
+  w3.api = null; w3Keep();
+  for (const el of w3.box.children) if (!w3.keep.includes(el)) el.style.display = 'none';
+  w3.keep[0].style.display = ''; engView.resize(); shop.dirty = true;
+}
+function w3Call(fn, ...args) {
+  if (!w3.api) return;
+  try { const r = w3.api[fn](...args); if (r && typeof r.then === 'function') r.then(null, w3Fail); } catch (e) { w3Fail(e); }
+}
+// Called from recompute(). Mounts on the first visit to the workshop (so #engbox has a real size),
+// then hands over a copy of the design whenever it has changed.
+function w3Sync() {
+  if (!w3.api || !shop.d) return;
+  if (!w3.mounted) {
+    w3.mounted = true;
+    w3.keep[0].style.display = 'none';
+    w3Call('mount', w3.box);
+    if (!w3.api) return;
+    w3Keep();
+  }
+  const key = JSON.stringify(shop.d);
+  if (key !== w3.key) { w3.key = key; w3Call('update', JSON.parse(key)); }
+}
+
 function ctx4(ct) { return ct ? { duty: ct.duty, cruise: ct.cruise } : { duty: { rpm: shop.d ? shop.d.redline * 0.75 : 5000, load: 0.7, label: '75% of redline, 70% load' }, cruise: { kw: 16, rpm: 2500, kmh: 100 } }; }
-function recompute() { shop.a = F.analyze(shop.d, ctx4(shop.ct)); shop.dirty = true; renderReqs(); renderGauges(); if (shop.tab === 'specs') renderPane(); renderDelta(); checkLesson(); }
+function recompute() { shop.a = F.analyze(shop.d, ctx4(shop.ct)); shop.dirty = true; w3Sync(); renderReqs(); renderGauges(); if (shop.tab === 'specs') renderPane(); renderDelta(); checkLesson(); }
 // ── "what changed" readout: compares against the design before your latest tweak
 let deltaBase = null, deltaIdle = 0, deltaHideTm = 0;
 function noteChange() { const now = performance.now(); if (!deltaBase || now - deltaIdle > 1500) deltaBase = shop.a; deltaIdle = now; }
@@ -1511,9 +1559,9 @@ function loadDesignPicker() {
   $('#mb').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = save.designs[+b.dataset.i]; shop.d = sanitize(JSON.parse(JSON.stringify(x.d))); closeModal(); recompute(); renderPane(); storeSoon(); toast('Loaded "' + x.name + '". Anything you haven\'t researched was swapped out.'); });
 }
 
-// engine canvas: press and hold to rev
-const ec = $('#engcv');
-ec.addEventListener('pointerdown', e => { e.preventDefault(); if (shop.test) return; audio(); engineSound(true); shop.rev = true; });
+// engine view: press and hold to rev (on #engbox, so it works with the 2D canvas or the 3D view)
+const ec = $('#engbox');
+ec.addEventListener('pointerdown', e => { if (!w3.api) e.preventDefault(); if (shop.test) return; audio(); engineSound(true); shop.rev = true; });
 const unrev = () => { shop.rev = false; };
 ec.addEventListener('pointerup', unrev); ec.addEventListener('pointerleave', unrev); ec.addEventListener('pointercancel', unrev);
 
@@ -1560,7 +1608,8 @@ function frame(now) {
     shop.turboA += boostNow * 40 * dt + (a.d.aspiration === 'sc' ? shop.rpm / 600 * dt : 0);
     shop.shakeX *= 0.85; shop.shakeY *= 0.85;
     if (load > 0.8 && !shop.dead) { shop.shakeX = (Math.random() - 0.5) * 1.5; shop.shakeY = (Math.random() - 0.5) * 1.5; }
-    engView.draw(a.d, { theta: shop.theta, heat: shop.heat, running: shop.rpm > 100 && !shop.dead, turboA: shop.turboA, shakeX: shop.shakeX, shakeY: shop.shakeY, dims: !t && !(shop.lesson && shop.lesson.L.labels), labels: !!(shop.lesson && shop.lesson.L.labels) && !shop.rev && !t }, dt);
+    if (w3.api) w3Call('tick', shop.rpm, load);
+    else engView.draw(a.d, { theta: shop.theta, heat: shop.heat, running: shop.rpm > 100 && !shop.dead, turboA: shop.turboA, shakeX: shop.shakeX, shakeY: shop.shakeY, dims: !t && !(shop.lesson && shop.lesson.L.labels), labels: !!(shop.lesson && shop.lesson.L.labels) && !shop.rev && !t }, dt);
     if (t && t.kind === 'dyno') dyno.draw(a, shop.ct, shop.rpm, shop.rpm); else dyno.draw(a, shop.ct, 1e9, shop.rev ? shop.rpm : null);
     if (eng) {
       engineSoundSet(shop.dead ? 0 : shop.rpm, load, boostNow, a.cyl);
@@ -1574,8 +1623,7 @@ function frame(now) {
 }
 function boom() {
   bang(); engineSound(false);
-  const b = $('#engcv').getBoundingClientRect();
-  engView.explode(b.width / 2, b.height * 0.4);
+  if (!w3.api) { const b = $('#engcv').getBoundingClientRect(); engView.explode(b.width / 2, b.height * 0.4); }
   shop.shakeX = 14; shop.shakeY = 10;
 }
 requestAnimationFrame(frame);
