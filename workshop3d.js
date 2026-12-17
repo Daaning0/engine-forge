@@ -4,7 +4,8 @@
   const source = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
   const tau = 2 * Math.PI;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-  let view, design;
+  let view, design, selected = null, conditions = {}, pick = null;
+  const statusColors = { ok: 0x44efad, worn: 0xffad28, bad: 0xff424d };
 
   async function mount(element) {
     await new Promise((resolve, reject) => {
@@ -21,6 +22,16 @@
 
   window.Workshop3D = {
     mount,
+    highlight(id) {
+      if (selected === id) return;
+      selected = id;
+      if (view) view.refresh();
+    },
+    setCondition(states) {
+      conditions = { ...states };
+      if (view) view.refresh();
+    },
+    onPick(fn) { pick = fn; },
     update(d) { design = d; if (view) view.build(d); },
     tick(rpm, load) { if (view) view.frame(rpm, load); }
   };
@@ -34,17 +45,27 @@
     const camera = new T.PerspectiveCamera(39, 1, 0.06, 65);
     scene.background = new T.Color(0x263342);
     scene.fog = new T.Fog(0x263342, 7, 24);
-    scene.add(new T.HemisphereLight(0xe4f5ff, 0x9c8275, 1.65));
+    scene.add(new T.HemisphereLight(0xd1e5ff, 0x77685e, 1.16));
     function light(color, power, x, y, z) {
       const lamp = new T.DirectionalLight(color, power);
       lamp.position.set(x, y, z);
       scene.add(lamp);
+      return lamp;
     }
-    light(0xffeed5, 2.15, 4, 7, 3);
-    light(0x8edbff, 2.4, -3, 4, -5);
+    // Only the engine casts into this small shadow map. The room is a receiver.
+    const keyLight = light(0xffe6c1, 2.65, 4, 7, 3);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(512, 512);
+    Object.assign(keyLight.shadow.camera, { left:-4, right:4, top:4, bottom:-4, near:0.5, far:16 });
+    keyLight.shadow.camera.updateProjectionMatrix();
+    keyLight.shadow.normalBias = 0.018;
+    keyLight.shadow.bias = -0.0006;
+    light(0x62ebff, 3.2, -3, 4, -5);
 
     const steel = 0xaec1ce, chrome = 0xe2ebee, black = 0x17212b, gun = 0x435463;
-    const red = 0xcf3926, amber = 0xffb02e, brass = 0xd78e49, blue = 0x1688a2;
+    const red = 0xe55622, amber = 0xffb02e, brass = 0xd78e49, blue = 0x0a908f;
     const shapes = {
       box: new T.BoxGeometry(),
       drum: new T.CylinderGeometry(1, 1, 1, 16),
@@ -55,15 +76,24 @@
     const paint = new T.MeshPhongMaterial({ shininess: 24, specular: 0x242a31, flatShading: true });
     const liner = paint.clone();
     liner.side = T.DoubleSide;
-    const glow = new T.MeshBasicMaterial();
+    const finishes = {
+      paint, liner, lamp: new T.MeshBasicMaterial(),
+      metal: new T.MeshPhongMaterial({ specular: 0x9eb4c0, shininess: 42 }),
+      rubber: new T.MeshPhongMaterial({ specular: 0x090e12, shininess: 7 }),
+      enamel: new T.MeshPhongMaterial({ specular: 0x879da2, shininess: 64 }),
+      // A depth-independent inspection pass keeps buried components visible.
+      focus: new T.MeshBasicMaterial({ color: 0x70ffff, transparent: true, opacity: 0.57,
+        depthTest: false, depthWrite: false })
+    };
+    const metals = new Set([chrome, steel, brass]);
 
-    // Keep the transform hierarchy separate from the GPU batches. Even a V12
-    // uses one draw per primitive type, with no per-frame geometry creation.
+    // Batch each shape and finish together, independent of cylinder count.
     const room = new T.Group(), motor = new T.Group();
     const batches = new Map();
     function group(parent, x = 0, y = 0, z = 0) {
       const node = new T.Group();
       node.position.set(x, y, z);
+      node.partId = parent.partId;
       parent.add(node);
       return node;
     }
@@ -72,6 +102,9 @@
       node.scale.set(w, h, d);
       node.kind = kind;
       node.tint = color;
+      node.finish = kind === 'lamp' ? 'lamp' : kind === 'shell' ? 'liner'
+        : metals.has(color) ? 'metal' : color === black ? 'rubber'
+        : color === red || color === blue || node.partId === 'block' ? 'enamel' : 'paint';
       return node;
     }
     const box = (p, ...args) => part(p, 'box', ...args);
@@ -95,27 +128,43 @@
       root.updateMatrixWorld(true);
       if (dirty || fixed) {
         const lists = new Map();
+        function collect(node, finish) {
+          const id = node.kind + ':' + finish;
+          if (!lists.has(id)) lists.set(id, []);
+          lists.get(id).push(node);
+        }
         root.traverseVisible(node => {
           if (!node.kind) return;
-          if (!lists.has(node.kind)) lists.set(node.kind, []);
-          lists.get(node.kind).push(node);
+          collect(node, fixed && node.finish !== 'lamp' ? 'paint' : node.finish);
+          if (!fixed && selected && selected === node.partId) collect(node, 'focus');
         });
-        for (const [kind, nodes] of lists) {
-          const key = fixed ? 'room-' + kind : kind;
+        for (const [id, nodes] of lists) {
+          const [kind, finish] = id.split(':');
+          const key = fixed ? 'room-' + id : id;
           let mesh = batches.get(key);
           if (!mesh || mesh.instanceMatrix.count < nodes.length) {
             if (mesh) { scene.remove(mesh); mesh.dispose(); }
-            const material = kind === 'lamp' ? glow : kind === 'shell' ? liner : paint;
+            const material = finishes[finish];
             mesh = new T.InstancedMesh(shapes[kind] || shapes.box, material, 2 ** Math.ceil(Math.log2(nodes.length)));
             mesh.frustumCulled = false;
+            mesh.pickable = !fixed && finish !== 'focus';
+            mesh.castShadow = mesh.pickable;
+            mesh.receiveShadow = fixed && finish !== 'lamp';
+            mesh.renderOrder = finish === 'focus' ? 2 : 0;
             if (!fixed) mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
             batches.set(key, mesh);
             scene.add(mesh);
           }
           mesh.nodes = nodes;
           mesh.count = nodes.length;
-          nodes.forEach((node, i) => mesh.setColorAt(i, new T.Color(node.tint)));
-          mesh.instanceColor.needsUpdate = true;
+          if (finish !== 'focus') {
+            const color = new T.Color();
+            nodes.forEach((node, i) => {
+              const status = statusColors[conditions[node.partId]];
+              mesh.setColorAt(i, color.setHex(status || node.tint));
+            });
+            mesh.instanceColor.needsUpdate = true;
+          }
         }
         for (const [key, mesh] of batches) {
           if (!fixed && !key.startsWith('room-') && !lists.has(key)) {
@@ -134,7 +183,7 @@
     // Concrete expansion joints, painted safety lines, trusses and strip lights.
     const floor = -2.35;
     for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
-      box(room, (i + j) % 2 ? 0x667079 : 0x616c75, i * 3, floor - 0.08, j * 3, 2.98, 0.16, 2.98);
+      box(room, (i + j) % 2 ? 0x454f5c : 0x424c57, i * 3, floor - 0.08, j * 3, 2.98, 0.16, 2.98);
     }
     for (let i = 0; i < 4; i++) {
       const wall = group(room);
@@ -165,6 +214,32 @@
         else drum(bench, j % 2 ? amber : red, x, 2.5, -0.53, 0.09, 0.4);
       }
     }
+    // Ribbed roller doors, service columns, illuminated pegboards and tyre stacks.
+    for (let i = 0; i < 4; i++) {
+      const bay = group(room);
+      bay.rotation.y = i * tau / 4;
+      box(bay, black, 4, 0, -10.3, 6, 5.4, 0.12);
+      for (let j = 0; j < 18; j++)
+        box(bay, 0x304253, 4, floor + j * 0.28, -10.14, 5.6, 0.25, 0.1);
+      for (const x of [1, 7, -7]) {
+        box(bay, 0x192638, x, 0.8, -9.9, 0.45, 6.3, 0.5);
+        part(bay, 'lamp', 0x9affef, x, 1.6, -9.63, 0.09, 3.5, 0.04);
+        for (let j = 0; j < 5; j++)
+          box(bay, amber, x, floor + 0.23 + j * 0.34, -9.61, 0.45, 0.14, 0.06).rotation.z = 0.42;
+      }
+      for (let j = 0; j < 4; j++) {
+        const tyre = part(bay, 'ring', black, -7, floor + 0.22 + j * 0.42, -7, 0.62, 0.62, 0.52);
+        tyre.rotation.x = Math.PI / 2;
+      }
+      for (let j = 0; j < 9; j++) {
+        const x = -3.7 + j * 0.19;
+        drum(bay, steel, x, floor + 1.72, -8, 0.075, 0.29);
+        drum(bay, j % 2 ? blue : red, x, floor + 1.9, -8, 0.07, 0.08);
+      }
+      box(bay, 0x17222e, -3, floor + 4.13, -8.5, 6.2, 0.19, 0.62);
+      part(bay, 'lamp', 0xffd587, -3, floor + 4, -8.22, 6, 0.08, 0.09);
+      box(bay, 0x29333c, -3, floor + 0.012, -8, 6.6, 0.02, 2.1);
+    }
     box(room, black, 0, 6, 0, 23, 0.2, 23);
     // Rolling stand and contact shadow.
     drum(room, 0x37434c, 0, floor + 0.008, 0, 1.48, 0.01).scale.z = 1.08;
@@ -184,6 +259,7 @@
     let cut = false, angle = 0, last = 0, size = 1, targetSize = 1;
     // Replace only changed assemblies. Keep at most one outgoing copy per
     // slot when the user scrubs a dimension slider or taps choices rapidly.
+    const assemblyIds = { case: 'block', drive: 'crank', heads: 'cam', cooling: 'radiator' };
     function install(name, key, direction, make) {
       const old = slots.get(name);
       if (old && old.key === key) return;
@@ -197,6 +273,7 @@
         retiring.push(old);
       }
       const root = group(motor);
+      root.partId = assemblyIds[name] || name;
       const assembly = { name, key, root, direction, progress: moving ? old.progress : old ? 0 : 1, covers: [], shells: [], motion: [] };
       make(assembly);
       slots.set(name, assembly);
@@ -249,6 +326,7 @@
         a.motion.push(theta => { shaft.rotation.x = theta; });
         for (const side of [-1, 1]) {
           const x = side * (half + 0.12);
+          if (side < 0) drum(shaft, black, -half, 0, 0, base, 0.06, 'x').partId = 'seals';
           drum(shaft, black, x, 0, 0, base * 0.93, 0.21, 'x');
           drum(shaft, steel, x, 0, 0, base * 0.7, 0.23, 'x');
           drum(shaft, gun, x, 0, 0, base * 0.5, 0.24, 'x');
@@ -262,7 +340,7 @@
           const crank = group(shaft, bank.position.x);
           crank.rotation.x = phase;
           const span = banks === 1 ? Math.min(pitch, 0.52) : stagger * 2;
-          drum(crank, brass, 0, radius, 0, 0.075, span * 0.66, 'x');
+          drum(crank, brass, 0, radius, 0, 0.075, span * 0.66, 'x').partId = 'bearings';
           for (const side of [-1, 1]) {
             box(crank, metal, side * span * 0.32, radius * 0.28, 0, 0.065, 1.65 * radius, 0.15);
             drum(crank, metal, side * span * 0.32, -radius * 0.4, 0, 0.13, 0.07, 'x');
@@ -270,11 +348,13 @@
             drum(crank, steel, side * (gap + span * 0.32) / 2, 0, 0, 0.087, gap - span * 0.32 + 0.02, 'x');
           }
           const piston = group(bank), link = group(bank);
+          piston.partId = 'pistons';
+          link.partId = 'rods';
           drum(piston, d.pistons === 'forged' ? chrome : steel, 0, 0.035, 0, bore * 0.48, 0.31);
           for (const y of [0.08, 0.135]) drum(piston, black, 0, y, 0, bore * 0.49, 0.026);
           drum(piston, brass, 0, 0, 0, 0.047, bore, 'z');
           box(link, { cast: steel, forged: chrome, ti: brass }[d.rods], 0, rod / 2, 0, 0.08, rod, 0.12);
-          drum(link, chrome, 0, 0, 0, 0.115, 0.11, 'x');
+          drum(link, chrome, 0, 0, 0, 0.115, 0.11, 'x').partId = 'bearings';
           // Resolve the crank throw in bank coordinates. Rod length stays fixed.
           a.motion.push(theta => {
             const t = theta + phase - bank.rotation.x;
@@ -292,8 +372,9 @@
         const shell = drum(barrel, gun, 0, 0, 0, bore / 2 + 0.05, height, 'y', 'shell');
         shell.visible = cut;
         a.shells.push(shell);
-        box(bank, material, 0, deck + 0.07, 0, pitch, 0.16, pitch);
-        box(bank, black, 0, deck + 0.16, 0, pitch, 0.04, pitch);
+        box(bank, material, 0, deck + 0.07, 0, pitch, 0.16, pitch).partId = 'head';
+        box(bank, gun, 0, deck - 0.03, 0, pitch, 0.045, pitch).partId = 'gasket';
+        box(bank, black, 0, deck + 0.16, 0, pitch, 0.04, pitch).partId = 'seals';
         for (const s of [-1, 1]) {
           drum(bank, brass, 0, deck + 0.055, s * pitch * 0.51, 0.09, 0.17, 'z');
           for (const x of [-1, 1])
@@ -302,6 +383,7 @@
       }));
       install('cooling', geometry + d.cooling, -1, a => {
         if (d.cooling === 'air') {
+          a.root.partId = 'cylinders';
           cylinders(a, bank => {
             const fins = cover(a, bank);
             for (let y = base + 0.06; y < deck; y += 0.125)
@@ -312,7 +394,8 @@
           box(a.root, black, x, 0.28, 0, 0.14, 1.25, 1.6);
           for (let i = -6; i <= 6; i++) box(a.root, gun, x, 0.28, i * 0.115, 0.16, 1.12, 0.045);
           pipe(a.root, black, 0.074, [x, 0.8, 0.63], [x, top * 0.84, 0.63], [-half, top * 0.84, banks === 1 ? 0 : reach * 0.8]);
-          drum(a.root, chrome, x, 0.94, 0.63, 0.088, 0.08);
+          drum(a.root, chrome, x, 0.94, 0.63, 0.088, 0.08).partId = 'thermostat';
+          drum(a.root, blue, half, base * 0.75, width * 0.37, 0.14, 0.19, 'x').partId = 'waterpump';
         }
       });
       install('heads', geometry + d.valvetrain, 0, a => cylinders(a, bank => {
@@ -327,8 +410,34 @@
         }
         drum(bank, amber, 0, deck + 0.24, 0, 0.06, 0.18, 'y', 'hex');
       }));
+      install('service', geometry + d.induction, -1, a => {
+        const inlet = group(a.root);
+        inlet.partId = 'intake';
+        const z = -reach - 0.14;
+        pipe(inlet, black, 0.108, [-half, 0.28, z], [0, 0.28, z], [0, flat ? 0 : top * 0.8, -reach * 0.72]);
+        if (d.induction !== 'carb') box(inlet, blue, -half * 0.66, 0.39, z, 0.19, 0.16, 0.19).partId = 'sensors';
+        cylinders(a, bank => {
+          const cap = pitch * 0.39;
+          const plug = group(bank, -pitch * 0.24, deck + 0.22, cap);
+          plug.partId = 'ignition';
+          drum(plug, chrome, 0, 0, 0, 0.047, 0.22);
+          drum(plug, red, 0, 0.15, 0, 0.062, 0.16);
+          if (d.induction !== 'carb') box(plug, gun, 0, 0.23, 0, 0.135, 0.09, 0.15);
+          const fuel = group(bank, 0, deck + 0.17, -cap);
+          fuel.partId = 'fuel';
+          const carb = d.induction === 'carb';
+          drum(fuel, brass, 0, 0.09, 0, carb ? 0.114 : 0.056, 0.28);
+          drum(fuel, black, 0, 0.26, 0, carb ? 0.14 : 0.069, 0.07);
+          const exhaust = cover(a, bank);
+          exhaust.partId = 'exhaust';
+          pipe(exhaust, brass, 0.065, [0, deck + 0.05, cap], [0, deck + 0.05, cap + 0.32],
+            [pitch * 0.27, deck - 0.2, cap + 0.37], [pitch * 0.27, base, cap + 0.37]);
+          drum(exhaust, gun, 0, base, cap + 0.37, 0.089, pitch, 'x');
+        });
+      });
       install('intake', geometry + d.aspiration + (d.aspiration === 'turbo' ? d.turbo : ''), 0, a => {
         if (d.aspiration === 'turbo') {
+          a.root.partId = 'turbo';
           const r = { s: 0.19, m: 0.25, l: 0.33 }[d.turbo];
           const x = half * 0.55, y = top * 0.61, z = reach + r + 0.16;
           pipe(a.root, brass, 0.088, [x, y, z], [x, y, reach * 0.65], [x, flat ? 0 : top - 0.35, reach * 0.77]);
@@ -342,6 +451,7 @@
           drum(rotor, amber, 0, 0, 0, r * 0.2, 0.09, 'z', 'hex');
           a.motion.push(theta => { rotor.rotation.z = theta * 5; });
         } else if (d.aspiration === 'sc') {
+          a.root.partId = 'supercharger';
           box(a.root, gun, 0, top + 0.09, 0, length * 0.74, flat ? 0.7 : 0.29, 0.58);
           for (const z of [-0.17, 0.17])
             drum(a.root, steel, 0, top + 0.25, z, 0.19, length * 0.85, 'x');
@@ -373,13 +483,35 @@
       const [a, b] = pointers.values();
       return Math.hypot(a.x - b.x, a.y - b.y);
     }
+    // Raycast only on taps. Instance bounds change as the crank turns or parts swap.
+    const ray = new T.Raycaster();
+    let tap;
+    function inspect(e) {
+      const rect = canvas.getBoundingClientRect();
+      ray.setFromCamera({
+        x: (e.clientX - rect.left) * 2 / rect.width - 1,
+        y: 1 - (e.clientY - rect.top) * 2 / rect.height
+      }, camera);
+      const hits = [];
+      for (const mesh of batches.values()) {
+        if (!mesh.pickable || !mesh.count) continue;
+        mesh.boundingSphere = null;
+        ray.intersectObject(mesh, false, hits);
+      }
+      for (const hit of hits) {
+        const id = hit.object.nodes[hit.instanceId].partId;
+        if (id) { pick(id); return; }
+      }
+    }
     canvas.onpointerdown = e => {
+      tap = !pointers.size && pick ? { x:e.clientX, y:e.clientY, callback:pick } : null;
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     };
     canvas.onpointermove = e => {
       const point = pointers.get(e.pointerId);
       if (!point) return;
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 7) tap = null;
       const before = pointers.size === 2 ? distance() : 0;
       if (pointers.size === 1) {
         yaw -= (e.clientX - point.x) * 0.009;
@@ -389,28 +521,48 @@
       point.y = e.clientY;
       if (before) zoom = clamp(zoom * distance() / before, 0.67, 2.5);
     };
-    canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+    canvas.onpointerup = e => {
+      if (tap && tap.callback === pick && pointers.has(e.pointerId)) inspect(e);
+      tap = null;
+      pointers.delete(e.pointerId);
+    };
+    canvas.onpointercancel = canvas.onlostpointercapture = e => {
+      tap = null;
+      pointers.delete(e.pointerId);
+    };
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
       zoom = clamp(zoom * Math.exp(-0.0014 * e.deltaY * (e.deltaMode ? 16 : 1)), 0.67, 2.5);
     }, { passive: false });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const label = document.createElement('output');
+    label.className = 'inspection-label';
+    function refresh() {
+      dirty = true;
+      label.hidden = !selected;
+      if (!selected) return;
+      finishes.focus.opacity = 0.57;
+      const status = conditions[selected];
+      label.dataset.condition = status || '';
+      const name = { waterpump: 'Water pump', cam: 'Camshaft', gasket: 'Head gasket' }[selected] || selected;
+      label.textContent = name + (status ? ' · ' + status : '');
+    }
+    refresh();
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.textContent = 'Cutaway';
-    toggle.style.cssText = 'position:absolute;right:10px;bottom:10px;z-index:2;min-height:44px;padding:0 15px;border-radius:8px;font-weight:700;background:#14202deb;color:#eff8ff;border:1px solid #8495a5;touch-action:manipulation';
+    toggle.className = 'cutaway';
     toggle.setAttribute('aria-pressed', 'false');
     toggle.onclick = () => {
       cut = !cut;
       toggle.setAttribute('aria-pressed', String(cut));
-      toggle.style.background = cut ? '#ffc052' : '#14202deb';
-      toggle.style.color = cut ? '#161c24' : '#eff8ff';
       for (const a of [...slots.values(), ...retiring]) {
         for (const node of a.covers) node.visible = !cut;
         for (const shell of a.shells) shell.visible = cut;
       }
       dirty = true;
     };
-    host.append(canvas, toggle);
+    host.append(canvas, toggle, label);
 
     let width, height;
     const stand = group(motor);
@@ -467,8 +619,9 @@
       }
       batch(motor, false);
       dirty = false;
+      if (selected && !reduceMotion.matches) finishes.focus.opacity = 0.53 + 0.16 * Math.sin(now * 0.006);
       renderer.render(scene, camera);
     }
-    return { build, frame };
+    return { build, frame, refresh };
   }
 })();
