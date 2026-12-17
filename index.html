@@ -26,6 +26,186 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
 </head>
 <body>
 
+<!-- ─────────── CAMPAIGN AND HOME ─────────── -->
+<style>
+/* home: mode select */
+.home{overflow-y:auto;display:block;background:radial-gradient(ellipse at 70% 30%,#2a1a0e 0%,#0d1014 60%)}
+.home-inner{max-width:980px;margin:0 auto;padding:max(24px,6vh) 16px 48px}
+.home-title{font-size:clamp(48px,8vw,84px);text-transform:uppercase;margin-top:18px}
+.home-title span{color:var(--or);text-shadow:0 0 30px rgba(255,122,26,.45)}
+.home-sub{color:#c9d0db;font-size:18px;margin:8px 0 22px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.mode-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:var(--p2);border:1px solid var(--line)}
+.mode-card h2{font-size:34px;text-transform:uppercase}
+.mode-card p{margin:0;color:#c3cad6}
+.mode-campaign{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
+.mode-save{font-size:14px;color:var(--dim)!important;flex:1}
+.mode-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mode-actions button{min-height:52px;padding:0 20px}
+/* campaign hub */
+.camp-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--p1);flex-wrap:wrap}
+.camp-name{display:flex;flex-direction:column;line-height:1.1}
+.camp-name b{font-family:var(--head);font-size:22px}
+.camp-name small{color:var(--dim);font-size:13px}
+.camp-day{font-size:16px}
+.camp-endday{min-height:44px;padding:0 16px}
+.camp-tabs{background:var(--p1)}
+.camp-tabs .count{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--or);color:#1d0c00;font-size:13px;line-height:20px;text-align:center}
+.camp-body{flex:1;min-height:0;overflow-y:auto;background:var(--p3)}
+.camp-wrap{max-width:1240px;margin:0 auto;padding:6px 14px 60px}
+.camp-wrap .sect{margin:16px 0 10px}
+.empty{color:var(--dim)}
+.dim{color:var(--dim)}
+.center{text-align:center}
+.badge{display:inline-block;padding:0 8px;border-radius:99px;background:var(--p3);border:1px solid var(--line);font-size:12px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:var(--dim);vertical-align:1px}
+.badge-new{background:#3a2413;border-color:var(--or);color:#ffd2ac}
+.stars{color:#3b4352;letter-spacing:1px}.stars .is-on{color:var(--gold)}
+/* inbox */
+.mail-layout{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.mail-list{display:flex;flex-direction:column;gap:4px}
+.mail-row{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;padding:8px 12px;min-height:56px;background:var(--p2);border-radius:10px}
+.mail-row.is-unread{border-color:#4a5568}.mail-row.is-unread .mail-subject,.mail-row.is-unread .mail-from{font-weight:600;color:#fff}
+.mail-row.is-unread .mail-from::before{content:"● ";color:var(--or)}
+.mail-row.is-open{border-color:var(--or);background:#2a1f17}
+.mail-from{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail-day{font-size:12px;color:var(--dim)}
+.mail-subject{grid-column:1/-1;font-size:15px}
+.mail-view{background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mail-empty{color:var(--dim)}
+.mail-close{display:none;margin-bottom:8px;min-height:38px}
+.mail-head b{display:block;font-family:var(--head);font-size:26px;line-height:1.1}
+.mail-head small{color:var(--dim)}
+.mail-body{margin:10px 0;line-height:1.55}
+@media (max-width:899px){
+  .mail-layout{grid-template-columns:1fr}
+  .mail-layout.has-open .mail-list{display:none}
+  .mail-layout:not(.has-open) .mail-view{display:none}
+  .mail-close{display:inline-flex;align-items:center}
+}
+/* job cards */
+.job-card{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--p1);border:1px solid var(--line)}
+.job-kind{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--orl);font-weight:600}
+.job-title{font-family:var(--head);font-weight:700;font-size:24px;line-height:1.1}
+.job-from{color:var(--dim);font-size:14px}
+.job-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0;color:#c3cad6}
+.job-meta .pay{color:var(--ok)}
+.job-reqs{margin:6px 0;padding-left:20px;font-size:14px}
+.job-reqs .is-bonus{color:var(--gold);list-style:none;margin-left:-16px}
+.job-note{font-size:14px;color:#aab3c2;margin:6px 0}
+.job-warn{font-size:14px;color:#ffcfa6;background:#2a1a10;border:1px solid #6b3a17;border-radius:8px;padding:6px 10px;margin:6px 0}
+.job-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.job-expire{font-size:13px;color:var(--dim)}
+.job-closed{color:var(--dim)}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.job-tile{padding:12px 14px;border-radius:12px;background:var(--p2);border:1px solid var(--line);display:flex;flex-direction:column}
+.job-tile .job-actions{margin-top:auto;padding-top:8px}
+.job-tile.is-late{border-color:#7a2f2b}
+.hist{display:flex;flex-direction:column;gap:4px}
+.hist-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:10px;background:var(--p2);font-size:14px}
+.hist-lost{color:var(--bad)}
+/* calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-head{font-size:12px;color:var(--dim);text-align:center;text-transform:uppercase;letter-spacing:1px}
+.cal-day{min-height:86px;padding:4px 6px;border-radius:8px;background:var(--p2);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.cal-day.is-today{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
+.cal-day.is-past{opacity:.45}
+.cal-num{font-family:var(--head);font-weight:700;font-size:18px;line-height:1}
+.cal-ev{font-size:11.5px;line-height:1.25;padding:2px 5px;border-radius:5px;background:var(--p3);overflow-wrap:anywhere}
+.ev-due{background:#3a2413;color:#ffd2ac}
+.ev-late{background:#3a1715;color:#ffaaa4}
+.ev-part{background:#132235;color:#9fd9ff}
+.ev-offer{background:#24262c;color:var(--dim)}
+/* parts and stock */
+.job-pick{margin-bottom:8px}
+.shop-for{font-size:14px;color:#c3cad6;margin:4px 0}
+.shop-cats{margin:8px 0}
+.part-row,.inv-row,.slot-row,.insp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:10px;background:var(--p2);border:1px solid var(--line)}
+.part-name{flex:1 1 220px;display:flex;flex-direction:column}
+.part-name b{font-weight:600}
+.part-name small{font-size:13px;color:var(--dim)}
+.part-name small.is-missing{color:var(--bad);font-weight:600}
+.brand-btns{display:flex;flex-wrap:wrap;gap:6px}
+.brand-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:118px;padding:4px 10px;line-height:1.2;text-align:left;background:var(--p3)}
+.brand-btn span{font-size:12px;color:var(--dim)}
+.brand-btn b{font-family:var(--head);font-size:18px;color:var(--ok)}
+.brand-btn small{font-size:11.5px;color:var(--dim)}
+.brand-btn.is-locked b{color:var(--dim)}
+.inv-list{display:flex;flex-direction:column}
+.up-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.up-card{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--p2);border:1px solid var(--line)}
+.up-card h3{font-size:22px}
+.up-card p{margin:0;font-size:14px;color:#c3cad6;flex:1}
+.up-card.is-owned{border-color:#2f5a42;background:#132019}
+.up-card.is-owned .up-buy b{color:var(--ok)}
+.lock{font-size:14px;color:var(--dim)}
+/* campaign workshop */
+.wclock{flex:none;font-family:var(--head);font-weight:700;font-size:15px;background:var(--p2);padding:0 10px}
+.rq.unknown i{color:var(--dim)}.rq.unknown .v{color:var(--dim)}
+.rq.stale{color:var(--gold);font-size:13px}
+.job-letter{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.job-letter .mail-head b{font-size:20px}
+.job-letter .mail-body{font-size:14.5px;margin:6px 0 0}
+.insp-area{font-size:17px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);margin:14px 0 2px}
+.insp-res{font-size:14px;margin-top:2px}
+.insp-res small{color:var(--dim)}
+.res-ok{color:#a8e8c0}.res-clue{color:var(--gold)}.res-bad{color:#ff9d97;font-weight:600}
+.insp-row.is-flash{border-color:var(--cy);box-shadow:0 0 0 2px var(--cy)}
+.fit-btn{min-height:40px;font-size:14px;text-align:left}
+.drive-list{margin:6px 0;padding-left:20px}.drive-list li{margin:4px 0}
+.drive-ok{color:var(--ok);font-weight:600}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.stand-empty{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--dim);font-size:16px;background:radial-gradient(ellipse at 50% 60%,#1f1a16 0%,#0d1014 70%)}
+.stand-empty b{display:block;font-family:var(--head);font-size:26px;color:var(--ink)}
+@media (max-width:899px){.camp-name small{display:none}.camp-day{font-size:14px}.wclock{font-size:13px}}
+/* phones: the campaign bar has more buttons, so the title takes its own row */
+@media (max-width:560px){.is-campaign .wtop{flex-wrap:wrap}.is-campaign .wtop .ttl{flex:1 1 calc(100% - 60px)}.is-campaign .wtop .sp{display:none}.wclock-money{display:none}}
+</style>
+<!-- ─────────── HOME: pick a mode ─────────── -->
+<section id="home" class="screen home">
+  <div class="home-inner">
+    <div class="logo home-logo"><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="11" rx="2" fill="#ff7a1a"/><rect x="8" y="6" width="16" height="1.6" fill="#0d1014"/><path d="M16 12 L13 23" stroke="#ffb070" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="25" r="5" fill="none" stroke="#ff7a1a" stroke-width="2.6"/><circle cx="13" cy="23" r="1.8" fill="#ffb070"/></svg>Engine Forge</div>
+    <h1 class="home-title">Engine <span>Forge</span></h1>
+    <p class="home-sub">Pick a mode. Each one keeps its own save.</p>
+    <div class="mode-grid">
+      <div class="mode-card mode-campaign">
+        <h2>Campaign</h2>
+        <p>Run a small engine repair shop. Jobs arrive by email: diagnose faults, order parts, beat the deadline, and grow from a back-street garage into a race engine builder.</p>
+        <p class="mode-save" id="hcampsave"></p>
+        <div class="mode-actions"><button class="pri" id="hcont">Start campaign</button><button id="hnew" hidden>New campaign</button></div>
+      </div>
+      <div class="mode-card mode-sandbox">
+        <h2>Sandbox</h2>
+        <p>Free engine design: Engine School, contracts, research and free build. Everything you had before is here.</p>
+        <p class="mode-save" id="hsandsave"></p>
+        <div class="mode-actions"><button class="pri" id="hsand">Open Sandbox</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── CAMPAIGN HUB ─────────── -->
+<section id="camp" class="screen camp" hidden>
+  <div class="camp-bar">
+    <button class="ib" id="cback" aria-label="Back to mode select">←</button>
+    <div class="camp-name"><b>Halden Street Garage</b><small id="clevel"></small></div>
+    <div class="sp"></div>
+    <span class="chip camp-day" id="cday"></span>
+    <span class="chip money">$<b id="cmoney">0</b></span>
+    <span class="chip">Rep <b id="crep">0</b></span>
+    <button class="ib" id="csound" aria-label="Sound on or off">♪</button>
+    <button class="pri camp-endday" id="cend">End day</button>
+  </div>
+  <div class="tabs camp-tabs" role="tablist" id="ctabs">
+    <button data-c="inbox" aria-selected="true">Inbox</button>
+    <button data-c="jobs" aria-selected="false">Jobs</button>
+    <button data-c="calendar" aria-selected="false">Calendar</button>
+    <button data-c="parts" aria-selected="false">Parts shop</button>
+    <button data-c="stock" aria-selected="false">Stock</button>
+    <button data-c="upgrades" aria-selected="false">Upgrades</button>
+  </div>
+  <div class="camp-body" id="cbody"></div>
+</section>
+
 <!-- ─────────── OFFICE ─────────── -->
 <style>
 #office{overflow-y:auto;display:block}
@@ -76,8 +256,9 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
 .ls.nx{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}.ls.nx .ln{background:var(--cy);color:#04131b;border:0}
 .foot{color:var(--dim);font-size:14px;margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
 </style>
-<section id="office" class="screen">
+<section id="office" class="screen" hidden>
   <div class="obar">
+    <button class="ib" id="ohome" aria-label="Back to mode select">←</button>
     <div class="logo"><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="11" rx="2" fill="#ff7a1a"/><rect x="8" y="6" width="16" height="1.6" fill="#0d1014"/><path d="M16 12 L13 23" stroke="#ffb070" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="25" r="5" fill="none" stroke="#ff7a1a" stroke-width="2.6"/><circle cx="13" cy="23" r="1.8" fill="#ffb070"/></svg>Engine Forge</div>
     <div class="sp"></div>
     <span class="chip money">$<b id="omoney">0</b></span>
@@ -211,14 +392,17 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
     <button class="ib" id="wback" aria-label="Back to the office">←</button>
     <div class="ttl"><small id="wclient"></small><b id="wtitle"></b></div>
     <div class="sp"></div>
+    <button class="wclock" id="wclock" hidden></button>
     <button class="ib" id="wsound" aria-label="Sound on or off">♪</button>
     <button class="wbtn" id="bdyno">Dyno</button>
     <button class="wbtn" id="bstress">Stress test</button>
+    <button class="wbtn" id="bdrive" hidden>Test drive</button>
     <button class="wbtn pri" id="bdeliver">Deliver</button>
+    <button class="wbtn pri" id="bhand" hidden>Hand back</button>
   </div>
   <div class="wmain">
     <div class="vis">
-      <div class="engbox" id="engbox"><canvas id="engcv" aria-label="Engine cutaway"></canvas><div class="gauges" id="gauges"></div></div>
+      <div class="engbox" id="engbox"><canvas id="engcv" aria-label="Engine cutaway"></canvas><div class="gauges" id="gauges"></div><div class="stand-empty" id="engempty" hidden><div><b>Empty engine stand</b>Fit a short block to start the build.</div></div></div>
       <div class="dynobox" id="dynobox"><canvas id="dynocv" aria-label="Dyno chart of torque and power against RPM"></canvas></div>
     </div>
     <div class="side">
@@ -730,6 +914,817 @@ const LESSONS = [
 ];
 if (typeof module !== 'undefined') module.exports = { LESSONS };
 </script>
+<script>// Engine Forge campaign: data and rules for running a repair shop. Pure functions only (no DOM),
+// so it can be tested outside the browser. Every performance check goes through FORGE.analyze.
+const CAMPAIGN = (() => {
+  const F = FORGE, L = F.LAYOUTS;
+  const clamp = F.clamp;
+  const copy = o => JSON.parse(JSON.stringify(o));
+  const BASE = { layout: 'I4', bore: 86, stroke: 86, block: 'iron', crank: 'cast', rods: 'cast', pistons: 'cast', valvetrain: 'sohc', vvt: false, cam: 25, cr: 9.5,
+    induction: 'port', aspiration: 'na', turbo: 'm', boost: 0.6, intercooler: false, fuel: '87', cooling: 'liquid', redline: 6000, exhaust: 'stock' };
+  const eng = (o) => Object.assign({}, BASE, o);
+
+  // ── how an engine is used (for lifespan) and cruising (for economy)
+  const USE = {
+    mower: { duty: { rpm: 3200, load: 0.9, label: 'Mowing: 3,200 rpm, 90% load' }, cruise: { kw: 3, rpm: 3200, kmh: 10 } },
+    commute: { duty: { rpm: 3000, load: 0.5, label: 'Daily driving: 3,000 rpm, 50% load' }, cruise: { kw: 14, rpm: 2500, kmh: 100 } },
+    work: { duty: { rpm: 2800, load: 0.75, label: 'Work and towing: 2,800 rpm, 75% load' }, cruise: { kw: 30, rpm: 2200, kmh: 100 } },
+    spirited: { duty: { rpm: 4500, load: 0.65, label: 'Spirited driving: 4,500 rpm, 65% load' }, cruise: { kw: 16, rpm: 2600, kmh: 100 } },
+    track: { duty: { rpm: 6000, load: 0.8, label: 'Track days: 6,000 rpm, 80% load' }, cruise: { kw: 18, rpm: 2800, kmh: 100 } },
+    race: { duty: { rpm: 8000, load: 0.95, label: 'Endurance racing: 8,000 rpm, 95% load' }, cruise: { kw: 150, rpm: 7000, kmh: 220 } }
+  };
+
+  // ── customer engines
+  const FAMILIES = {
+    mower: { name: 'Push mower single', d: eng({ layout: 'I1', bore: 64, stroke: 54, valvetrain: 'ohv', induction: 'carb', cooling: 'air', cr: 8.5, cam: 15, redline: 3600 }) },
+    k13: { name: '1.3 L hatchback four', d: eng({ bore: 74, stroke: 76, valvetrain: 'sohc', induction: 'carb', cr: 9, cam: 20, redline: 6000 }) },
+    van23: { name: '2.3 L van four', d: eng({ bore: 89, stroke: 92, induction: 'port', cr: 9.6, cam: 18, redline: 5500 }) },
+    sedan16: { name: '1.6 L sedan four', d: eng({ bore: 79, stroke: 81.5, cr: 9.5, cam: 25, redline: 6200 }) },
+    boxer16: { name: '1.6 L air-cooled flat four', d: eng({ layout: 'F4', bore: 85.5, stroke: 69, valvetrain: 'ohv', induction: 'carb', cooling: 'air', cr: 7.3, cam: 15, redline: 4200 }) },
+    v8classic: { name: '5.7 L classic V8', d: eng({ layout: 'V8', bore: 101.6, stroke: 88.4, valvetrain: 'ohv', induction: 'carb', cr: 9.5, cam: 40, redline: 5200 }) },
+    hatch20: { name: '2.0 L sport hatch four', d: eng({ bore: 86, stroke: 86, block: 'alu', valvetrain: 'dohc', cr: 10, cam: 40, redline: 7000 }) },
+    turbo20: { name: '2.0 L turbo four', d: eng({ bore: 86, stroke: 86, block: 'alu', valvetrain: 'dohc', pistons: 'forged', cr: 9, cam: 35, redline: 6800, aspiration: 'turbo', turbo: 'm', boost: 0.8, intercooler: true }) },
+    pickup50: { name: '5.0 L pickup V8', d: eng({ layout: 'V8', bore: 96, stroke: 86, valvetrain: 'ohv', cr: 9.5, cam: 25, redline: 5600 }) },
+    i6: { name: '3.0 L inline six', d: eng({ layout: 'I6', bore: 84, stroke: 90, block: 'alu', valvetrain: 'dohc', vvt: true, cr: 10.8, cam: 35, redline: 6800 }) },
+    racev6: { name: 'Halcyon 3.0 L race V6', d: eng({ layout: 'V6', bore: 86, stroke: 86, block: 'alu', valvetrain: 'dohc', crank: 'billet', rods: 'ti', pistons: 'forged', cr: 12, cam: 70, redline: 8600, exhaust: 'race', induction: 'di' }) }
+  };
+
+  // ── parts brands. `level` is the reputation level that unlocks them.
+  const BRANDS = {
+    valu: { name: 'Valuline', level: 0, ship: 3, mult: 0.75, blurb: 'Cheap, slow to arrive' },
+    oem: { name: 'OEM Direct', level: 0, ship: 2, mult: 1, blurb: 'Factory parts' },
+    apex: { name: 'Apex Performance', level: 2, ship: 2, mult: 1, blurb: 'Street performance' },
+    forge: { name: 'Forge Motorsport', level: 4, ship: 3, mult: 1, blurb: 'Race parts, made to order' }
+  };
+  const EXPRESS = p => Math.max(15, Math.round(p * 0.25)); // next-day delivery surcharge
+
+  // ── engine stand slots. Repair parts fix faults; slot parts change the design.
+  const SLOTS = [
+    { id: 'block', name: 'Short block', part: 'block', custom: true },
+    { id: 'crank', name: 'Crankshaft', part: 'crank', bottom: true },
+    { id: 'rods', name: 'Connecting rods', part: 'rods', bottom: true },
+    { id: 'pistons', name: 'Pistons and rings', part: 'pistons', bottom: true },
+    { id: 'head', name: 'Cylinder heads', part: 'head', custom: true },
+    { id: 'cam', name: 'Camshaft', part: 'cam' },
+    { id: 'vvt', name: 'Variable valve timing', part: 'cam', optional: true },
+    { id: 'induction', name: 'Fuel system', part: 'fuel' },
+    { id: 'boost', name: 'Turbo or supercharger', part: 'turbo', optional: true },
+    { id: 'intercooler', name: 'Intercooler', part: 'intercooler', optional: true },
+    { id: 'exhaust', name: 'Exhaust', part: 'exhaust' }
+  ];
+  const SLOT_FIELDS = { crank: ['crank'], rods: ['rods'], pistons: ['pistons'], head: ['valvetrain'], cam: ['cam'], vvt: ['vvt'], induction: ['induction'],
+    boost: ['aspiration', 'turbo', 'boost'], intercooler: ['intercooler'], exhaust: ['exhaust'] };
+
+  const info = d => ({ cyl: L[d.layout].cyl, banks: L[d.layout].banks, dispL: Math.PI / 4 * d.bore * d.bore * d.stroke * L[d.layout].cyl / 1e6 });
+  const carb = d => d.induction === 'carb', liquid = d => d.cooling === 'liquid', boosted = d => d.aspiration !== 'na';
+  // small engines can be lifted by hand; anything bigger needs the engine hoist for bottom-end work
+  const needsHoist = d => info(d).dispL >= 0.8;
+
+  // ── parts catalog. price(d) is the OEM price for this engine; brands scale it.
+  // fix: faults this part cures. apply(d, e): what it changes on the design (e = engine state).
+  const P = (o) => Object.assign({ brands: ['oem'], h: 1, fits: () => true }, o);
+  const per = (base, c, b) => d => { const i = info(d); return base + (c || 0) * i.cyl + (b || 0) * i.banks; };
+  const PARTS = {
+    // repair parts
+    plugs: P({ name: 'Spark plug set', cat: 'repair', price: per(4, 4), h: 0.5, brands: ['valu', 'oem'], fix: ['plug'], part3d: 'ignition' }),
+    coil: P({ name: 'Ignition coil', cat: 'repair', price: () => 48, h: 0.5, brands: ['valu', 'oem'], fix: ['coil'], fits: d => !carb(d), part3d: 'ignition' }),
+    carbkit: P({ name: 'Carburetor rebuild kit', cat: 'repair', price: per(20, 0, 15), h: 1.5, brands: ['valu', 'oem'], fix: ['carb'], fits: carb, part3d: 'fuel' }),
+    injector: P({ name: 'Fuel injector', cat: 'repair', price: () => 70, h: 1, brands: ['valu', 'oem'], fix: ['injector'], fits: d => !carb(d), part3d: 'fuel' }),
+    maf: P({ name: 'Airflow sensor', cat: 'repair', price: () => 125, h: 0.5, brands: ['valu', 'oem'], fix: ['maf'], fits: d => !carb(d), part3d: 'sensors' }),
+    thermostat: P({ name: 'Thermostat', cat: 'repair', price: () => 24, h: 1, brands: ['valu', 'oem'], fix: ['thermostat'], fits: liquid, part3d: 'thermostat' }),
+    waterpump: P({ name: 'Water pump', cat: 'repair', price: per(60, 10), h: 2, brands: ['valu', 'oem'], fix: ['waterpump'], fits: liquid, part3d: 'waterpump' }),
+    radiator: P({ name: 'Radiator', cat: 'repair', price: per(140, 18), h: 2, brands: ['valu', 'oem'], fix: ['radiator'], fits: liquid, part3d: 'radiator' }),
+    hgasket: P({ name: 'Head gasket set', cat: 'repair', price: per(30, 14, 20), h: 5, brands: ['valu', 'oem'], fix: ['hgasket'], part3d: 'gasket' }),
+    bearings: P({ name: 'Rod and main bearing set', cat: 'repair', price: per(30, 12), h: 4, brands: ['valu', 'oem'], fix: ['bearing'], bottom: true, part3d: 'bearings' }),
+    vcgasket: P({ name: 'Valve cover gasket', cat: 'repair', price: per(0, 0, 22), h: 1, brands: ['valu', 'oem'], fix: ['vcgasket'], part3d: 'seals' }),
+    rmseal: P({ name: 'Rear main seal', cat: 'repair', price: () => 30, h: 4, brands: ['valu', 'oem'], fix: ['rmseal'], bottom: true, part3d: 'seals' }),
+    bhose: P({ name: 'Boost hose kit', cat: 'repair', price: () => 60, h: 0.5, brands: ['oem', 'apex'], fix: ['boostleak'], fits: boosted, part3d: 'intake' }),
+    vvtsol: P({ name: 'VVT solenoid', cat: 'repair', price: per(0, 0, 85), h: 1, brands: ['oem'], fix: ['vvt'], fits: d => d.vvt, part3d: 'cam' }),
+    decarb: P({ name: 'Carbon cleaning kit', cat: 'repair', price: () => 30, h: 2, brands: ['valu', 'oem'], fix: ['carbon'], part3d: 'cylinders' }),
+    fuelflush: P({ name: 'Fuel system flush', cat: 'repair', price: () => 28, h: 1, brands: ['valu', 'oem'], fix: ['badfuel'], part3d: 'fuel' }),
+    // camshafts: cam value is the profile from FORGE (0 economy .. 100 wild race)
+    cam_stock: P({ name: 'Stock-spec camshaft', cat: 'cam', slot: 'cam', price: per(0, 0, 140), h: 3, brands: ['valu', 'oem'], fix: ['cam'], apply: (d, e) => { d.cam = e.base.cam; }, part3d: 'cam' }),
+    cam_street: P({ name: 'Street camshaft (30)', cat: 'cam', slot: 'cam', price: per(0, 0, 190), h: 3, brands: ['oem', 'apex'], fix: ['cam'], apply: d => { d.cam = 30; }, part3d: 'cam' }),
+    cam_sport: P({ name: 'Sport camshaft (55)', cat: 'cam', slot: 'cam', price: per(0, 0, 340), h: 3, brands: ['apex'], fix: ['cam'], apply: d => { d.cam = 55; }, part3d: 'cam' }),
+    cam_race: P({ name: 'Race camshaft (78)', cat: 'cam', slot: 'cam', price: per(0, 0, 720), h: 3, brands: ['forge'], fix: ['cam'], apply: d => { d.cam = 78; }, part3d: 'cam' }),
+    vvt_kit: P({ name: 'Variable valve timing kit', cat: 'cam', slot: 'vvt', price: per(0, 0, 460), h: 3, brands: ['forge'], apply: d => { d.vvt = true; }, part3d: 'cam' }),
+    // pistons: crd is compression relative to the engine's base ratio
+    pst_stock: P({ name: 'Cast pistons, stock compression', cat: 'internals', slot: 'pistons', price: per(20, 30), h: 5, brands: ['valu', 'oem'], fix: ['rings'], bottom: true, apply: (d, e) => { d.pistons = 'cast'; e.crd = 0; }, part3d: 'pistons' }),
+    pst_hc: P({ name: 'Cast pistons, +1.0 compression', cat: 'internals', slot: 'pistons', price: per(20, 42), h: 5, brands: ['oem', 'apex'], fix: ['rings'], bottom: true, apply: (d, e) => { d.pistons = 'cast'; e.crd = 1; }, part3d: 'pistons' }),
+    pst_forged: P({ name: 'Forged pistons, stock compression', cat: 'internals', slot: 'pistons', price: per(40, 105), h: 5, brands: ['apex', 'forge'], fix: ['rings'], bottom: true, apply: (d, e) => { d.pistons = 'forged'; e.crd = 0; }, part3d: 'pistons' }),
+    pst_forged_lc: P({ name: 'Forged pistons, −1.5 compression (boost)', cat: 'internals', slot: 'pistons', price: per(40, 105), h: 5, brands: ['apex', 'forge'], fix: ['rings'], bottom: true, apply: (d, e) => { d.pistons = 'forged'; e.crd = -1.5; }, part3d: 'pistons' }),
+    pst_forged_hc: P({ name: 'Forged pistons, +1.5 compression', cat: 'internals', slot: 'pistons', price: per(40, 130), h: 5, brands: ['forge'], fix: ['rings'], bottom: true, apply: (d, e) => { d.pistons = 'forged'; e.crd = 1.5; }, part3d: 'pistons' }),
+    rod_cast: P({ name: 'Cast connecting rods', cat: 'internals', slot: 'rods', price: per(0, 28), h: 4, brands: ['valu', 'oem'], bottom: true, apply: d => { d.rods = 'cast'; }, part3d: 'rods' }),
+    rod_forged: P({ name: 'Forged steel rods', cat: 'internals', slot: 'rods', price: per(0, 78), h: 4, brands: ['apex'], bottom: true, apply: d => { d.rods = 'forged'; }, part3d: 'rods' }),
+    rod_ti: P({ name: 'Titanium rods', cat: 'internals', slot: 'rods', price: per(0, 240), h: 4, brands: ['forge'], bottom: true, apply: d => { d.rods = 'ti'; }, part3d: 'rods' }),
+    crank_cast: P({ name: 'Cast iron crankshaft', cat: 'internals', slot: 'crank', price: per(140, 30), h: 5, brands: ['valu', 'oem'], fix: ['bearing'], bottom: true, apply: d => { d.crank = 'cast'; }, part3d: 'crank' }),
+    crank_forged: P({ name: 'Forged steel crankshaft', cat: 'internals', slot: 'crank', price: per(380, 70), h: 5, brands: ['apex'], fix: ['bearing'], bottom: true, apply: d => { d.crank = 'forged'; }, part3d: 'crank' }),
+    crank_billet: P({ name: 'Billet steel crankshaft', cat: 'internals', slot: 'crank', price: per(1200, 220), h: 5, brands: ['forge'], fix: ['bearing'], bottom: true, apply: d => { d.crank = 'billet'; }, part3d: 'crank' }),
+    // fuel and air
+    fuel_carb: P({ name: 'Carburetor', cat: 'air', slot: 'induction', price: per(120, 0, 60), h: 2, brands: ['valu', 'oem'], fix: ['carb', 'injector'], apply: d => { d.induction = 'carb'; }, part3d: 'fuel' }),
+    fuel_port: P({ name: 'Port fuel injection kit', cat: 'air', slot: 'induction', price: per(450, 60), h: 4, brands: ['apex'], fix: ['carb', 'injector'], apply: d => { d.induction = 'port'; }, part3d: 'fuel' }),
+    fuel_di: P({ name: 'Direct injection conversion', cat: 'air', slot: 'induction', price: per(1400, 150), h: 6, brands: ['forge'], fix: ['carb', 'injector'], apply: d => { d.induction = 'di'; }, part3d: 'fuel' }),
+    turbo_s: P({ name: 'Turbo kit, small', cat: 'air', slot: 'boost', price: per(1100, 0, 450), h: 6, brands: ['apex'], fix: ['turbo', 'boostleak'], apply: d => { d.aspiration = 'turbo'; d.turbo = 's'; d.boost = 0.5; }, part3d: 'turbo' }),
+    turbo_m: P({ name: 'Turbo kit, medium', cat: 'air', slot: 'boost', price: per(1300, 0, 500), h: 6, brands: ['apex'], fix: ['turbo', 'boostleak'], apply: d => { d.aspiration = 'turbo'; d.turbo = 'm'; d.boost = 0.5; }, part3d: 'turbo' }),
+    turbo_l: P({ name: 'Turbo kit, large', cat: 'air', slot: 'boost', price: per(1700, 0, 600), h: 6, brands: ['forge'], fix: ['turbo', 'boostleak'], apply: d => { d.aspiration = 'turbo'; d.turbo = 'l'; d.boost = 0.5; }, part3d: 'turbo' }),
+    sc_kit: P({ name: 'Supercharger kit', cat: 'air', slot: 'boost', price: per(2300, 40), h: 6, brands: ['apex'], apply: d => { d.aspiration = 'sc'; d.boost = 0.4; }, part3d: 'supercharger' }),
+    ic_kit: P({ name: 'Intercooler kit', cat: 'air', slot: 'intercooler', price: () => 620, h: 2, brands: ['apex'], apply: d => { d.intercooler = true; }, part3d: 'intercooler' }),
+    exh_stock: P({ name: 'Stock exhaust manifold', cat: 'air', slot: 'exhaust', price: per(0, 0, 160), h: 2, brands: ['valu', 'oem'], apply: d => { d.exhaust = 'stock'; }, part3d: 'exhaust' }),
+    exh_sport: P({ name: 'Sport headers', cat: 'air', slot: 'exhaust', price: per(0, 0, 480), h: 2, brands: ['apex'], apply: d => { d.exhaust = 'sport'; }, part3d: 'exhaust' }),
+    exh_race: P({ name: 'Tuned race headers', cat: 'air', slot: 'exhaust', price: per(0, 0, 1150), h: 2, brands: ['forge'], apply: d => { d.exhaust = 'race'; }, part3d: 'exhaust' }),
+    // custom builds: heads and bare blocks
+    head_sohc: P({ name: 'SOHC 2-valve heads', cat: 'build', slot: 'head', price: per(0, 0, 650), h: 5, brands: ['oem'], custom: true, apply: d => { d.valvetrain = 'sohc'; d.vvt = false; }, part3d: 'head' }),
+    head_dohc: P({ name: 'DOHC 4-valve heads', cat: 'build', slot: 'head', price: per(0, 0, 1500), h: 5, brands: ['apex', 'forge'], custom: true, apply: d => { d.valvetrain = 'dohc'; }, part3d: 'head' })
+  };
+  // bare blocks for custom builds: layout, material, bore, stroke and base compression
+  const BLOCKS = {
+    blk_i4_iron: { name: 'Iron I4 block, 86 × 86 mm', price: 1100, brands: ['oem'], d: { layout: 'I4', block: 'iron', bore: 86, stroke: 86, cooling: 'liquid', cr: 9.5 } },
+    blk_i4_alu: { name: 'Aluminum I4 block, 86 × 86 mm', price: 1900, brands: ['apex'], d: { layout: 'I4', block: 'alu', bore: 86, stroke: 86, cooling: 'liquid', cr: 10 } },
+    blk_i4_short: { name: 'Aluminum I4 short-stroke block, 89 × 80 mm', price: 2300, brands: ['apex'], d: { layout: 'I4', block: 'alu', bore: 89, stroke: 80, cooling: 'liquid', cr: 10.5 } },
+    blk_i6_alu: { name: 'Aluminum I6 block, 84 × 90 mm', price: 3200, brands: ['apex'], d: { layout: 'I6', block: 'alu', bore: 84, stroke: 90, cooling: 'liquid', cr: 10 } },
+    blk_v6_race: { name: 'Aluminum V6 race block, 86 × 70 mm', price: 6200, brands: ['forge'], d: { layout: 'V6', block: 'alu', bore: 86, stroke: 70, cooling: 'liquid', cr: 11 } },
+    blk_v8_race: { name: 'Aluminum V8 race block, 84 × 66 mm', price: 8400, brands: ['forge'], d: { layout: 'V8', block: 'alu', bore: 84, stroke: 66, cooling: 'liquid', cr: 11 } }
+  };
+  for (const [id, b] of Object.entries(BLOCKS)) PARTS[id] = P({ name: b.name, cat: 'build', slot: 'block', price: () => b.price, h: 2, brands: b.brands, custom: true, block: b.d, part3d: 'block' });
+
+  // ── faults: what is wrong, where you find it, what fixes it, and (mod) how it changes the
+  // engine for the physics model. Symptoms in `sym` that are not physics-based are reported directly.
+  const FAULTS = {
+    plug: { name: 'Fouled spark plug', at: 'plugs', sym: ['misfire'], find: 'One plug is black and wet with fuel. It is not firing.' },
+    coil: { name: 'Dead ignition coil', at: 'coils', sym: ['misfire'], code: 'P0302: cylinder 2 misfire', fits: d => !carb(d), find: 'Coil 2 has a cracked case and makes no spark.' },
+    carb: { name: 'Gummed-up carburetor', at: 'carb', sym: ['misfire'], fits: carb, find: 'Old fuel has turned to varnish and blocked the idle jet.' },
+    injector: { name: 'Clogged fuel injector', at: 'injectors', sym: ['misfire'], code: 'P0303: cylinder 3 misfire', fits: d => !carb(d), find: 'Injector 3 dribbles instead of spraying a fine mist.' },
+    maf: { name: 'Faulty airflow sensor', at: 'sensors', sym: ['limp'], code: 'P0101: airflow sensor out of range', fits: d => !carb(d), find: 'The sensor wire is coated in grime and reads half the real airflow.', mod: d => ({ redline: Math.min(d.redline, 3200) }) },
+    thermostat: { name: 'Stuck thermostat', at: 'thermostat', sym: ['overheat'], fits: liquid, find: 'Stuck closed. Coolant never reaches the radiator.', mod: () => ({ cooling: 'air' }) },
+    waterpump: { name: 'Worn-out water pump', at: 'pump', sym: ['overheat'], fits: liquid, find: 'The impeller blades have corroded away. It barely moves any coolant.', mod: () => ({ cooling: 'air' }) },
+    radiator: { name: 'Clogged radiator', at: 'radiator', sym: ['overheat'], fits: liquid, find: 'The core is full of scale. Half the tubes are blocked.', mod: () => ({ cooling: 'air' }) },
+    hgasket: { name: 'Blown head gasket', at: 'gasket', sym: ['whitesmoke', 'overheat'], fits: liquid, clue: { compression: 'Two neighboring cylinders are low, and the rest are fine.' }, find: 'The test fluid turns yellow: exhaust gas is leaking into the coolant.', mod: d => ({ cooling: 'air', cr: d.cr - 1 }) },
+    carbon: { name: 'Carbon buildup', at: 'chambers', clue: { plugs: 'The plugs are crusted with dry black carbon.' }, find: 'A thick carbon crust on the piston tops raises the compression and glows hot.', mod: d => ({ cr: d.cr + 2 }) },
+    rings: { name: 'Worn piston rings', at: 'compression', sym: ['bluesmoke'], clue: { chambers: 'The cylinder walls are glazed, with vertical scratches.', plugs: 'The plugs are oily.' }, find: 'Compression is low on every cylinder. A squirt of oil brings it back up, so the rings are worn.', mod: d => ({ cr: d.cr - 2.5 }) },
+    bearing: { name: 'Worn rod bearings', at: 'bearings', sym: ['rodknock'], clue: { compression: 'Compression is fine, so the knock is not from the top end.' }, find: 'The rod bearings are worn through to the copper layer.' },
+    vcgasket: { name: 'Leaking valve cover gasket', at: 'seals', sym: ['oilleak'], find: 'The gasket has gone hard and cracked. Oil runs down the side of the engine.' },
+    rmseal: { name: 'Leaking rear main seal', at: 'rearseal', sym: ['oilleak'], find: 'The seal is torn. Oil drips from between the engine and the gearbox.' },
+    boostleak: { name: 'Split boost hose', at: 'intake', fits: boosted, find: 'A boost hose has split. Pressurized air escapes before it reaches the engine.', mod: d => ({ boost: d.boost * 0.35 }) },
+    turbo: { name: 'Worn turbocharger', at: 'turbo', sym: ['bluesmoke'], fits: d => d.aspiration === 'turbo', find: 'The turbo shaft wobbles and its seals leak oil. It cannot build boost.', mod: d => ({ boost: d.boost * 0.3 }) },
+    cam: { name: 'Worn camshaft', at: 'cam', find: 'The cam lobes are worn flat, so the valves barely open.', mod: d => ({ cam: Math.max(0, d.cam - 45) }) },
+    vvt: { name: 'Stuck VVT solenoid', at: 'vvt', sym: ['roughidle'], code: 'P0011: cam timing over-advanced', fits: d => d.vvt, find: 'The solenoid is stuck, so the cam timing never changes.', mod: () => ({ vvt: false }) },
+    badfuel: { name: 'Low-octane fuel in the tank', at: 'fuel', fits: d => d.fuel !== '87', find: 'The tank is full of cheap low-octane fuel. This engine needs premium.', mod: () => ({ fuel: '87' }) }
+  };
+
+  const SYMPTOMS = {
+    misfire: { name: 'Misfire', drive: 'Stumbles and shakes at idle, and hesitates when you press the throttle.' },
+    knock: { name: 'Knocking under load', drive: 'Rattles like marbles in a tin when you accelerate hard. That is pinging (detonation).' },
+    overheat: { name: 'Overheating', drive: 'The temperature needle climbs into the red on a long hill at full throttle.' },
+    lowpower: { name: 'Low power', drive: 'Feels weak. It pulls much more slowly than an engine like this should.' },
+    limp: { name: 'Limp mode', drive: 'The check-engine light comes on and it will not rev past about 3,200 rpm.' },
+    oilleak: { name: 'Oil leak', drive: 'After the drive there is a fresh puddle of oil under the engine.' },
+    bluesmoke: { name: 'Blue smoke', drive: 'Blue smoke from the exhaust when you accelerate. It is burning oil.' },
+    whitesmoke: { name: 'White smoke', drive: 'Sweet-smelling white smoke from the exhaust, and the coolant level drops.' },
+    rodknock: { name: 'Deep knock', drive: 'A deep, heavy knock from the bottom of the engine, even at idle. It gets faster with RPM.' },
+    roughidle: { name: 'Rough idle', drive: 'Idles roughly and feels flat at low RPM.' }
+  };
+
+  // ── things you can inspect. part3d is the stable part name sent to Workshop3D.highlight.
+  const INSPECT = [
+    { id: 'plugs', name: 'Spark plugs', area: 'Ignition', h: 0.5, part3d: 'ignition', ok: 'Light tan tips. Normal.' },
+    { id: 'coils', name: 'Ignition coils', area: 'Ignition', h: 0.5, part3d: 'ignition', show: d => !carb(d), ok: 'Every coil gives a strong blue spark.' },
+    { id: 'carb', name: 'Carburetor', area: 'Fuel and air', h: 1, part3d: 'fuel', show: carb, ok: 'Jets and float bowl are clean.' },
+    { id: 'injectors', name: 'Fuel injectors', area: 'Fuel and air', h: 1, part3d: 'fuel', show: d => !carb(d), ok: 'Every injector sprays an even cone.' },
+    { id: 'fuel', name: 'Fuel sample', area: 'Fuel and air', h: 0.25, part3d: 'fuel', ok: 'Clean fuel of the right octane.' },
+    { id: 'sensors', name: 'Airflow sensor', area: 'Fuel and air', h: 0.5, part3d: 'sensors', show: d => !carb(d), ok: 'The reading matches the real airflow.' },
+    { id: 'intake', name: 'Intake and boost hoses', area: 'Fuel and air', h: 0.5, part3d: 'intake', ok: 'No cracks or loose clamps.' },
+    { id: 'turbo', name: 'Turbocharger', area: 'Fuel and air', h: 1, part3d: 'turbo', show: d => d.aspiration === 'turbo', ok: 'The shaft spins freely with no play.' },
+    { id: 'chambers', name: 'Cylinders (borescope)', area: 'Top end', h: 1, part3d: 'cylinders', ok: 'Fine crosshatch on the walls and clean piston tops.' },
+    { id: 'compression', name: 'Compression test', area: 'Top end', h: 1, part3d: 'cylinders', ok: 'Compression is healthy and even on every cylinder.' },
+    { id: 'cam', name: 'Camshaft and valves', area: 'Top end', h: 2, part3d: 'cam', ok: 'Smooth cam lobes, and the valves seal well.' },
+    { id: 'vvt', name: 'VVT solenoid', area: 'Top end', h: 0.5, part3d: 'cam', show: d => d.vvt, ok: 'It clicks, and the cam timing moves as commanded.' },
+    { id: 'seals', name: 'Valve cover gaskets', area: 'Top end', h: 0.5, part3d: 'seals', ok: 'Dry. No leaks.' },
+    { id: 'gasket', name: 'Head gasket (block test)', area: 'Cooling', h: 1, part3d: 'gasket', show: liquid, ok: 'No exhaust gas in the coolant.' },
+    { id: 'thermostat', name: 'Thermostat', area: 'Cooling', h: 1, part3d: 'thermostat', show: liquid, ok: 'Opens at 88 °C, as it should.' },
+    { id: 'pump', name: 'Water pump', area: 'Cooling', h: 1, part3d: 'waterpump', show: liquid, ok: 'The impeller is intact and the bearing is tight.' },
+    { id: 'radiator', name: 'Radiator', area: 'Cooling', h: 0.5, part3d: 'radiator', show: liquid, ok: 'Clear fins, and coolant flows freely.' },
+    { id: 'rearseal', name: 'Rear main seal', area: 'Bottom end', h: 2, part3d: 'seals', bottom: true, ok: 'Dry. No leaks.' },
+    { id: 'bearings', name: 'Rod and main bearings', area: 'Bottom end', h: 3, part3d: 'bearings', bottom: true, ok: 'Even, light wear. Healthy.' }
+  ];
+
+  // ── shop upgrades
+  const UPGRADES = {
+    hoist: { name: 'Engine hoist', price: 1600, level: 0, desc: 'Lift engines out of the car. Needed for bottom-end work (bearings, crank, rods, pistons, rear seal) on anything bigger than a small single, and for custom builds.' },
+    dyno: { name: 'Chassis dyno', price: 5200, level: 1, desc: 'Measure power yourself in 1 hour. Without it, renting time at City Dyno costs $150 and 2 hours.' },
+    stand2: { name: 'Second engine stand', price: 2600, level: 2, desc: 'Keep two jobs on stands at once. Without it, swapping engines costs an hour.' },
+    machining: { name: 'Machining tools', price: 6800, level: 3, desc: 'Bore out cylinders for more displacement and mill cylinder heads for more compression.' }
+  };
+  const MACHINING = {
+    overbore: { name: 'Bore out cylinders +1 mm', h: 3, cost: 90, max: 3, desc: 'More displacement. The old pistons no longer fit, so fit new ones afterwards.' },
+    mill: { name: 'Mill cylinder heads (+0.5 compression)', h: 2, cost: 60, max: 3, desc: 'Shaves the head face so the chamber is smaller: more compression and more knock.' }
+  };
+  const RENT_DYNO = { cost: 150, h: 2 };
+  const DAY_HOURS = 8;
+
+  // ── reputation
+  const LEVELS = [
+    { rep: 0, name: 'Back-street garage' },
+    { rep: 10, name: 'Neighborhood mechanic' },
+    { rep: 24, name: 'Trusted local shop' },
+    { rep: 42, name: 'Performance shop' },
+    { rep: 64, name: 'Known performance shop' },
+    { rep: 100, name: 'Race engine builder' }
+  ];
+  const levelOf = rep => { let i = 0; LEVELS.forEach((l, k) => { if (rep >= l.rep) i = k; }); return i; };
+  const REP_FOR_STARS = [0, -2, 0, 2, 4, 6];
+
+
+
+  // ═══════════ STORY ═══════════
+  // kind: repair (find and fix faults), upgrade (hit targets), build (custom engine from a bare block).
+  // budget is what the customer pays when the job is done. Parts come out of your pocket.
+  // days: how long you have after accepting. level: reputation level before it arrives.
+  // after: story jobs that must be finished first. reqs: REQ checks from the contracts script,
+  // or a function of the engine's original peak power (kW) for "+X hp" jobs.
+  const STORY = [
+    { id: 'okafor', chapter: 1, kind: 'repair', from: 'Grace Okafor', car: 'Push mower', fam: 'mower', use: 'mower', fuel: '87', faults: ['plug'],
+      budget: 60, days: 3, minLife: 300, level: 0, after: [], bonus: { fast: 1 },
+      subject: 'My mower keeps dying',
+      body: 'Hello dear,\n\nMy lawnmower coughs, shakes and dies halfway across the lawn. Your uncle Ray always kept it running for me. Could you have a look? I can pay $60.\n\nGrace (next door)' },
+    { id: 'reyes', chapter: 1, kind: 'repair', from: 'Tomas Reyes', car: '1998 hatchback', fam: 'k13', use: 'commute', fuel: '87', faults: ['thermostat'],
+      budget: 260, days: 5, minLife: 2000, level: 0, after: ['okafor'], bonus: { fast: 2 },
+      subject: 'Hatchback overheating',
+      body: 'Hi,\n\nMy old hatchback overheats on the hill up to work. The temperature needle goes all the way into the red. I topped up the coolant and it still happens.\n\nMoney is tight. $260 is my limit.\n\nTomas' },
+    { id: 'lindqvist', chapter: 1, kind: 'repair', from: 'Annika Lindqvist', car: 'Lindqvist Bakery delivery van', fam: 'van23', use: 'work', fuel: '87', faults: ['carbon'],
+      budget: 340, days: 4, minLife: 3000, level: 0, after: ['okafor'], bonus: { fast: 2 },
+      subject: 'Van rattles going uphill',
+      body: 'Hello,\n\nOur bakery van rattles when it climbs hills with a full load. It sounds like gravel in a tin. It started a few months ago and it is getting worse.\n\nWe need it for the morning rounds, so please be quick. Up to $340.\n\nAnnika, Lindqvist Bakery' },
+    { id: 'mensah', chapter: 1, kind: 'repair', from: 'Kofi Mensah', car: '2009 sedan', fam: 'sedan16', use: 'commute', fuel: '87', faults: ['coil', 'maf'],
+      budget: 520, days: 5, minLife: 2000, level: 1, after: ['reyes'], bonus: { fast: 3 },
+      subject: 'Shaking, warning light, no power',
+      body: 'Hi,\n\nMy sedan shakes at idle, the check-engine light is on, and on the highway it will not rev past about 3,000 rpm. Another shop wanted $1,400 to "start replacing things".\n\nCan you find out what is actually wrong? $520 is what I have.\n\nKofi' },
+    { id: 'abernathy', chapter: 1, kind: 'repair', from: 'Walt Abernathy', car: '1971 coupe', fam: 'v8classic', use: 'spirited', fuel: '93', faults: ['vcgasket'],
+      budget: 260, days: 4, minLife: 600, level: 1, after: ['lindqvist'], bonus: { fast: 2 },
+      subject: 'Oil on my garage floor',
+      body: 'Afternoon,\n\nMy old coupe leaves oil all over the garage floor. The dealer says it is the rear main seal and wants $900 to pull the engine. I am not convinced.\n\nIf it turns out to be something simpler, I will pay $260.\n\nWalt Abernathy' },
+    { id: 'kowalski', chapter: 1, kind: 'repair', from: 'Petra and Jan Kowalski', car: 'Air-cooled camper van', fam: 'boxer16', use: 'commute', fuel: '87', faults: ['carb', 'vcgasket'],
+      budget: 330, days: 5, minLife: 1500, level: 1, after: ['mensah'], bonus: { fast: 3 },
+      subject: 'Camper trouble before our trip',
+      body: 'Hi there!\n\nOur old camper van stumbles and stalls at junctions, and it leaves a spot of oil everywhere we park. We want to drive it to the coast next week!\n\nWe can pay $330.\n\nPetra and Jan' },
+    // ── chapter 2: getting known
+    { id: 'torque', chapter: 2, kind: 'repair', from: 'Dana Whitlock, Torque Weekly', car: 'Torque Weekly turbo hatch', fam: 'turbo20', use: 'spirited', fuel: '93', faults: ['boostleak'],
+      budget: 950, days: 4, minLife: 1500, level: 2, after: ['abernathy'], bonus: { fast: 2 },
+      subject: 'Story idea: honest local shops',
+      body: 'Hi! I\'m Dana from Torque Weekly.\n\nOur long-term test car, a 2.0 turbo hatch, has lost its punch. Our usual shop wants to fit a new turbo for $1,900 and up.\n\nWe\'re writing about honest local shops. Find the real problem and fix it for $950, and you\'re in the magazine.\n\nDana' },
+    { id: 'mira', chapter: 2, kind: 'upgrade', from: 'Mira Castellanos', car: 'Sport hatch', fam: 'hatch20', use: 'spirited', fuel: '93',
+      budget: 1500, days: 6, minLife: 1500, level: 2, after: ['kowalski'], reqs: kw => [['power', Math.ceil(kw + 15)], ['pump']], bonus: kw => ({ k: 'power', v: Math.ceil(kw + 18) }),
+      subject: 'More power, same reliability',
+      body: 'Hey,\n\nI\'ve got a 2.0 sport hatch and I want 20 more horsepower (15 kW). It\'s my daily car too, so it has to stay reliable and run on premium pump fuel.\n\nI\'ll pay $1,500 all in. Get me 25 hp and I\'ll tell everyone at the meet.\n\nMira' },
+    { id: 'brenner', chapter: 2, kind: 'repair', from: 'Hal Brenner', car: 'Farm pickup', fam: 'pickup50', use: 'work', fuel: '87', faults: ['hgasket'],
+      budget: 1150, days: 6, minLife: 3000, level: 2, after: ['torque'], bonus: { fast: 3 },
+      subject: 'Truck boils over towing',
+      body: 'Hello,\n\nMy pickup boils over when I tow the cattle trailer up the valley, and there is white smoke out the back with a sweet smell.\n\nI already put in a new thermostat myself. Did not help.\n\n$1,150 if you can sort it.\n\nHal Brenner' },
+    { id: 'petrakis', chapter: 2, kind: 'repair', from: 'Gus Petrakis', car: 'Work truck', fam: 'pickup50', use: 'work', fuel: '87', faults: ['bearing'],
+      budget: 1300, days: 6, minLife: 3000, level: 2, after: ['mira'], bonus: { fast: 3 }, needs: ['hoist'],
+      subject: 'Heavy knock from the engine',
+      body: 'My work truck knocks. Not a ping. A heavy knock from deep down, even just sitting at idle, and it gets faster when I rev it. It is getting louder every day.\n\nI need it back for a job. $1,300.\n\nGus' },
+    { id: 'varga', chapter: 2, kind: 'repair', from: 'Dr. Ines Varga', car: 'Inline-six coupe', fam: 'i6', use: 'spirited', fuel: '93', faults: ['vvt', 'badfuel'],
+      budget: 1250, days: 5, minLife: 1500, level: 3, after: ['brenner'], bonus: { fast: 3 },
+      subject: 'Speedmasters could not fix it',
+      body: 'Hello,\n\nI took my coupe to Speedmasters Performance twice. They replaced the spark plugs and the airflow sensor, charged me $800, and it still idles badly. Now it pings on the highway as well.\n\nA friend says you actually find problems instead of guessing. $1,250.\n\nInes Varga' },
+    { id: 'miraturbo', chapter: 2, kind: 'upgrade', from: 'Mira Castellanos', car: 'Sport hatch', fam: 'hatch20', use: 'track', fuel: '93',
+      budget: 7000, days: 9, minLife: 400, level: 3, after: ['mira', 'petrakis'], reqs: () => [['power', 180], ['pump']], bonus: () => ({ k: 'power', v: 195 }),
+      subject: 'Let\'s go turbo',
+      body: 'Me again! The car has been amazing. Now I want to do track days properly.\n\nTurbocharge it: at least 180 kW (240 hp), on premium pump fuel. It has to survive a whole season of track days without breaking.\n\n$7,000 budget. 195 kW and I\'ll put your logo on the car.\n\nMira' },
+    { id: 'efi', chapter: 2, kind: 'upgrade', from: 'Walt Abernathy', car: '1971 coupe', fam: 'v8classic', use: 'spirited', fuel: '93',
+      budget: 3200, days: 7, minLife: 600, level: 3, after: ['varga'], reqs: kw => [['power', Math.floor(kw)], ['emissions', 2.8], ['pump']], bonus: kw => ({ k: 'power', v: Math.ceil(kw + 34) }),
+      subject: 'Bringing the old coupe up to date',
+      body: 'Hello again,\n\nThe city has a new clean-air rule for old cars: an emissions rating of 2.8 or better, or I cannot drive it downtown. That carburetor will not pass.\n\nKeep every bit of the power it has now. If you can find 45 more horsepower while you are in there, even better. $3,200.\n\nWalt' },
+    // ── chapter 3: race engines
+    { id: 'audition', chapter: 3, kind: 'repair', from: 'Ren Halvorsen, Halcyon Racing', car: 'Halcyon test car', fam: 'racev6', use: 'race', fuel: '100', faults: ['cam'],
+      budget: 4200, days: 6, minLife: 20, level: 3, after: ['miraturbo'], bonus: { fast: 3 }, needs: ['dyno'],
+      subject: 'A test, if you are interested',
+      body: 'Hello,\n\nI run Halcyon Racing. I saw your work in Torque Weekly and on Mira\'s car.\n\nOur test car\'s 3.0 V6 has lost power at the top end, and our own builder has left. Bring it back to full power, on race fuel, and fit for endurance running. $4,200.\n\nDo this well and we should talk about next season.\n\nRen Halvorsen' },
+    { id: 'okoro', chapter: 3, kind: 'build', from: 'Sam Okoro', car: 'Track-day roadster', use: 'track', fuel: '93',
+      budget: 9500, days: 10, minLife: 300, level: 3, after: ['efi'], reqs: () => [['power', 170], ['disp', 2.0], ['weight', 140], ['pump']], bonus: () => ({ k: 'power', v: 190 }), needs: ['hoist'],
+      subject: 'Build me an engine from scratch',
+      body: 'Hi,\n\nI race a light roadster in a 2.0 liter class. I want a brand new engine built from a bare block: at least 170 kW, 140 kg or lighter, on premium pump fuel, and it has to last a season of track days.\n\n$9,500 for the whole engine. Beat 190 kW and you will have a customer for life.\n\nSam Okoro' },
+    { id: 'shootout', chapter: 3, kind: 'upgrade', from: 'Dana Whitlock, Torque Weekly', car: 'Torque Weekly turbo hatch', fam: 'turbo20', use: 'track', fuel: '93',
+      budget: 4500, days: 8, minLife: 200, level: 4, after: ['audition'], reqs: kw => [['power', Math.ceil(kw + 80)], ['pump']], bonus: kw => ({ k: 'power', v: Math.ceil(kw + 100) }),
+      subject: 'The Torque Weekly shop shootout',
+      body: 'Hi again!\n\nWe\'re running a shop shootout. Four shops, the same car as before, the same $4,500. Add at least 80 kW (107 hp), on pump fuel, and it has to survive our track test.\n\n+100 kW and you take the trophy.\n\nDana' },
+    { id: 'final', chapter: 3, kind: 'build', from: 'Ren Halvorsen, Halcyon Racing', car: 'Halcyon endurance car', use: 'race', fuel: '100',
+      budget: 32000, days: 12, minLife: 24, level: 4, after: ['audition', 'okoro'], reqs: () => [['power', 300], ['disp', 3.0], ['weight', 150]], bonus: () => ({ k: 'power', v: 330 }), needs: ['hoist'],
+      subject: 'The Coastal 6 Hours',
+      body: 'We want you to build our race engine for the Coastal 6 Hours.\n\nClass rules: 3.0 liters at most. We need at least 300 kW and 150 kg or less, on race fuel. It has to run flat out for six hours, plus practice and qualifying: 24 hours at race pace.\n\n$32,000. Give us 330 kW and we can win this.\n\nRen' }
+  ];
+  // story mail that is not a job. when: { day } or { done: jobId } or { level: n }
+  const NOTES = [
+    { id: 'welcome', when: { day: 1 }, from: 'Uncle Ray', subject: 'The garage is yours',
+      body: 'Kid,\n\nThe garage is yours now. The tools are old, but they work. I left $1,500 in the account and a spare mower plug in the drawer.\n\nHow it works: jobs come in by email. Accept one and it goes on the engine stand. Inspect parts to find what is wrong, order the right parts, fit them, and take it for a test drive before you hand it back. Guessing costs you time and money.\n\nEach day you get 8 working hours. When they run out, or you are waiting for parts, end the day.\n\nDo good work and word gets around.\n\nRay' },
+    { id: 'tip-parts', when: { done: 'okafor' }, from: 'Uncle Ray', subject: 'About ordering parts',
+      body: 'Nice work on Grace\'s mower.\n\nNext time you will need to order parts. Valuline is cheap but slow. OEM Direct is faster. Express shipping gets it to you tomorrow for a bit more.\n\nIf you buy the wrong part, you can sell it back, but only for half. So inspect first.\n\nRay' },
+    { id: 'lvl1', when: { level: 1 }, from: 'Uncle Ray', subject: 'People are talking',
+      body: 'Folks on the street are starting to trust you. Bigger jobs will follow.\n\nA dyno would let you measure power yourself instead of renting time at City Dyno. Have a look at the shop upgrades when you can afford it. And get an engine hoist before anyone brings you a bottom-end job.\n\nRay' },
+    { id: 'lvl2', when: { level: 2 }, from: 'Apex Performance', subject: 'Your trade account is open',
+      body: 'Welcome to Apex Performance!\n\nYour shop now has a trade account. You can order performance parts: sport cams, forged internals, headers, turbo and supercharger kits, intercoolers and fuel injection.\n\nThe Apex team' },
+    { id: 'article', when: { done: 'torque' }, from: 'Dana Whitlock, Torque Weekly', subject: 'You\'re in this month\'s issue',
+      body: 'The article is out: "Halden Street: the shop that found a $60 fix for a $1,900 quote."\n\nExpect more performance customers. Thanks for being honest with us.\n\nDana' },
+    { id: 'lvl3', when: { level: 3 }, from: 'Uncle Ray', subject: 'A real performance shop',
+      body: 'Look at you. A real performance shop.\n\nIf you want to build engines and not just fix them, machining tools are the next step. Boring cylinders and milling heads is where the real power is.\n\nRay' },
+    { id: 'lvl4', when: { level: 4 }, from: 'Forge Motorsport', subject: 'Race parts account approved',
+      body: 'Your shop is now approved for Forge Motorsport parts: billet cranks, titanium rods, race cams, race headers, large turbos, direct injection, VVT kits and race blocks.\n\nEverything is made to order, so allow three days.\n\nForge Motorsport' },
+    { id: 'hired', when: { done: 'audition' }, from: 'Ren Halvorsen, Halcyon Racing', subject: 'Next season',
+      body: 'Our driver says the car has not felt this strong in years.\n\nWe will be in touch about the Coastal 6 Hours. Start thinking about a race engine.\n\nRen' }
+  ];
+  // the ending, by how well the final engine was rated
+  const ENDING = stars => stars >= 5 ? { subject: 'WE WON THE COASTAL 6 HOURS', body: 'Six hours flat out and the engine never missed a beat. We won by a lap.\n\nThe whole paddock is asking who built it. Your shop is a race engine builder now.\n\nThank you.\n\nRen and the Halcyon team' }
+    : stars >= 4 ? { subject: 'Second place at the Coastal 6 Hours', body: 'Second place, and the engine ran perfectly all race. We were just a little short on the long straight.\n\nWe will be back next year, and we want you to build the engine again.\n\nRen' }
+    : stars >= 1 ? { subject: 'We finished the Coastal 6 Hours', body: 'We finished fifth. The engine held together, which is more than half the field can say.\n\nThere is more to find. Same time next year?\n\nRen' }
+    : { subject: 'We raced without you', body: 'We had to fit our old engine for the Coastal 6 Hours. Maybe next season.\n\nRen' };
+
+  // ═══════════ WALK-IN JOBS ═══════════
+  // Extra repair jobs between story jobs, so there is always work.
+  const WALKIN_CARS = [
+    { fam: 'mower', car: 'ride-on mower', use: 'mower', level: 0 }, { fam: 'k13', car: 'little hatchback', use: 'commute', level: 0 },
+    { fam: 'sedan16', car: 'family sedan', use: 'commute', level: 0 }, { fam: 'van23', car: 'delivery van', use: 'work', level: 0 },
+    { fam: 'boxer16', car: 'air-cooled classic', use: 'commute', level: 1 }, { fam: 'pickup50', car: 'pickup truck', use: 'work', level: 1 },
+    { fam: 'hatch20', car: 'sport hatch', use: 'spirited', level: 2, fuel: '93' }, { fam: 'i6', car: 'six-cylinder coupe', use: 'spirited', level: 2, fuel: '93' },
+    { fam: 'turbo20', car: 'turbo hatch', use: 'spirited', level: 2, fuel: '93' }, { fam: 'v8classic', car: 'classic V8 coupe', use: 'spirited', level: 1, fuel: '93' }
+  ];
+  const WALKIN_FAULTS = ['plug', 'coil', 'carb', 'injector', 'maf', 'thermostat', 'waterpump', 'radiator', 'hgasket', 'carbon', 'vcgasket', 'boostleak', 'vvt', 'badfuel', 'rings', 'bearing', 'rmseal', 'turbo'];
+  const COMPLAINT = {
+    misfire: 'it shakes at idle and stumbles when I pull away', knock: 'it rattles like gravel in a tin when I accelerate hard', overheat: 'the temperature needle goes into the red on hills',
+    lowpower: 'it has lost a lot of power', limp: 'the warning light is on and it will not rev past about 3,000 rpm', oilleak: 'it leaves oil wherever I park',
+    bluesmoke: 'it puffs blue smoke', whitesmoke: 'there is white smoke and it keeps using coolant', rodknock: 'there is a deep knock from the bottom of the engine, even at idle', roughidle: 'it idles roughly and feels flat'
+  };
+  const NAMES = ['Aiko Tanaka', 'Ben Adeyemi', 'Carla Novak', 'Dmitri Volkov', 'Elena Rossi', 'Farid Haddad', 'Greta Holm', 'Hugo Brandt', 'Isla Murray', 'Jonas Berg', 'Keiko Sato', 'Luis Ortega', 'Maya Cohen', 'Nils Eriksen', 'Olga Petrova', 'Pablo Ruiz', 'Quinn Doyle', 'Rosa Lima', 'Sven Larsen', 'Tara Singh', 'Uma Patel', 'Viktor Horvat', 'Wen Li', 'Yara Haddad', 'Zoe Martin'];
+  // seeded random so a day always generates the same walk-in
+  function rng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+  function walkin(seed, level, ups, n) {
+    const R = rng(seed), pick = a => a[Math.floor(R() * a.length)];
+    const cars = WALKIN_CARS.filter(c => c.level <= level);
+    for (let tries = 0; tries < 30; tries++) {
+      const c = pick(cars), d = Object.assign({}, fam(c.fam).d, { fuel: c.fuel || '87' });
+      const fid = pick(WALKIN_FAULTS), f = FAULTS[fid];
+      if (f.fits && !f.fits(d)) continue;
+      const fixType = Object.keys(PARTS).find(k => !PARTS[k].slot && (PARTS[k].fix || []).includes(fid)) || Object.keys(PARTS).find(k => (PARTS[k].fix || []).includes(fid) && /stock|cast|turbo_m/.test(k));
+      if (!fixType) continue;
+      if (PARTS[fixType].bottom && needsHoist(d) && !(ups && ups.hoist)) continue;
+      const job = { id: 'w' + n, kind: 'repair', walkin: true, from: pick(NAMES), car: c.car, fam: c.fam, use: c.use, fuel: c.fuel || '87', faults: [fid], days: 3 + Math.floor(R() * 3), minLife: USE[c.use].duty.rpm > 4000 ? 600 : 1500, bonus: { fast: 2 } };
+      const e = newEngine(job), a = F.analyze(effective(e), ctxOf(job));
+      const syms = symptoms(job, e, a);
+      if (!syms.length) continue;
+      const parts = priceOf(fixType, 'oem', d), hours = PARTS[fixType].h + 2;
+      job.budget = Math.round((parts * 1.6 + hours * 55 + 40) / 10) * 10;
+      job.subject = 'Can you look at my ' + c.car + '?';
+      job.body = `Hi,\n\nMy ${c.car}: ${syms.map(k => COMPLAINT[k]).join(', and ')}. Can you take a look?\n\nI can pay up to $${job.budget.toLocaleString()}.\n\n${job.from.split(' ')[0]}`;
+      return job;
+    }
+    return null;
+  }
+
+  // ═══════════ RULES ═══════════
+  const fam = id => FAMILIES[id];
+  const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  // the "original" parts of a customer engine, as items the customer owns
+  function originals(d, jobId) {
+    const out = {};
+    for (const s of SLOTS) {
+      if (s.id === 'block' || s.id === 'head') continue;
+      const vals = {}; for (const f of SLOT_FIELDS[s.id]) vals[f] = d[f];
+      if (s.id === 'vvt' && !d.vvt) continue;
+      if (s.id === 'boost' && d.aspiration === 'na') continue;
+      if (s.id === 'intercooler' && !d.intercooler) continue;
+      if (s.id === 'pistons') vals.crd = 0;
+      out[s.id] = { uid: uid(), type: 'orig', slot: s.id, name: 'Original ' + s.name.toLowerCase(), own: jobId, paid: 0, vals };
+    }
+    return out;
+  }
+  // a fresh engine on the stand for a job
+  function newEngine(job) {
+    if (job.kind === 'build') return { fam: null, custom: true, base: null, d: Object.assign({}, BASE, { fuel: job.fuel }), crd: 0, mach: { bore: 0, cr: 0 }, parts: {}, faults: [], insp: {}, repairs: [], pull: null, drive: null };
+    const d = Object.assign({}, fam(job.fam).d, job.over || {}, { fuel: job.fuel });
+    return { fam: job.fam, custom: false, base: copy(d), d: copy(d), crd: 0, mach: { bore: 0, cr: 0 }, parts: originals(d, job.id), faults: (job.faults || []).slice(), insp: {}, repairs: [], pull: null, drive: null };
+  }
+  function refit(e) { if (!e.base) return; e.d.cr = Math.round((e.base.cr + e.crd + e.mach.cr) * 10) / 10; e.d.bore = e.base.bore + e.mach.bore; }
+  const REQUIRED = ['crank', 'rods', 'pistons', 'head', 'cam', 'induction', 'exhaust'];
+  const missing = e => { const m = !e.custom ? [] : !e.base ? ['block'] : REQUIRED.filter(s => !e.parts[s]); if (e.mach && e.mach.needPistons && !m.includes('pistons')) m.push('pistons'); return m; };
+  const complete = e => missing(e).length === 0;
+  // can this part go on this engine? returns null if yes, otherwise the reason
+  function canFit(type, e, ups) {
+    const p = PARTS[type]; if (!p) return 'Unknown part';
+    if (p.slot === 'block') return e.custom && !e.base ? null : e.custom ? 'This build already has a block.' : 'Blocks are for custom builds.';
+    if (e.custom && !e.base) return 'Install a short block first.';
+    if (p.custom && !e.custom) return 'Only for custom builds.';
+    if (!p.fits(e.d)) return 'Does not fit this engine.';
+    if ((p.bottom) && needsHoist(e.d) && !(ups && ups.hoist)) return 'Needs the engine hoist.';
+    if (p.slot === 'intercooler' && e.d.aspiration === 'na') return 'Needs a turbo or supercharger first.';
+    if (p.slot === 'vvt' && e.d.valvetrain !== 'dohc') return 'Needs DOHC heads.';
+    return null;
+  }
+  // install an item; returns { removed: item|null, fixed: [fault ids] }
+  function install(e, item, ups) {
+    const p = item.type === 'orig' ? null : PARTS[item.type];
+    const fixed = [];
+    if (p && !p.slot) { // repair part: consumed
+      for (const f of p.fix || []) if (e.faults.includes(f)) { e.faults = e.faults.filter(x => x !== f); fixed.push(f); }
+      e.repairs.push({ type: item.type, name: item.name, paid: item.paid, own: item.own, useful: fixed.length > 0 });
+      return { removed: null, fixed };
+    }
+    const slot = p ? p.slot : item.slot;
+    if (slot === 'block') {
+      const b = p.block;
+      e.base = Object.assign({}, BASE, b, { fuel: e.d.fuel, cam: 30 });
+      e.d = Object.assign({}, BASE, b, { fuel: e.d.fuel });
+      e.fam = 'build-' + uid();
+      e.parts.block = item; refit(e);
+      return { removed: null, fixed };
+    }
+    const removed = e.parts[slot] || null;
+    if (p) { p.apply(e.d, e); for (const f of p.fix || []) if (e.faults.includes(f)) { e.faults = e.faults.filter(x => x !== f); fixed.push(f); } }
+    else { const v = Object.assign({}, item.vals); if ('crd' in v) { e.crd = v.crd; delete v.crd; } Object.assign(e.d, v); }
+    if (slot === 'pistons' && e.mach.needPistons) e.mach.needPistons = false;
+    e.parts[slot] = item; refit(e);
+    return { removed, fixed };
+  }
+  const hoursFor = item => item.type === 'orig' ? (PARTS[{ cam: 'cam_stock', pistons: 'pst_stock', rods: 'rod_cast', crank: 'crank_cast', induction: 'fuel_carb', boost: 'turbo_m', intercooler: 'ic_kit', exhaust: 'exh_stock', vvt: 'vvt_kit' }[item.slot]] || { h: 2 }).h : PARTS[item.type].h;
+  // the engine as the physics sees it: hidden faults change the design
+  function effective(e) {
+    let d = copy(e.d);
+    for (const f of e.faults) { const m = FAULTS[f].mod; if (m) d = Object.assign(d, m(d)); }
+    return d;
+  }
+  function ctxOf(job) { const u = USE[job.use]; return { duty: u.duty, cruise: u.cruise }; }
+  function refKW(job) {
+    if (job.kind === 'build') return 0;
+    if (job._ref == null) job._ref = F.analyze(Object.assign({}, fam(job.fam).d, job.over || {}, { fuel: job.fuel }), ctxOf(job)).peakKW;
+    return job._ref;
+  }
+  // what the engine does wrong right now, judged by the physics model plus known fault signs
+  function symptoms(job, e, a) {
+    const s = new Set();
+    for (const f of e.faults) for (const k of FAULTS[f].sym || []) s.add(k);
+    for (const f of e.faults) if (f === 'maf') s.add('limp');
+    if (!complete(e)) return [...s];
+    if (a.knockOver > 0.2) s.add('knock');
+    // FORGE's lifespan model tolerates bursts of up to 1.5 x the sustained heat limit (lifeOf, peakKWL)
+    if (a.peakKW / a.dispL > a.life.thermLim * 1.5) s.add('overheat');
+    const ref = refKW(job);
+    if (ref && a.peakKW < ref * 0.9) s.add('lowpower');
+    return [...s];
+  }
+  // the customer's check when you hand the car back
+  function evaluate(job, e, a, fatal) {
+    const problems = [];
+    if (!complete(e)) problems.push('The engine is not finished. Missing: ' + missing(e).map(id => SLOTS.find(s => s.id === id).name.toLowerCase()).join(', ') + '.');
+    else {
+      if (fatal) problems.push(`It would destroy itself: ${fatal.part.toLowerCase()} failure at ${fatal.rpm.toLocaleString()} rpm.`);
+      for (const k of symptoms(job, e, a)) problems.push(SYMPTOMS[k].name + ': ' + SYMPTOMS[k].drive);
+      for (const r of reqResults(job, e, a)) if (!r.ok) problems.push(`${r.label} (it has ${r.val}).`);
+      if (a.life.hours < job.minLife) problems.push(`It will not last: about ${fmtH(a.life.hours)} hours of ${USE[job.use].duty.label.split(':')[0].toLowerCase()}, and they need ${job.minLife.toLocaleString()}.`);
+    }
+    return { ok: problems.length === 0, problems };
+  }
+  const fmtH = h => h >= 100 ? Math.round(h).toLocaleString() : h.toFixed(1);
+  function reqResults(job, e, a) {
+    return (job.reqs || []).map(([k, v]) => { const R = REQ[k], x = R.get(a, e.d, v); return { k, v, x, ok: R.ok(x, v), label: R.label(v), val: R.fmt(x) }; });
+  }
+  function bonusMet(job, e, a, day) {
+    const b = job.bonus; if (!b) return false;
+    if (b.fast) return day - job.accepted <= b.fast;
+    const R = REQ[b.k]; return R.ok(R.get(a, e.d, b.v), b.v);
+  }
+  const bonusLabel = b => !b ? '' : b.fast ? `Finished within ${b.fast} day${b.fast > 1 ? 's' : ''} of dropping it off` : REQ[b.k].label(b.v);
+  // parts left in the engine that the shop paid for
+  function partsSpent(e) {
+    let t = 0;
+    for (const it of Object.values(e.parts)) if (it && it.own === 'shop') t += it.paid;
+    for (const r of e.repairs) if (r.own === 'shop') t += r.paid;
+    return t;
+  }
+  function settle(job, e, a, day) {
+    const late = Math.max(0, day - job.due);
+    const pay = Math.round(job.budget * Math.max(0.4, 1 - 0.15 * late));
+    const spent = partsSpent(e);
+    const over = job.kind !== 'repair' && spent > job.budget;
+    const bonus = bonusMet(job, e, a, day);
+    let stars = 3 + (late === 0 ? 1 : 0) + (bonus ? 1 : 0) - (late > 3 ? 1 : 0) - (over ? 1 : 0);
+    stars = clamp(stars, 1, 5);
+    return { late, pay, spent, over, bonus, stars, rep: REP_FOR_STARS[stars] + (job.story ? 1 : 0) };
+  }
+  // reputation lost when a job goes wrong
+  const REP_FAILED = -5, REP_ABANDON = -3, REP_REJECTED = -1, LATE_LIMIT = 5;
+  const resale = it => it.own !== 'shop' ? 0 : Math.round(it.paid * (it.used ? 0.3 : 0.5));
+  const priceOf = (type, brand, d) => { const p = PARTS[type]; return Math.max(5, Math.round(p.price(d) * BRANDS[brand].mult / 5) * 5); };
+
+
+  // ═══════════ CAMPAIGN STATE ═══════════
+  // Everything below works on one plain, JSON-safe state object (the save). The UI calls these and
+  // re-renders; none of them touch the DOM. Functions that cost time return { ok:false, msg } when
+  // there are not enough hours left today.
+  const START_MONEY = 1500, OFFER_DAYS = 3, MAX_WALKIN_OPEN = 2, DEPOSIT = 0.4;
+  const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayName = day => WEEKDAYS[(day - 1) % 7] + ' ' + day;
+  const hoursLeft = st => Math.max(0, DAY_HOURS - st.hours);
+  const level = st => levelOf(st.rep);
+  const famName = (job, e) => e && e.fam && FAMILIES[e.fam] ? FAMILIES[e.fam].name : job.kind === 'build' ? job.car + ' engine (custom build)' : FAMILIES[job.fam].name;
+  const brandOk = (st, b) => BRANDS[b].level <= level(st);
+
+  function newCampaign() {
+    const st = { v: 1, day: 1, hours: 0, money: START_MONEY, rep: 0, ups: {}, jobs: {}, order: [], mail: [], inv: [], orders: [], stands: [null], seen: {}, wn: 0, ended: null, earned: 0, updated: 0 };
+    st.inv.push(mkItem('plugs', 'oem', 'mower', 0));
+    morning(st);
+    return st;
+  }
+  function mkItem(type, brand, famKey, paid) {
+    const p = PARTS[type];
+    return { uid: uid(), type, brand, name: p.name, fam: p.slot === 'block' ? null : famKey, paid, used: false, own: 'shop' };
+  }
+  function mail(st, m) { st.mail.unshift(Object.assign({ id: uid(), day: st.day, read: false }, m)); }
+  function spend(st, h) {
+    if (st.hours + h > DAY_HOURS + 1e-9) return { ok: false, msg: `That takes ${fmtHours(h)}, and only ${fmtHours(hoursLeft(st))} ${hoursLeft(st) === 1 ? 'is' : 'are'} left today. End the day to continue tomorrow.`, time: true };
+    st.hours = Math.round((st.hours + h) * 100) / 100; return { ok: true };
+  }
+  const fmtHours = h => (h === 0.25 ? '15 min' : h === 0.5 ? '30 min' : (Math.round(h * 100) / 100) + ' h');
+
+  // ── jobs
+  const finished = (st, id) => !!st.jobs[id] && ['done', 'failed'].includes(st.jobs[id].status);
+  function offer(st, spec) {
+    const job = copy(Object.assign({}, spec, { reqs: undefined, bonus: undefined }));
+    job.story = !spec.walkin;
+    const ref = refKW(spec); job._ref = ref;
+    job.reqs = typeof spec.reqs === 'function' ? spec.reqs(ref) : (spec.reqs || []);
+    job.bonus = typeof spec.bonus === 'function' ? spec.bonus(ref) : (spec.bonus || null);
+    if (job.kind === 'repair') { const e = newEngine(job); job.complaint = symptoms(job, e, F.analyze(effective(e), ctxOf(job))); }
+    job.status = 'offer'; job.offered = st.day; job.expires = job.story ? null : st.day + OFFER_DAYS - 1;
+    job.e = null; job.result = null; job.rejects = 0; job.notes = {};
+    st.jobs[job.id] = job; st.order.push(job.id);
+    mail(st, { from: job.from, subject: job.subject, body: job.body, job: job.id });
+    return job;
+  }
+  function accept(st, id) {
+    const job = st.jobs[id]; if (!job || job.status !== 'offer') return { ok: false, msg: 'This job is no longer available.' };
+    job.status = 'active'; job.accepted = st.day; job.due = st.day + job.days;
+    job.e = newEngine(job);
+    // upgrades and builds: the customer pays a deposit for parts. It is not refunded if the job fails.
+    job.deposit = job.kind === 'repair' ? 0 : Math.round(job.budget * DEPOSIT / 10) * 10;
+    st.money += job.deposit; st.earned += job.deposit;
+    const free = st.stands.indexOf(null); if (free >= 0) st.stands[free] = id;
+    return { ok: true, job };
+  }
+  function decline(st, id) {
+    const job = st.jobs[id]; if (!job || job.status !== 'offer' || job.story) return { ok: false };
+    job.status = 'declined'; return { ok: true };
+  }
+  const active = st => st.order.map(id => st.jobs[id]).filter(j => j.status === 'active');
+  const offers = st => st.order.map(id => st.jobs[id]).filter(j => j.status === 'offer');
+  // put a job's engine on a stand. Taking another engine off costs an hour.
+  function mount(st, id, slot) {
+    if (st.stands.includes(id)) return { ok: true };
+    const free = st.stands.indexOf(null);
+    if (free >= 0) { st.stands[free] = id; return { ok: true }; }
+    const s = spend(st, 1); if (!s.ok) return s;
+    st.stands[slot || 0] = id; return { ok: true, swapped: true };
+  }
+  function closeJob(st, job) {
+    st.stands = st.stands.map(x => x === job.id ? null : x);
+    st.inv = st.inv.filter(it => it.own !== job.id);
+    st.orders = st.orders.filter(o => o.item.own !== job.id);
+  }
+  // removes the shop's slot parts from an engine (when giving a job up)
+  function strip(st, job) {
+    const e = job.e; if (!e) return;
+    for (const it of Object.values(e.parts)) if (it && it.own === 'shop' && it.type !== 'orig') st.inv.push(Object.assign({}, it, { used: true }));
+  }
+  function abandon(st, id) {
+    const job = st.jobs[id]; if (!job || job.status !== 'active') return { ok: false };
+    strip(st, job); job.status = 'failed'; job.result = { abandoned: true, day: st.day };
+    st.rep = Math.max(0, st.rep + REP_ABANDON); closeJob(st, job);
+    if (job.id === 'final') st.ended = { stars: 0 };
+    return { ok: true };
+  }
+  // the customer checks the car. fatal: the dyno failure the UI found (or null).
+  function handBack(st, id, a, fatal) {
+    const job = st.jobs[id], e = job.e;
+    const ev = evaluate(job, e, a, fatal);
+    if (!ev.ok) {
+      job.rejects++; st.rep = Math.max(0, st.rep + REP_REJECTED);
+      st.hours = Math.min(DAY_HOURS, st.hours + 1);
+      return { ok: false, problems: ev.problems };
+    }
+    const res = settle(job, e, a, st.day);
+    res.day = st.day; res.kw = a.peakKW; res.deposit = job.deposit || 0; res.paid = res.pay - res.deposit;
+    st.money += res.paid; st.earned += res.paid; st.rep = Math.max(0, st.rep + res.rep);
+    job.status = 'done'; job.result = res; closeJob(st, job);
+    mail(st, { from: job.from, subject: 'Thank you!', body: thanks(job, res) });
+    if (job.id === 'final') { st.ended = { stars: res.stars }; const en = ENDING(res.stars); mail(st, { from: job.from, subject: en.subject, body: en.body }); }
+    notes(st);
+    return { ok: true, res };
+  }
+  function thanks(job, r) {
+    const first = job.from.split(/[ ,]/)[0];
+    const lines = r.stars >= 5 ? 'Brilliant work, and quicker than I hoped. I will tell everyone about your shop.' : r.stars >= 4 ? 'It runs great. Thank you!' : r.stars >= 3 ? 'It works. Thanks.' : 'It works now, but it took far too long.';
+    return `Hi,\n\n${lines}\n\nPaid: $${r.pay.toLocaleString()}${r.deposit ? ` in total, $${r.deposit.toLocaleString()} of it as the deposit` : ''}${r.late ? ` (${r.late} day${r.late > 1 ? 's' : ''} late)` : ''}.\n\n${first}`;
+  }
+
+  // ── the day cycle
+  function endDay(st) {
+    st.day++; st.hours = 0;
+    return morning(st);
+  }
+  // what happens at the start of a day. Returns a summary for the UI.
+  function morning(st) {
+    const out = { arrived: [], failed: [], expired: [], offers: [] };
+    // parts deliveries
+    const keep = [];
+    for (const o of st.orders) { if (o.arrive <= st.day) { st.inv.push(o.item); out.arrived.push(o.item); } else keep.push(o); }
+    st.orders = keep;
+    if (out.arrived.length) mail(st, { from: 'Parts desk', subject: `Delivery: ${out.arrived.length} part${out.arrived.length > 1 ? 's' : ''} arrived`, body: out.arrived.map(i => '• ' + BRANDS[i.brand].name + ' ' + i.name).join('\n') });
+    // late jobs
+    for (const job of active(st)) {
+      if (st.day === job.due + 1) mail(st, { from: job.from, subject: 'Is it ready yet?', body: `Hi,\n\nMy ${job.car} was due back yesterday. When will it be ready? Every day late, I pay less.\n\n${job.from.split(/[ ,]/)[0]}` });
+      if (st.day > job.due + LATE_LIMIT) {
+        strip(st, job); job.status = 'failed'; job.result = { late: true, day: st.day };
+        st.rep = Math.max(0, st.rep + REP_FAILED); closeJob(st, job); out.failed.push(job);
+        mail(st, { from: job.from, subject: 'I have taken my car elsewhere', body: `I waited ${st.day - job.due} days past the deadline. I have had it towed to another shop.\n\n${job.from.split(/[ ,]/)[0]}` });
+        if (job.id === 'final') st.ended = { stars: 0 };
+      }
+    }
+    // offers that nobody answered
+    for (const job of offers(st)) if (job.expires != null && st.day > job.expires) { job.status = 'expired'; out.expired.push(job); }
+    notes(st);
+    // story jobs: at most one new one each day
+    const lvl = level(st);
+    const next = STORY.find(s => !st.jobs[s.id] && s.level <= lvl && s.after.every(a => finished(st, a)));
+    if (next && offers(st).filter(j => j.story).length < 2) out.offers.push(offer(st, next));
+    // walk-ins keep the shop busy between story jobs
+    const open = active(st).length + offers(st).length;
+    if (finished(st, 'okafor') && open < MAX_WALKIN_OPEN + (st.ups.stand2 ? 1 : 0) && !out.offers.length) {
+      const w = walkin(st.day * 7919 + st.wn * 104729 + 17, lvl, st.ups, ++st.wn);
+      if (w) out.offers.push(offer(st, w));
+    }
+    st.updated = Date.now();
+    return out;
+  }
+  function notes(st) {
+    for (const n of NOTES) {
+      if (st.seen[n.id]) continue;
+      const w = n.when;
+      if ((w.day && st.day >= w.day) || (w.done && finished(st, w.done)) || (w.level != null && level(st) >= w.level)) {
+        st.seen[n.id] = st.day; mail(st, { from: n.from, subject: n.subject, body: n.body });
+      }
+    }
+  }
+
+  // ── parts
+  function order(st, type, brand, famKey, d, express) {
+    const p = PARTS[type]; if (!p || !p.brands.includes(brand)) return { ok: false, msg: 'Not sold by that brand.' };
+    if (!brandOk(st, brand)) return { ok: false, msg: `${BRANDS[brand].name} needs a better reputation (${LEVELS[BRANDS[brand].level].name}).` };
+    const price = priceOf(type, brand, d), ship = express ? EXPRESS(price) : 0;
+    if (st.money < price + ship) return { ok: false, msg: `You need $${(price + ship).toLocaleString()} and have $${Math.floor(st.money).toLocaleString()}.` };
+    st.money -= price + ship;
+    const it = mkItem(type, brand, famKey, price);
+    const arrive = st.day + (express ? 1 : BRANDS[brand].ship);
+    st.orders.push({ item: it, arrive, ship });
+    return { ok: true, arrive, cost: price + ship };
+  }
+  function sell(st, itemUid) {
+    const i = st.inv.findIndex(x => x.uid === itemUid); if (i < 0) return { ok: false };
+    const it = st.inv[i]; if (it.own !== 'shop') return { ok: false, msg: 'That part belongs to a customer.' };
+    const v = resale(it); st.money += v; st.inv.splice(i, 1); return { ok: true, value: v };
+  }
+  // can this inventory item go on this job's engine? null if yes, otherwise why not
+  function itemFits(st, job, it) {
+    const e = job.e;
+    if (it.type === 'orig') {
+      if (it.own !== job.id) return 'Belongs to another customer.';
+      if (it.slot === 'pistons' && e.mach.bore > 0) return 'The cylinders have been bored out. The old pistons no longer fit.';
+      if (needsHoist(e.d) && SLOTS.find(s => s.id === it.slot).bottom && !st.ups.hoist) return 'Needs the engine hoist.';
+      return null;
+    }
+    if (it.own !== 'shop' && it.own !== job.id) return 'Belongs to another customer.';
+    const p = PARTS[it.type];
+    if (p.slot !== 'block' && it.fam !== e.fam) return 'Made for a different engine.';
+    return canFit(it.type, e, st.ups);
+  }
+  function fit(st, jobId, itemUid) {
+    const job = st.jobs[jobId], it = st.inv.find(x => x.uid === itemUid);
+    if (!job || !it) return { ok: false, msg: 'Part not found.' };
+    const why = itemFits(st, job, it); if (why) return { ok: false, msg: why };
+    const h = hoursFor(it), s = spend(st, h); if (!s.ok) return s;
+    st.inv = st.inv.filter(x => x !== it);
+    const r = install(job.e, it, st.ups);
+    if (r.removed) st.inv.push(r.removed.own === 'shop' ? Object.assign({}, r.removed, { used: true }) : r.removed);
+    job.e.pull = job.e.pull && Object.assign(job.e.pull, { stale: true }); if (job.e.drive) job.e.drive.stale = true;
+    return { ok: true, h, removed: r.removed, fixed: r.fixed, repair: !PARTS[it.type] || !PARTS[it.type].slot ? it.type !== 'orig' : false };
+  }
+  // take a slot part off without fitting a replacement (custom builds only, or the shop's own parts)
+  function remove(st, jobId, slot) {
+    const job = st.jobs[jobId], e = job.e, it = e.parts[slot];
+    if (!it || slot === 'block') return { ok: false };
+    if (!e.custom) return { ok: false, msg: 'Fit a replacement instead. The car cannot run without it.' };
+    const s = spend(st, hoursFor(it) / 2); if (!s.ok) return s;
+    delete e.parts[slot];
+    st.inv.push(it.own === 'shop' ? Object.assign({}, it, { used: true }) : it);
+    return { ok: true };
+  }
+
+  // ── diagnosis
+  function inspectPoints(st, job) {
+    const e = job.e, d = e.d, pts = [];
+    if (!e.custom && d.induction !== 'carb') pts.push({ id: 'obd', name: 'Scan for trouble codes', area: 'Diagnostics', h: 0.25, part3d: 'sensors', ok: 'No trouble codes stored.' });
+    for (const p of INSPECT) if (!p.show || p.show(d)) pts.push(p);
+    return pts.map(p => Object.assign({}, p, { blocked: p.bottom && needsHoist(d) && !st.ups.hoist ? 'Needs the engine hoist' : null }));
+  }
+  // returns { level: 'ok'|'clue'|'bad', text }
+  function inspectResult(job, pid) {
+    const e = job.e;
+    if (pid === 'obd') {
+      const codes = e.faults.map(f => FAULTS[f].code).filter(Boolean);
+      return codes.length ? { level: 'bad', text: 'Stored codes: ' + codes.join('; ') + '.' } : { level: 'ok', text: 'No trouble codes stored.' };
+    }
+    const f = e.faults.find(k => FAULTS[k].at === pid);
+    if (f) return { level: 'bad', text: FAULTS[f].find, fault: f };
+    const c = e.faults.find(k => FAULTS[k].clue && FAULTS[k].clue[pid]);
+    if (c) return { level: 'clue', text: FAULTS[c].clue[pid] };
+    return { level: 'ok', text: INSPECT.find(p => p.id === pid).ok };
+  }
+  function inspect(st, jobId, pid) {
+    const job = st.jobs[jobId], pt = inspectPoints(st, job).find(p => p.id === pid);
+    if (!pt) return { ok: false, msg: 'Nothing to inspect there.' };
+    if (pt.blocked) return { ok: false, msg: pt.blocked + '.' };
+    const s = spend(st, pt.h); if (!s.ok) return s;
+    const r = inspectResult(job, pid); job.e.insp[pid] = Object.assign({ day: st.day }, r);
+    return { ok: true, r, pt };
+  }
+  // condition of each 3D part after inspections, for Workshop3D.setCondition
+  function conditions(job) {
+    const out = {}, rank = { ok: 0, clue: 1, bad: 2 }, name = { ok: 'ok', clue: 'worn', bad: 'bad' };
+    for (const [pid, r] of Object.entries(job.e.insp)) {
+      const pt = pid === 'obd' ? { part3d: 'sensors' } : INSPECT.find(p => p.id === pid);
+      if (!pt) continue;
+      const now = pid !== 'obd' && r.level !== 'ok' && !job.e.faults.some(f => FAULTS[f].at === pid || (FAULTS[f].clue || {})[pid]) ? 'ok' : r.level; // fixed since
+      if (!(pt.part3d in out) || rank[now] > rank[out[pt.part3d]]) out[pt.part3d] = now;
+    }
+    for (const k in out) out[k] = name[out[k]];
+    return out;
+  }
+  function testDrive(st, jobId, a) {
+    const job = st.jobs[jobId]; if (!complete(job.e)) return { ok: false, msg: 'The engine is not finished.' };
+    const s = spend(st, 1); if (!s.ok) return s;
+    const syms = symptoms(job, job.e, a);
+    job.e.drive = { day: st.day, syms }; return { ok: true, syms };
+  }
+  // pay for dyno time. The UI runs the pull and then calls recordPull.
+  function dynoTime(st) {
+    if (st.ups.dyno) return spend(st, 1);
+    if (st.money < RENT_DYNO.cost) return { ok: false, msg: `Renting time at City Dyno costs $${RENT_DYNO.cost}. You have $${Math.floor(st.money)}.` };
+    const s = spend(st, RENT_DYNO.h); if (!s.ok) return s;
+    st.money -= RENT_DYNO.cost; return { ok: true, rented: true };
+  }
+  function recordPull(job, a, fail) {
+    job.e.pull = { d: copy(a.d), kw: a.peakKW, kwRpm: a.peakKWrpm, tq: a.peakTq, tqRpm: a.peakTqRpm, life: a.life.hours, worst: a.life.worst, fail: fail ? { rpm: fail.rpm, part: fail.part, why: fail.why } : null, stale: false };
+  }
+  // tune: redline and boost
+  function tune(st, jobId, t) {
+    const job = st.jobs[jobId], d = job.e.d;
+    const s = spend(st, 0.5); if (!s.ok) return s;
+    if (t.redline) d.redline = clamp(Math.round(t.redline / 100) * 100, 2500, 13000);
+    if (t.boost != null && d.aspiration !== 'na') d.boost = clamp(Math.round(t.boost * 20) / 20, 0.1, 2.5);
+    if (job.e.pull) job.e.pull.stale = true; if (job.e.drive) job.e.drive.stale = true;
+    return { ok: true };
+  }
+  function machine(st, jobId, op) {
+    const job = st.jobs[jobId], e = job.e, m = MACHINING[op];
+    if (!st.ups.machining) return { ok: false, msg: 'Needs machining tools.' };
+    if (e.custom && !e.base) return { ok: false, msg: 'Install a short block first.' };
+    const n = op === 'overbore' ? e.mach.bore : Math.round(e.mach.cr * 2);
+    if (n >= m.max) return { ok: false, msg: 'That is as far as it can safely go.' };
+    if (st.money < m.cost) return { ok: false, msg: `Costs $${m.cost}.` };
+    if (op === 'overbore' && needsHoist(e.d) && !st.ups.hoist) return { ok: false, msg: 'Needs the engine hoist.' };
+    const s = spend(st, m.h); if (!s.ok) return s;
+    st.money -= m.cost;
+    let lost = null;
+    if (op === 'overbore') { e.mach.bore += 1; lost = e.parts.pistons || null; delete e.parts.pistons; e.mach.needPistons = true; }
+    else e.mach.cr = Math.round((e.mach.cr + 0.5) * 10) / 10;
+    refit(e); if (e.pull) e.pull.stale = true; if (e.drive) e.drive.stale = true;
+    return { ok: true, lost };
+  }
+  function buyUpgrade(st, id) {
+    const u = UPGRADES[id]; if (!u || st.ups[id]) return { ok: false };
+    if (u.level > level(st)) return { ok: false, msg: `Needs reputation: ${LEVELS[u.level].name}.` };
+    if (st.money < u.price) return { ok: false, msg: `Costs $${u.price.toLocaleString()}.` };
+    st.money -= u.price; st.ups[id] = st.day;
+    if (id === 'stand2') st.stands.push(null);
+    return { ok: true };
+  }
+  // which save made more progress (for cloud sync)
+  const progress = st => (st ? st.order.filter(id => st.jobs[id].status === 'done').length * 1e6 + st.day * 1e3 + (st.updated || 0) / 1e13 : -1);
+
+  return { FAMILIES, USE, BRANDS, EXPRESS, SLOTS, SLOT_FIELDS, PARTS, BLOCKS, FAULTS, SYMPTOMS, INSPECT, UPGRADES, MACHINING, RENT_DYNO, DAY_HOURS, LEVELS, levelOf, REP_FOR_STARS, info, needsHoist, copy, BASE,
+    originals, newEngine, refit, missing, complete, canFit, install, hoursFor, effective, ctxOf, refKW, symptoms, evaluate, reqResults, bonusMet, bonusLabel, partsSpent, settle, resale, priceOf, fmtH,
+    REP_FAILED, REP_ABANDON, REP_REJECTED, LATE_LIMIT, STORY, NOTES, ENDING, walkin, rng, COMPLAINT,
+    START_MONEY, DEPOSIT, dayName, hoursLeft, level, famName, brandOk, newCampaign, mkItem, spend, fmtHours, finished, offer, accept, decline, active, offers, mount, abandon, handBack,
+    endDay, morning, order, sell, itemFits, fit, remove, inspectPoints, inspectResult, inspect, conditions, testDrive, dynoTime, recordPull, tune, machine, buyUpgrade, progress };
+})();
+if (typeof module !== 'undefined') module.exports = { CAMPAIGN };
+</script>
 <script>// Remember errors thrown while workshop3d.js loads, so the game can fall back to the 2D engine view.
 // (Opened from file://, the browser hides the error's filename, so check which script is running instead.)
 window.__w3dOnError = function (e) {
@@ -866,7 +1861,7 @@ function chime(win) {
   const notes = win ? [523, 659, 784, 1047] : [330, 262];
   notes.forEach((fq, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = fq; const t = actx.currentTime + i * 0.12; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.36); });
 }
-function syncSound() { $('#osound').textContent = save.muted ? 'Sound off' : 'Sound on'; $('#wsound').textContent = save.muted ? '🔇' : '♪'; }
+function syncSound() { $('#osound').textContent = save.muted ? 'Sound off' : 'Sound on'; $('#wsound').textContent = $('#csound').textContent = save.muted ? '🔇' : '♪'; }
 function toggleSound() { save.muted = !save.muted; persist(); syncSound(); if (save.muted) engineSound(false); else audio(); }
 $('#osound').onclick = toggleSound; $('#wsound').onclick = toggleSound; syncSound();
 
@@ -1183,15 +2178,22 @@ function makeDyno(canvas) {
     }
     draw.map = { X, pad, pw, xMax };
   }
+  // no curve to show yet (campaign: nothing measured)
+  function empty(msg) {
+    if (!W || !H) return;
+    const g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    g.fillStyle = '#7c8695'; g.font = '500 14px "IBM Plex Sans",sans-serif'; g.textAlign = 'center';
+    g.fillText(msg, W / 2, H / 2); draw.map = null;
+  }
   const pick = e => { if (!draw.map) return null; const b = canvas.getBoundingClientRect(); const x = (e.clientX - b.left - draw.map.pad.l) / draw.map.pw * draw.map.xMax; return x < 800 ? null : x; };
   canvas.addEventListener('pointermove', e => { hover = pick(e); shop.dirty = true; });
   canvas.addEventListener('pointerdown', e => { hover = pick(e); shop.dirty = true; if (shop.lesson && !shop.lesson.f.chart) { shop.lesson.f.chart = true; checkLesson(); } });
   canvas.addEventListener('pointerleave', () => { hover = null; shop.dirty = true; });
-  return { resize, draw };
+  return { resize, draw, empty };
 }
 
 // ═══════════ WORKSHOP STATE ═══════════
-const shop = { ct: null, d: null, a: null, tab: 'block', dirty: true, rpm: 850, target: 850, theta: 0, load: 0.2, heat: 0.3, turboA: 0, rev: false, test: null, shakeX: 0, shakeY: 0, dead: false, coach: -1, lesson: null };
+const shop = { ct: null, camp: null, d: null, a: null, tab: 'block', dirty: true, rpm: 850, target: 850, theta: 0, load: 0.2, heat: 0.3, turboA: 0, rev: false, test: null, shakeX: 0, shakeY: 0, dead: false, coach: -1, lesson: null };
 const engView = makeEngineView($('#engcv')), dyno = makeDyno($('#dynocv'));
 const roE = new ResizeObserver(() => { engView.resize(); dyno.resize(); shop.dirty = true; }); roE.observe($('#engbox')); roE.observe($('#dynobox'));
 
@@ -1199,7 +2201,7 @@ const roE = new ResizeObserver(() => { engView.resize(); dyno.resize(); shop.dir
 // If workshop3d.js defines window.Workshop3D = { mount, update, tick }, it draws the engine in
 // #engbox instead of the 2D cutaway. If it is missing, incomplete, or throws (while loading, or
 // from any of those calls), the 2D view is used for the rest of the session.
-const w3 = { api: null, mounted: false, key: '', box: $('#engbox'), keep: [$('#engcv'), $('#gauges')] };
+const w3 = { api: null, mounted: false, key: '', box: $('#engbox'), keep: [$('#engcv'), $('#gauges'), $('#engempty')] };
 {
   window.removeEventListener('error', window.__w3dOnError);
   const W = window.Workshop3D;
@@ -1235,7 +2237,8 @@ function w3Sync() {
 }
 
 function ctx4(ct) { return ct ? { duty: ct.duty, cruise: ct.cruise } : { duty: { rpm: shop.d ? shop.d.redline * 0.75 : 5000, load: 0.7, label: '75% of redline, 70% load' }, cruise: { kw: 16, rpm: 2500, kmh: 100 } }; }
-function recompute() { shop.a = F.analyze(shop.d, ctx4(shop.ct)); shop.dirty = true; w3Sync(); renderReqs(); renderGauges(); if (shop.tab === 'specs') renderPane(); renderDelta(); checkLesson(); }
+// in the campaign, the physics sees the engine with its hidden faults (CAMPAIGN.effective)
+function recompute() { shop.a = shop.camp ? campAnalyze(campJob()) : F.analyze(shop.d, ctx4(shop.ct)); shop.dirty = true; w3Sync(); renderReqs(); renderGauges(); if (shop.tab === 'specs') renderPane(); renderDelta(); checkLesson(); }
 // ── "what changed" readout: compares against the design before your latest tweak
 let deltaBase = null, deltaIdle = 0, deltaHideTm = 0;
 function noteChange() { const now = performance.now(); if (!deltaBase || now - deltaIdle > 1500) deltaBase = shop.a; deltaIdle = now; }
@@ -1269,6 +2272,7 @@ function sanitize(d) {
   return d;
 }
 function openShop(ct) {
+  campMode(false); shop.camp = null;
   shop.lesson = null; updateHl();
   shop.ct = ct; shop.dead = false; shop.test = null;
   const prev = ct ? save.work[ct.id] : save.work.free;
@@ -1281,12 +2285,13 @@ function openShop(ct) {
   engView.resize(); dyno.resize();
   recompute(); renderPane();
 }
-function storeWork() { if (!shop.d || $('#shop').hidden || shop.lesson) return; if (shop.ct) save.work[shop.ct.id] = shop.d; else save.work.free = shop.d; save.last = shop.d; persist(); }
+function storeWork() { if (!shop.d || $('#shop').hidden || shop.lesson || shop.camp) return; if (shop.ct) save.work[shop.ct.id] = shop.d; else save.work.free = shop.d; save.last = shop.d; persist(); }
 let storeTm = 0; function storeSoon() { clearTimeout(storeTm); storeTm = setTimeout(storeWork, 500); }
-$('#wback').onclick = () => { storeWork(); shop.d = null; shop.lesson = null; updateHl(); engineSound(false); shop.test = null; $('#shop').hidden = true; $('#office').hidden = false; renderOffice(); };
+$('#wback').onclick = () => { if (shop.camp) return campLeaveShop(); storeWork(); shop.d = null; shop.lesson = null; updateHl(); engineSound(false); shop.test = null; $('#shop').hidden = true; $('#office').hidden = false; renderOffice(); };
 
 // ═══════════ REQUIREMENTS PANEL / GAUGES ═══════════
 function renderReqs() {
+  if (shop.camp) return campReqs();
   const el = $('#reqs'), a = shop.a, d = shop.d, ct = shop.ct;
   if (shop.lesson) { el.innerHTML = `<div class="rh"><b>Engine School</b><span>Practice engine: every part is unlocked here, and nothing costs money.</span></div>`; return; }
   if (!ct) { el.innerHTML = `<div class="rh"><b>Free build</b><span>No client. Test anything with the tech you own.</span></div>`; return; }
@@ -1298,6 +2303,7 @@ function renderReqs() {
 }
 function renderGauges() {
   const a = shop.a; if (!a) return;
+  if (shop.camp) return campGauges();
   const st = shop;
   const tq = a.tqAt(Math.min(st.rpm, a.d.redline)) * (st.test || st.rev ? 1 : 0.18);
   $('#gauges').innerHTML = `<div class="gg"><small>RPM</small><b>${Math.round(st.rpm).toLocaleString()}</b></div><div class="gg"><small>Peak power @ ${a.peakKWrpm.toLocaleString()} rpm</small><b>${a.peakKW.toFixed(a.peakKW < 20 ? 1 : 0)}</b> kW</div><div class="gg"><small>Peak torque @ ${a.peakTqRpm.toLocaleString()} rpm</small><b>${a.peakTq < 20 ? a.peakTq.toFixed(1) : Math.round(a.peakTq)}</b> Nm</div>` +
@@ -1356,6 +2362,7 @@ const COACH = [
   ['Test it, then deliver', 'Tap Dyno for a full-throttle pull, then Deliver. The client stress-tests your engine for its whole lifespan before paying. A failed delivery never costs you money.']
 ];
 function renderPane() {
+  if (shop.camp) return campPane();
   const p = $('#pane'), d = shop.d, a = shop.a;
   let h = '';
   if (shop.lesson) h += lessonHtml();
@@ -1492,7 +2499,7 @@ function startStress(forDelivery) {
   shop.dead = false;
   shop.test = { kind: 'stress', t: 0, dur: 4.2, req, life: a.life.hours, rpm: Math.min(ctx4(ct).duty.rpm, a.d.redline), load: ctx4(ct).duty.load, shown: 0, forDelivery, preFail: fail };
 }
-$('#bdyno').onclick = startDyno;
+$('#bdyno').onclick = () => shop.camp ? campDyno() : startDyno();
 $('#bstress').onclick = () => startStress(false);
 $('#bdeliver').onclick = () => {
   const ct = shop.ct, ev = evalContract(ct, shop.d, shop.a);
@@ -1503,6 +2510,7 @@ $('#bdeliver').onclick = () => {
   startStress(true);
 };
 function finishTest(t) {
+  if (shop.camp) return campFinishTest(t);
   const a = shop.a;
   if (t.kind === 'dyno') {
     if (shop.lesson) { shop.lesson.f.dyno = true; shop.lesson.f.boom = !!t.fail; setTimeout(checkLesson, 0); }
@@ -1561,7 +2569,7 @@ function loadDesignPicker() {
 
 // engine view: press and hold to rev (on #engbox, so it works with the 2D canvas or the 3D view)
 const ec = $('#engbox');
-ec.addEventListener('pointerdown', e => { if (!w3.api) e.preventDefault(); if (shop.test) return; audio(); engineSound(true); shop.rev = true; });
+ec.addEventListener('pointerdown', e => { if (!w3.api) e.preventDefault(); if (shop.test || (shop.camp && !campRunnable())) return; audio(); engineSound(true); shop.rev = true; });
 const unrev = () => { shop.rev = false; };
 ec.addEventListener('pointerup', unrev); ec.addEventListener('pointerleave', unrev); ec.addEventListener('pointercancel', unrev);
 
@@ -1576,9 +2584,10 @@ function frame(now) {
       t.t += dt;
       if (t.kind === 'dyno') {
         const k = Math.min(1, t.t / t.dur);
-        const r = t.from + (t.to - t.from) * k;
+        const r = Math.min(t.cap || 1e9, t.from + (t.to - t.from) * k);
         shop.rpm = r; load = 1;
-        if (t.fail && r >= t.fail.rpm && !shop.dead) { shop.dead = true; boom(); t.endAt = t.t + 1.4; }
+        if (t.fail && r >= t.fail.rpm && shop.camp && !t.cap) { t.cap = r; t.endAt = t.t + 0.6; } // campaign: the operator cuts the throttle
+        else if (t.fail && r >= t.fail.rpm && !shop.dead && !shop.camp) { shop.dead = true; boom(); t.endAt = t.t + 1.4; }
         if (!t.fail && k >= 1 && !t.endAt) t.endAt = t.t + 0.5;
       } else {
         shop.rpm += (t.rpm - shop.rpm) * Math.min(1, dt * 4); load = t.load;
@@ -1591,7 +2600,7 @@ function frame(now) {
       if (t.endAt && t.t >= t.endAt) { shop.test = null; finishTest(t); }
     } else {
       if (shop.lesson && shop.rev && shop.rpm > 2500 && !shop.lesson.f.revved) { shop.lesson.f.revved = true; checkLesson(); }
-      shop.target = shop.rev ? a.d.redline : 850;
+      shop.target = shop.rev ? a.d.redline : shop.camp && !campRunnable() ? 0 : 850;
       shop.rpm += (shop.target - shop.rpm) * Math.min(1, dt * (shop.rev ? 2.2 : 3.2));
       load = shop.rev ? 0.9 : 0.12;
     }
@@ -1608,9 +2617,12 @@ function frame(now) {
     shop.turboA += boostNow * 40 * dt + (a.d.aspiration === 'sc' ? shop.rpm / 600 * dt : 0);
     shop.shakeX *= 0.85; shop.shakeY *= 0.85;
     if (load > 0.8 && !shop.dead) { shop.shakeX = (Math.random() - 0.5) * 1.5; shop.shakeY = (Math.random() - 0.5) * 1.5; }
+    else if (shop.camp && shop.campShake && !t && shop.rpm > 300 && Math.random() < 0.12) { shop.shakeX = (Math.random() - 0.5) * shop.campShake * 2; shop.shakeY = (Math.random() - 0.5) * shop.campShake; }
     if (w3.api) w3Call('tick', shop.rpm, load);
-    else engView.draw(a.d, { theta: shop.theta, heat: shop.heat, running: shop.rpm > 100 && !shop.dead, turboA: shop.turboA, shakeX: shop.shakeX, shakeY: shop.shakeY, dims: !t && !(shop.lesson && shop.lesson.L.labels), labels: !!(shop.lesson && shop.lesson.L.labels) && !shop.rev && !t }, dt);
-    if (t && t.kind === 'dyno') dyno.draw(a, shop.ct, shop.rpm, shop.rpm); else dyno.draw(a, shop.ct, 1e9, shop.rev ? shop.rpm : null);
+    else engView.draw(shop.camp ? shop.d : a.d, { theta: shop.theta, heat: shop.heat, running: shop.rpm > 100 && !shop.dead, turboA: shop.turboA, shakeX: shop.shakeX, shakeY: shop.shakeY, dims: !t && !(shop.lesson && shop.lesson.L.labels), labels: !!(shop.lesson && shop.lesson.L.labels) && !shop.rev && !t }, dt);
+    if (t && t.kind === 'dyno') dyno.draw(a, shop.camp ? { reqs: campJob().reqs } : shop.ct, shop.rpm, shop.rpm);
+    else if (shop.camp) { const j = campJob(), pa = pullA(j); if (pa) dyno.draw(pa, { reqs: j.reqs }, 1e9, null); else dyno.empty('No dyno pull yet. The Dyno button measures power.'); }
+    else dyno.draw(a, shop.ct, 1e9, shop.rev ? shop.rpm : null);
     if (eng) {
       engineSoundSet(shop.dead ? 0 : shop.rpm, load, boostNow, a.cyl);
       if (!t && !shop.rev && shop.rpm < 900) { soundIdleT += dt; if (soundIdleT > 1.5) { engineSound(false); soundIdleT = 0; } } else soundIdleT = 0;
@@ -1632,6 +2644,7 @@ requestAnimationFrame(frame);
 const mdl = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 function openLesson(i) {
   const L = LESSONS[i];
+  campMode(false); shop.camp = null;
   shop.lesson = { L, idx: i, step: 0, base: null, done: false, f: {}, after: '' };
   shop.ct = null; shop.dead = false; shop.test = null; shop.coach = -1;
   shop.d = Object.assign({}, STARTER, L.start);
@@ -1745,9 +2758,525 @@ function heroFrame(dt) {
   heroView.draw(HERO_D, { theta: hero.theta, heat: 0.4 + blip * 0.6, running: true, turboA: hero.ta, shakeX: 0, shakeY: 0, dims: false, hero: true }, dt);
 }
 
+// ═══════════ CAMPAIGN ═══════════
+// Run a repair shop. Its own save (CAMP_KEY), its own hub screen (#camp), and the same workshop
+// (#shop) with shop.camp set. All rules live in CAMPAIGN (pure functions); this part draws and wires.
+const C = CAMPAIGN;
+const CAMP_KEY = 'engineforge.campaign.v1';
+let camp = null;
+try { const s = JSON.parse(localStorage.getItem(CAMP_KEY) || 'null'); if (s && s.v === 1) camp = s; } catch (e) {}
+let cCloud = null, cCloudPath = null, cBusy = false, cDirty = false, cReady = false, cTimer = 0;
+function campPersist() {
+  if (!camp) return;
+  camp.updated = Date.now();
+  try { localStorage.setItem(CAMP_KEY, JSON.stringify(camp)); } catch (e) {}
+  if (cCloud && cReady) { cDirty = true; clearTimeout(cTimer); cTimer = setTimeout(campPush, 2500); }
+}
+async function campPush() {
+  if (!cCloud || !cReady || cBusy || !cDirty || !camp) return;
+  cBusy = true; cDirty = false;
+  try { await cCloud.doc(cCloudPath).set(JSON.parse(JSON.stringify(camp))); } catch (e) {}
+  cBusy = false;
+  if (cDirty) { clearTimeout(cTimer); cTimer = setTimeout(campPush, 2500); }
+}
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    cCloud = db; cCloudPath = 'data/users/' + id + '/forge-campaign';
+    let tm;
+    const snap = await Promise.race([db.doc(cCloudPath).get(), new Promise((_, rej) => { tm = setTimeout(() => rej(new Error('slow')), 10000); })]);
+    clearTimeout(tm);
+    const r = snap && snap.exists ? snap.data() : null;
+    // the save that has made more progress wins, unless a campaign job is open right now
+    if (r && r.v === 1 && C.progress(r) > C.progress(camp) && !shop.camp) {
+      camp = r;
+      try { localStorage.setItem(CAMP_KEY, JSON.stringify(camp)); } catch (e) {}
+      if (!$('#home').hidden) renderHome();
+      if (!$('#camp').hidden) renderCamp();
+    }
+    cReady = true; cDirty = !!camp; campPush();
+  } catch (e) {}
+})();
+
+// ── screens
+const SCREENS = ['home', 'office', 'camp', 'shop'];
+function show(id) { for (const s of SCREENS) $('#' + s).hidden = s !== id; }
+function renderHome() {
+  $('#hcampsave').textContent = camp ? `${C.dayName(camp.day)} · ${fmt$(camp.money)} · ${C.LEVELS[C.level(camp)].name}${camp.ended ? ' · story finished' : ''}` : 'No campaign started yet.';
+  $('#hcont').textContent = camp ? 'Continue campaign' : 'Start campaign';
+  $('#hnew').hidden = !camp;
+  $('#hsandsave').textContent = `${totalStars()} contract stars · ${fmt$(save.money)}`;
+}
+$('#hcont').onclick = () => { if (!camp) { camp = C.newCampaign(); campPersist(); cui.tab = 'inbox'; cui.mail = null; } openCamp(); };
+$('#hnew').onclick = () => modal('Start a new campaign?', '<p>This deletes your campaign progress and starts again on day 1. Your Sandbox save is not touched.</p>',
+  [{ label: 'Cancel' }, { label: 'Start over', pri: true, act: () => { camp = C.newCampaign(); campPersist(); Object.assign(cui, { tab: 'inbox', mail: null, shopJob: null }); openCamp(); } }]);
+$('#hsand').onclick = () => { show('office'); renderOffice(); };
+$('#ohome').onclick = () => { show('home'); renderHome(); };
+$('#cback').onclick = () => { show('home'); renderHome(); };
+
+// ── hub
+const cui = { tab: 'inbox', mail: null, shopJob: null, cat: 'all', express: false, tune: null, flash: null };
+const KIND = { repair: 'Diagnose and repair', upgrade: 'Upgrade', build: 'Custom build' };
+const firstName = s => s.split(/[ ,]/)[0];
+const useText = job => { const [k, v] = C.USE[job.use].duty.label.split(': '); return k.toLowerCase() + ' (' + v + ')'; };
+const dueText = job => { const n = job.due - camp.day; return n > 1 ? `in ${n} days` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : `${-n} day${n < -1 ? 's' : ''} late`; };
+const stars = (n, max) => `<span class="stars" aria-label="${n} of ${max || 5} stars">${[...Array(max || 5)].map((_, i) => `<span class="${i < n ? 'is-on' : ''}">★</span>`).join('')}</span>`;
+const pbody = s => esc(s).replace(/\n/g, '<br>');
+function openCamp(tab) { if (tab) cui.tab = tab; show('camp'); renderCamp(); }
+function renderCampBar() {
+  const lv = C.level(camp), nx = C.LEVELS[lv + 1];
+  $('#cday').textContent = `${C.dayName(camp.day)} · ${C.fmtHours(C.hoursLeft(camp))} left`;
+  $('#cmoney').textContent = Math.floor(camp.money).toLocaleString();
+  $('#crep').textContent = camp.rep;
+  $('#clevel').textContent = C.LEVELS[lv].name + (nx ? ` · ${nx.rep - camp.rep} reputation to ${nx.name}` : '');
+  const unread = camp.mail.filter(m => !m.read).length;
+  for (const b of document.querySelectorAll('#ctabs button')) {
+    b.setAttribute('aria-selected', String(b.dataset.c === cui.tab));
+    if (b.dataset.c === 'inbox') b.innerHTML = 'Inbox' + (unread ? ` <span class="count">${unread}</span>` : '');
+  }
+}
+function renderCamp() {
+  if (!camp) return;
+  renderCampBar();
+  const b = $('#cbody'); let h = '';
+  if (cui.tab === 'inbox') h = inboxHtml();
+  else if (cui.tab === 'jobs') h = jobsHtml();
+  else if (cui.tab === 'calendar') h = calendarHtml();
+  else if (cui.tab === 'parts') h = partsTabHtml();
+  else if (cui.tab === 'stock') h = stockHtml();
+  else h = upgradesHtml();
+  b.innerHTML = `<div class="camp-wrap">${h}</div>`;
+  bindCamp(b);
+}
+$('#ctabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cui.tab = b.dataset.c; renderCamp(); $('#cbody').scrollTop = 0; } });
+$('#csound').onclick = toggleSound;
+$('#cend').onclick = () => askEndDay();
+
+function inboxHtml() {
+  if (!cui.mail && camp.mail.length && innerWidth >= 900) cui.mail = camp.mail[0].id;
+  const m = camp.mail.find(x => x.id === cui.mail);
+  if (m && !m.read) { m.read = true; campPersist(); setTimeout(renderCampBar, 0); }
+  const list = camp.mail.map(x => {
+    const job = x.job && camp.jobs[x.job];
+    const tag = job ? (job.status === 'offer' ? '<span class="badge badge-new">Job offer</span>' : job.status === 'active' ? '<span class="badge">Accepted</span>' : '') : '';
+    return `<button class="mail-row${x.read ? '' : ' is-unread'}${x.id === cui.mail ? ' is-open' : ''}" data-mail="${x.id}"><span class="mail-from">${esc(x.from)}</span><span class="mail-day">${esc(C.dayName(x.day))}</span><span class="mail-subject">${esc(x.subject)} ${tag}</span></button>`;
+  }).join('');
+  const view = m ? `<div class="mail-view"><button class="mail-close" data-mail="">← All mail</button><div class="mail-head"><b>${esc(m.subject)}</b><small>From ${esc(m.from)} · ${esc(C.dayName(m.day))}</small></div><div class="mail-body">${pbody(m.body)}</div>${m.job ? jobCardHtml(camp.jobs[m.job]) : ''}</div>` : '<div class="mail-view mail-empty">Pick a message.</div>';
+  return `<div class="mail-layout${m ? ' has-open' : ''}"><div class="mail-list">${list || '<p class="empty">No mail.</p>'}</div>${view}</div>`;
+}
+function reqLines(job) {
+  const out = [];
+  for (const [k, v] of job.reqs) out.push(REQ[k].label(v));
+  out.push(`Lasts at least ${job.minLife.toLocaleString()} hours of ${useText(job)}`);
+  return out;
+}
+function jobCardHtml(job) {
+  if (!job) return '';
+  const need = (job.needs || []).filter(u => !camp.ups[u]);
+  let h = `<div class="job-card"><div class="job-kind">${KIND[job.kind]}</div><div class="job-title">${esc(job.car)}</div>
+    <div class="job-meta"><span>Engine: <b>${esc(C.famName(job, job.e))}</b></span><span>Pays: <b class="pay">${fmt$(job.budget)}</b>${job.kind !== 'repair' ? ` (${fmt$(Math.round(job.budget * C.DEPOSIT / 10) * 10)} deposit when you accept)` : ''}</span><span>${job.status === 'active' ? `Due: <b>${esc(C.dayName(job.due))}</b> (${dueText(job)})` : `Time: <b>${job.days} days</b> after you accept`}</span></div>`;
+  if (job.kind === 'repair') h += `<p class="job-note">Customer's complaint: ${esc(job.complaint.map(k => C.SYMPTOMS[k].name.toLowerCase()).join(', ') || 'see the message')}. The repair must also last ${job.minLife.toLocaleString()} hours of ${esc(useText(job))}.</p>`;
+  else h += `<ul class="job-reqs">${reqLines(job).map(l => `<li>${esc(l)}</li>`).join('')}${job.bonus ? `<li class="is-bonus">★ Bonus: ${esc(C.bonusLabel(job.bonus))}</li>` : ''}</ul><p class="job-note">You buy the parts, helped by the deposit. If they cost more than ${fmt$(job.budget)}, the customer is less happy. If you fail the job, you keep the deposit but lose reputation.</p>`;
+  if (job.kind === 'repair' && job.bonus) h += `<p class="job-note">★ Bonus: ${esc(C.bonusLabel(job.bonus))}.</p>`;
+  if (need.length) h += `<p class="job-warn">You will need: ${need.map(u => esc(C.UPGRADES[u].name.toLowerCase())).join(', ')}${need.includes('dyno') ? ' (or rent dyno time)' : ''}.</p>`;
+  if (job.status === 'offer') h += `<div class="job-actions"><button class="pri" data-accept="${job.id}">Accept job</button>${job.story ? '' : `<button data-decline="${job.id}">Decline</button><span class="job-expire">Offer ends after ${esc(C.dayName(job.expires))}</span>`}</div>`;
+  else if (job.status === 'active') h += `<div class="job-actions"><button class="pri" data-work="${job.id}">Work on it</button></div>`;
+  else if (job.status === 'done') h += `<div class="job-actions">Finished ${stars(job.result.stars)} · paid ${fmt$(job.result.pay)}</div>`;
+  else h += `<div class="job-actions job-closed">${job.status === 'failed' ? 'Lost this job.' : job.status === 'declined' ? 'Declined.' : 'This offer has ended.'}</div>`;
+  return h + '</div>';
+}
+function jobsHtml() {
+  const act = C.active(camp), off = C.offers(camp);
+  const done = camp.order.map(id => camp.jobs[id]).filter(j => ['done', 'failed'].includes(j.status)).reverse();
+  let h = `<div class="sect"><h2>Active jobs</h2><p>${camp.stands.length} engine stand${camp.stands.length > 1 ? 's' : ''}. Swapping an engine onto a full stand takes an hour.</p></div>`;
+  h += act.length ? '<div class="job-grid">' + act.map(j => {
+    const onStand = camp.stands.includes(j.id), late = camp.day > j.due;
+    return `<div class="job-tile${late ? ' is-late' : ''}"><div class="job-kind">${KIND[j.kind]}</div><div class="job-title">${esc(j.car)}</div><div class="job-from">${esc(j.from)}</div>
+      <div class="job-meta"><span>Due <b>${esc(C.dayName(j.due))}</b> (${dueText(j)})</span><span>Pays ${fmt$(j.budget)}</span><span>Parts so far ${fmt$(C.partsSpent(j.e))}</span><span>${onStand ? 'On the engine stand' : 'Parked outside'}</span></div>
+      <div class="job-actions"><button class="pri" data-work="${j.id}">Work on it</button><button data-giveup="${j.id}">Give up</button></div></div>`;
+  }).join('') + '</div>' : `<p class="empty">No active jobs. ${off.length ? `You have ${off.length} offer${off.length > 1 ? 's' : ''} in the inbox.` : 'New jobs arrive in the inbox in the morning.'}</p>`;
+  if (done.length) {
+    h += `<div class="sect"><h2>Finished</h2></div><div class="hist">` + done.map(j => `<div class="hist-row"><span><b>${esc(j.car)}</b> · ${esc(j.from)}</span><span>${j.status === 'done' ? `${stars(j.result.stars)} ${fmt$(j.result.pay)}${j.result.late ? ` · ${j.result.late} day${j.result.late > 1 ? 's' : ''} late` : ''}` : '<span class="hist-lost">Lost</span>'}</span></div>`).join('') + '</div>';
+  }
+  return h;
+}
+function calendarHtml() {
+  const start = camp.day - ((camp.day - 1) % 7);
+  let h = `<div class="sect"><h2>Calendar</h2><p>Deadlines and deliveries for the next three weeks. Each day has ${C.DAY_HOURS} working hours.</p></div><div class="cal-grid">`;
+  h += ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="cal-head">${d}</div>`).join('');
+  for (let i = 0; i < 21; i++) {
+    const day = start + i, ev = [];
+    for (const j of C.active(camp)) {
+      if (j.due === day) ev.push(`<span class="cal-ev ev-due">Due: ${esc(j.car)}</span>`);
+      if (day === camp.day && camp.day > j.due) ev.push(`<span class="cal-ev ev-late">Late: ${esc(j.car)}</span>`);
+    }
+    const parts = camp.orders.filter(o => o.arrive === day).length;
+    if (parts) ev.push(`<span class="cal-ev ev-part">${parts} part${parts > 1 ? 's' : ''} arrive</span>`);
+    for (const j of C.offers(camp)) if (j.expires === day) ev.push(`<span class="cal-ev ev-offer">Offer ends: ${esc(j.car)}</span>`);
+    h += `<div class="cal-day${day === camp.day ? ' is-today' : ''}${day < camp.day ? ' is-past' : ''}"><span class="cal-num">${day}</span>${ev.join('')}</div>`;
+  }
+  return h + '</div>';
+}
+function partsTabHtml() {
+  const act = C.active(camp);
+  if (!act.length) return `<div class="sect"><h2>Parts shop</h2></div><p class="empty">Accept a job first. Parts are made for one engine model, so you order them for a job.</p>`;
+  if (!act.some(j => j.id === cui.shopJob)) cui.shopJob = (act.find(j => camp.stands.includes(j.id)) || act[0]).id;
+  return `<div class="sect"><h2>Parts shop</h2><p>Order for:</p></div><div class="seg job-pick">${act.map(j => `<button data-shopjob="${j.id}" aria-pressed="${j.id === cui.shopJob}">${esc(j.car)}</button>`).join('')}</div>` + shopHtml(camp.jobs[cui.shopJob]);
+}
+const CATS = [['all', 'All'], ['repair', 'Repair'], ['cam', 'Cams and valve timing'], ['internals', 'Internals'], ['air', 'Fuel, air and exhaust'], ['build', 'Heads and blocks']];
+function shopHtml(job) {
+  const e = job.e, lvl = C.level(camp), noBlock = e.custom && !e.base;
+  let h = `<p class="shop-for">Sized for: <b>${esc(C.famName(job, e))}</b>. Parts only fit the engine model they are made for.</p>
+    <label class="tog"><input type="checkbox" id="cexpress" ${cui.express ? 'checked' : ''}> Express shipping: arrives tomorrow, +25% (at least $15)</label>`;
+  if (noBlock) h += `<p class="job-note">This is a custom build. Start with a short block: the other parts are sized to it.</p>`;
+  else h += `<div class="seg shop-cats">${CATS.filter(c => c[0] !== 'build' || e.custom).map(([k, n]) => `<button data-cat="${k}" aria-pressed="${cui.cat === k}">${n}</button>`).join('')}</div>`;
+  const rows = [];
+  for (const [type, p] of Object.entries(C.PARTS)) {
+    if (noBlock ? p.slot !== 'block' : p.slot === 'block') continue;
+    if (p.custom && !e.custom) continue;
+    if (!noBlock && cui.cat !== 'all' && p.cat !== cui.cat) continue;
+    const why = noBlock ? null : C.canFit(type, e, camp.ups);
+    if (why === 'Does not fit this engine.' || why === 'Only for custom builds.') continue;
+    const fitted = p.slot && e.parts[p.slot] && e.parts[p.slot].type === type;
+    const btns = p.brands.map(b => {
+      const B = C.BRANDS[b], price = C.priceOf(type, b, e.d), ship = cui.express ? C.EXPRESS(price) : 0, locked = B.level > lvl;
+      return `<button class="brand-btn${locked ? ' is-locked' : ''}" data-buy="${type}|${b}" ${locked || camp.money < price + ship ? 'disabled' : ''}><span>${esc(B.name)}</span><b>${fmt$(price + ship)}</b><small>${locked ? '🔒 ' + esc(C.LEVELS[B.level].name) : cui.express ? 'tomorrow' : B.ship + ' days'}</small></button>`;
+    }).join('');
+    rows.push(`<div class="part-row" data-part3d="${p.part3d || ''}"><div class="part-name"><b>${esc(p.name)}</b><small>Fitting time ${C.fmtHours(p.h)}${fitted ? ' · already fitted' : ''}${why ? ' · ' + esc(why) : ''}</small></div><div class="brand-btns">${btns}</div></div>`);
+  }
+  return h + (rows.join('') || '<p class="empty">Nothing in this category fits this engine.</p>');
+}
+const itemFam = it => {
+  if (!it.fam) return 'any custom build';
+  if (C.FAMILIES[it.fam]) return C.FAMILIES[it.fam].name;
+  const j = Object.values(camp.jobs).find(x => x.e && x.e.fam === it.fam); return j ? esc(j.car) + ' build' : 'a custom build';
+};
+const lowerFirst = s => /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; // keeps SOHC, I4, VVT
+const itemName = it => it.type === 'orig' ? it.name : C.BRANDS[it.brand].name + ' ' + lowerFirst(it.name);
+function stockHtml() {
+  let h = `<div class="sect"><h2>Stock</h2><p>Parts you own. New parts sell back for half price, used ones for 30%.</p></div>`;
+  const mine = camp.inv;
+  h += mine.length ? '<div class="inv-list">' + mine.map(it => {
+    const cust = it.own !== 'shop' ? camp.jobs[it.own] : null;
+    return `<div class="inv-row"><div class="part-name"><b>${esc(itemName(it))}</b><small>For ${itemFam(it)} · ${cust ? 'belongs to ' + esc(cust.from) : it.used ? 'used' : 'new'}${it.own === 'shop' ? ` · paid ${fmt$(it.paid)}` : ''}</small></div>${cust ? '' : `<button data-sell="${it.uid}" ${C.resale(it) ? '' : 'disabled'}>Sell ${fmt$(C.resale(it))}</button>`}</div>`;
+  }).join('') + '</div>' : '<p class="empty">Nothing in stock.</p>';
+  if (camp.orders.length) h += `<div class="sect"><h2>On order</h2></div><div class="inv-list">` + camp.orders.map(o => `<div class="inv-row"><div class="part-name"><b>${esc(itemName(o.item))}</b><small>For ${itemFam(o.item)} · arrives ${esc(C.dayName(o.arrive))}</small></div></div>`).join('') + '</div>';
+  return h;
+}
+function upgradesHtml() {
+  const lvl = C.level(camp);
+  return `<div class="sect"><h2>Shop upgrades</h2><p>Better tools let you take bigger jobs.</p></div><div class="up-grid">` + Object.entries(C.UPGRADES).map(([id, u]) => {
+    const own = camp.ups[id], locked = u.level > lvl;
+    return `<div class="up-card${own ? ' is-owned' : ''}"><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p><div class="up-buy">${own ? '<b>Owned</b>' : locked ? `<span class="lock">🔒 Needs reputation: ${esc(C.LEVELS[u.level].name)}</span>` : `<button class="pri" data-up="${id}" ${camp.money < u.price ? 'disabled' : ''}>Buy ${fmt$(u.price)}</button>`}</div></div>`;
+  }).join('') + '</div>';
+}
+function bindCamp(root) {
+  root.querySelectorAll('[data-mail]').forEach(b => b.onclick = () => { cui.mail = b.dataset.mail || null; renderCamp(); });
+  root.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => {
+    const r = C.accept(camp, b.dataset.accept); if (!r.ok) return toast(r.msg);
+    campPersist(); chime(true);
+    if (r.job.deposit) toast(`Accepted. ${firstName(r.job.from)} paid a ${fmt$(r.job.deposit)} deposit for parts.`, 3600); else
+    toast(camp.stands.includes(r.job.id) ? `Accepted. The ${r.job.car} is on your engine stand.` : `Accepted. The ${r.job.car} is parked outside until a stand is free.`, 3600);
+    renderCamp();
+  });
+  root.querySelectorAll('[data-decline]').forEach(b => b.onclick = () => { C.decline(camp, b.dataset.decline); campPersist(); renderCamp(); });
+  root.querySelectorAll('[data-work]').forEach(b => b.onclick = () => campWork(b.dataset.work));
+  root.querySelectorAll('[data-giveup]').forEach(b => b.onclick = () => giveUp(b.dataset.giveup));
+  root.querySelectorAll('[data-shopjob]').forEach(b => b.onclick = () => { cui.shopJob = b.dataset.shopjob; renderCamp(); });
+  bindShop(root, () => renderCamp(), cui.shopJob);
+  root.querySelectorAll('[data-sell]').forEach(b => b.onclick = () => { const r = C.sell(camp, b.dataset.sell); if (r.ok) { campPersist(); toast('Sold for ' + fmt$(r.value)); renderCamp(); } else if (r.msg) toast(r.msg); });
+  root.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+    const u = C.UPGRADES[b.dataset.up];
+    modal('Buy ' + u.name.toLowerCase() + '?', `<p>${esc(u.desc)}</p><p>Costs <b>${fmt$(u.price)}</b>. You have ${fmt$(camp.money)}.</p>`, [{ label: 'Cancel' }, { label: 'Buy', pri: true, act: () => { const r = C.buyUpgrade(camp, b.dataset.up); if (!r.ok) return void toast(r.msg || 'Not possible'); campPersist(); chime(true); renderCamp(); } }]);
+  });
+}
+function bindShop(root, rerender, jobId) {
+  const ex = root.querySelector('#cexpress'); if (ex) ex.onchange = () => { cui.express = ex.checked; rerender(); };
+  root.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cui.cat = b.dataset.cat; rerender(); });
+  root.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+    const [type, brand] = b.dataset.buy.split('|'), job = camp.jobs[jobId];
+    const r = C.order(camp, type, brand, job.e.fam, job.e.d, cui.express);
+    if (!r.ok) return toast(r.msg);
+    campPersist(); toast(`Ordered: ${C.BRANDS[brand].name} ${lowerFirst(C.PARTS[type].name)} for ${fmt$(r.cost)}. It arrives ${C.dayName(r.arrive)}.`, 3600);
+    rerender(); if (shop.camp) renderCampTop();
+  });
+  root.querySelectorAll('[data-part3d]').forEach(el => { el.addEventListener('pointerenter', () => w3Hook('highlight', el.dataset.part3d || null)); el.addEventListener('pointerleave', () => w3Hook('highlight', null)); });
+}
+function giveUp(id) {
+  const j = camp.jobs[id];
+  modal('Give up this job?', `<p>${esc(j.from)} gets the ${esc(j.car)} back unfinished and pays nothing. Reputation ${C.REP_ABANDON}. Your own parts come off the engine and go back in stock as used.</p>`,
+    [{ label: 'Keep working' }, { label: 'Give up', pri: true, act: () => { C.abandon(camp, id); campPersist(); if (shop.camp && shop.camp.id === id) campLeaveShop(); else renderCamp(); } }]);
+}
+function askEndDay() {
+  const left = C.hoursLeft(camp);
+  if (left >= 1) modal('End the day?', `<p>You still have ${C.fmtHours(left)} today. Unused hours are lost.</p>`, [{ label: 'Keep working' }, { label: 'End day', pri: true, act: campEndDay }]);
+  else campEndDay();
+}
+function campEndDay() {
+  const out = C.endDay(camp); campPersist();
+  const msg = [];
+  if (out.arrived.length) msg.push(`${out.arrived.length} part${out.arrived.length > 1 ? 's' : ''} arrived`);
+  if (out.offers.length) msg.push(`${out.offers.length} new job offer${out.offers.length > 1 ? 's' : ''}`);
+  for (const j of out.failed) msg.push(`${firstName(j.from)} took the ${j.car} elsewhere`);
+  toast(`Good morning. ${C.dayName(camp.day)}. ${msg.join(' · ') || 'A quiet morning.'}`, 4200);
+  if (shop.camp && !$('#shop').hidden) { if (camp.jobs[shop.camp.id].status !== 'active') campLeaveShop(); else { renderCampTop(); renderPane(); } }
+  else renderCamp();
+}
+// an action came back with { ok:false }. Out of time: offer to end the day.
+// (deferred, because it is often called from inside another modal's button, which closes afterwards)
+function campNo(r) {
+  if (r.time) setTimeout(() => modal('Out of time today', `<p>${esc(r.msg)}</p>`, [{ label: 'Not now' }, { label: 'End day', pri: true, act: campEndDay }]), 0);
+  else toast(r.msg || 'Not possible');
+}
+
+// ── campaign workshop
+const campJob = () => shop.camp && camp.jobs[shop.camp.id];
+const SANDBOX_TABS = $('#tabs').innerHTML;
+const CAMP_TABS = [['job', 'Job'], ['inspect', 'Inspect'], ['parts', 'Parts'], ['order', 'Order'], ['tune', 'Tune'], ['machine', 'Machining']];
+const SLOT3D = { block: 'block', crank: 'crank', rods: 'rods', pistons: 'pistons', head: 'head', cam: 'cam', vvt: 'cam', induction: 'fuel', boost: 'turbo', intercooler: 'intercooler', exhaust: 'exhaust' };
+// optional Workshop3D extras (see AGENTS.md). Missing ones are skipped, and an error in one only logs.
+function w3Hook(fn, ...args) {
+  if (!w3.api || !w3.mounted || typeof w3.api[fn] !== 'function') return;
+  try { const r = w3.api[fn](...args); if (r && typeof r.then === 'function') r.then(null, e => console.warn('Workshop3D.' + fn + ' failed', e)); } catch (e) { console.warn('Workshop3D.' + fn + ' failed', e); }
+}
+function campMode(on) {
+  $('#tabs').innerHTML = on ? CAMP_TABS.map(([t, n]) => `<button data-t="${t}" aria-selected="false">${n}</button>`).join('') : SANDBOX_TABS;
+  $('#bstress').hidden = on; $('#bdeliver').hidden = true; $('#bdrive').hidden = !on; $('#bhand').hidden = !on; $('#wclock').hidden = !on;
+  $('#shop').classList.toggle('is-campaign', on);
+  if (!on) { $('#engempty').hidden = true; w3Hook('setCondition', {}); w3Hook('highlight', null); w3Hook('onPick', null); }
+}
+function campWork(id) {
+  const job = camp.jobs[id];
+  if (camp.stands.includes(id) || camp.stands.includes(null)) { C.mount(camp, id); campPersist(); return campOpenShop(id); }
+  modal('The engine stand is busy', `<p>${camp.stands.map(x => esc(camp.jobs[x].car)).join(' and ')} ${camp.stands.length > 1 ? 'are' : 'is'} on the stand${camp.stands.length > 1 ? 's' : ''}. Swapping the ${esc(job.car)} on takes 1 hour.</p>`,
+    [{ label: 'Cancel' }].concat(camp.stands.map((x, i) => ({ label: 'Swap out the ' + camp.jobs[x].car, pri: i === 0, act: () => { const r = C.mount(camp, id, i); if (!r.ok) return void campNo(r); campPersist(); campOpenShop(id); } }))));
+}
+function campOpenShop(id) {
+  shop.lesson = null; updateHl();
+  shop.ct = null; shop.camp = { id }; shop.dead = false; shop.test = null; shop.coach = -1; shop.rpm = 0;
+  shop.d = camp.jobs[id].e.d; cui.tune = null;
+  deltaBase = null; $('#delta').hidden = true;
+  campMode(true); show('shop');
+  engView.resize(); dyno.resize();
+  recompute(); setTab('job'); renderCampTop();
+  w3Hook('onPick', part => campPick(part)); w3Hook('setCondition', C.conditions(camp.jobs[id])); w3Hook('highlight', null);
+}
+function campLeaveShop() {
+  engineSound(false); shop.test = null; shop.rev = false;
+  campMode(false); shop.camp = null; shop.d = null;
+  openCamp('jobs');
+}
+function renderCampTop() {
+  const job = campJob(); if (!job) return;
+  $('#wclient').textContent = `${job.from} · ${job.car} · due ${C.dayName(job.due)} (${dueText(job)})`;
+  $('#wtitle').textContent = C.famName(job, job.e);
+  $('#wclock').innerHTML = `${C.dayName(camp.day)} · ${C.fmtHours(C.hoursLeft(camp))} left<span class="wclock-money"> · ${fmt$(camp.money)}</span>`;
+}
+$('#wclock').onclick = () => askEndDay();
+const campRunnable = () => { const j = campJob(); return !!j && C.complete(j.e); };
+// after any change to the engine: the model may have replaced e.d (a new block), so re-point shop.d
+function campAfter() {
+  const job = campJob(); if (!job) return;
+  shop.d = job.e.d; campPersist(); recompute(); renderPane(); renderCampTop();
+  w3Hook('setCondition', C.conditions(job));
+}
+function campAnalyze(job) {
+  const f = job.e.faults.flatMap(k => C.FAULTS[k].sym || []);
+  shop.campShake = f.includes('misfire') ? 2.4 : f.includes('rodknock') ? 1.6 : f.includes('roughidle') ? 1.1 : 0; // you can see it run rough
+  return F.analyze(C.effective(job.e), C.ctxOf(job));
+}
+const pullCache = { key: '', a: null };
+function pullA(job) {
+  const p = job.e.pull; if (!p) return null;
+  const key = JSON.stringify(p.d); if (key !== pullCache.key) { pullCache.key = key; pullCache.a = F.analyze(p.d, C.ctxOf(job)); }
+  return pullCache.a;
+}
+const STATIC_REQS = ['weight', 'disp', 'pump', 'regular', 'na', 'redline'];
+function campReqs() {
+  const job = campJob(), e = job.e, p = e.pull, pa = pullA(job);
+  let h = `<div class="rh"><b>${KIND[job.kind]}</b><span>Due ${esc(C.dayName(job.due))} (${dueText(job)}) · pays ${fmt$(job.budget)} · parts in it ${fmt$(C.partsSpent(e))}</span></div>`;
+  if (job.kind === 'repair') h += `<div class="rq"><i>!</i><span>Complaint: ${esc(job.complaint.map(k => C.SYMPTOMS[k].name.toLowerCase()).join(', '))}</span></div>`;
+  for (const [k, v] of job.reqs) {
+    // weight, size and fuel can be checked on the stand; power and the rest need a dyno pull
+    const R = REQ[k], live = STATIC_REQS.includes(k), src = live ? (C.complete(e) ? shop.a : null) : pa;
+    const known = !!src, val = known ? R.get(src, live ? e.d : p.d, v) : null, ok = known && R.ok(val, v);
+    h += `<div class="rq ${known ? (ok ? 'ok' : 'no') : 'unknown'}"><i>${known ? (ok ? '✓' : '✗') : '?'}</i><span>${esc(R.label(v))}</span><span class="v">${known ? esc(R.fmt(val)) : live ? 'finish the engine' : 'measure on the dyno'}</span></div>`;
+  }
+  const lifeOk = p && p.life >= job.minLife;
+  h += `<div class="rq ${p ? (lifeOk ? 'ok' : 'no') : 'unknown'}"><i>${p ? (lifeOk ? '✓' : '✗') : '?'}</i><span>Lasts ${job.minLife.toLocaleString()} h of ${esc(useText(job))}</span><span class="v">${p ? esc(C.fmtH(p.life) + ' h') : 'dyno estimate'}</span></div>`;
+  if (job.bonus) { const got = job.bonus.k && pa && REQ[job.bonus.k].ok(REQ[job.bonus.k].get(pa, p.d, job.bonus.v), job.bonus.v); h += `<div class="rq bonus${got ? ' got' : ''}"><i>★</i><span>Bonus: ${esc(C.bonusLabel(job.bonus))}</span></div>`; }
+  if (p && p.stale) h += `<div class="rq stale"><i>↻</i><span>You changed the engine after the last dyno pull.</span></div>`;
+  $('#reqs').innerHTML = h;
+}
+function campGauges() {
+  const job = campJob(), p = job.e.pull;
+  $('#gauges').innerHTML = `<div class="gg"><small>RPM</small><b>${Math.round(shop.rpm).toLocaleString()}</b></div>` +
+    (p ? `<div class="gg"><small>Last pull · ${p.stale ? 'before your changes' : 'current'}</small><b>${p.kw.toFixed(p.kw < 20 ? 1 : 0)}</b> kW · <b>${p.tq < 20 ? p.tq.toFixed(1) : Math.round(p.tq)}</b> Nm</div>` : `<div class="gg"><small>Power</small><b>?</b> <span>not measured yet</span></div>`);
+}
+function campPane() {
+  const p = $('#pane'), job = campJob(), e = job.e;
+  let h = '';
+  if (shop.tab === 'job') h = campJobPane(job);
+  else if (shop.tab === 'inspect') h = campInspectPane(job);
+  else if (shop.tab === 'parts') h = campPartsPane(job);
+  else if (shop.tab === 'order') h = shopHtml(job);
+  else if (shop.tab === 'tune') h = campTunePane(job);
+  else h = campMachinePane(job);
+  p.innerHTML = h;
+  campBindPane(p, job);
+  $('#engempty').hidden = !(e.custom && !e.base);
+}
+function campJobPane(job) {
+  const e = job.e, dr = e.drive, p = e.pull;
+  let h = `<div class="job-letter"><div class="mail-head"><b>${esc(job.subject)}</b><small>From ${esc(job.from)}</small></div><div class="mail-body">${pbody(job.body)}</div></div>`;
+  if (job.kind === 'repair') h += `<p class="info">Factory rating for this engine: <b>${C.refKW(job).toFixed(1)} kW</b> (${Math.round(C.refKW(job) * 1.341)} hp). Find what is wrong, fix it, and check your work with a test drive before you hand it back.</p>`;
+  else h += `<ul class="job-reqs">${reqLines(job).map(l => `<li>${esc(l)}</li>`).join('')}${job.bonus ? `<li class="is-bonus">★ Bonus: ${esc(C.bonusLabel(job.bonus))}</li>` : ''}</ul>`;
+  h += `<div class="ctl"><div class="lab"><b>Last test drive</b>${dr ? `<span class="val">${esc(C.dayName(dr.day))}${dr.stale ? ' · before your changes' : ''}</span>` : ''}</div>` +
+    (!dr ? '<p class="info">Not driven yet. A test drive takes an hour and shows what the customer will notice.</p>' : dr.syms.length ? `<ul class="drive-list">${dr.syms.map(k => `<li><b>${esc(C.SYMPTOMS[k].name)}.</b> ${esc(C.SYMPTOMS[k].drive)}</li>`).join('')}</ul>` : '<p class="drive-ok">Drives perfectly. No problems at all.</p>') + '</div>';
+  h += `<div class="ctl"><div class="lab"><b>Last dyno pull</b>${p ? `<span class="val">${p.stale ? 'before your changes' : 'current'}</span>` : ''}</div>` +
+    (!p ? `<p class="info">Not measured yet. ${camp.ups.dyno ? 'Your dyno takes an hour.' : `Without your own dyno, renting City Dyno costs ${fmt$(C.RENT_DYNO.cost)} and ${C.RENT_DYNO.h} hours.`}</p>` :
+      `<div class="stats"><div class="stat"><small>Peak power</small><b>${p.kw.toFixed(1)}</b> <span>kW (${Math.round(p.kw * 1.341)} hp) @ ${p.kwRpm.toLocaleString()}</span></div><div class="stat"><small>Peak torque</small><b>${Math.round(p.tq)}</b> <span>Nm @ ${p.tqRpm.toLocaleString()}</span></div><div class="stat"><small>Durability estimate</small><b>${esc(C.fmtH(p.life))}</b> <span>hours of ${esc(C.USE[job.use].duty.label.split(':')[0].toLowerCase())}</span></div><div class="stat"><small>Pull</small><b>${p.fail ? 'Stopped' : 'Clean'}</b> <span>${p.fail ? esc(p.fail.part) + ' trouble at ' + p.fail.rpm.toLocaleString() + ' rpm' : 'to redline'}</span></div></div>`) + '</div>';
+  h += `<div class="ctl row-actions"><button data-giveup="${job.id}">Give up this job</button></div>`;
+  return h;
+}
+function campInspectPane(job) {
+  const pts = C.inspectPoints(camp, job), e = job.e;
+  if (e.custom) return '<p class="info">This is a new engine you are building. There is nothing to diagnose: fit every part, then test it on the dyno.</p>';
+  let h = `<p class="info">Each check takes time. Wrong guesses cost hours, and parts you did not need cost money. Results stay here.</p>`, area = '';
+  for (const pt of pts) {
+    if (pt.area !== area) { area = pt.area; h += `<h3 class="insp-area">${esc(area)}</h3>`; }
+    const r = e.insp[pt.id];
+    h += `<div class="insp-row${cui.flash === pt.part3d ? ' is-flash' : ''}" data-part3d="${pt.part3d}" data-row="${pt.id}"><div class="part-name"><b>${esc(pt.name)}</b>${r ? `<span class="insp-res res-${r.level}">${esc(r.text)} <small>(${esc(C.dayName(r.day))})</small></span>` : ''}</div>
+      <button data-insp="${pt.id}" ${pt.blocked ? 'disabled' : ''}>${pt.blocked ? esc(pt.blocked) : (r ? 'Again' : 'Inspect') + ' · ' + C.fmtHours(pt.h)}</button></div>`;
+  }
+  return h;
+}
+function campPartsPane(job) {
+  const e = job.e, inv = camp.inv;
+  let h = '';
+  if (!e.custom) h += repairsHtml(job) + `<h3 class="insp-area">Installed parts</h3>`;
+  if (e.custom && !e.base) h += `<p class="job-note">The engine stand is empty. Fit a short block first${inv.some(i => C.PARTS[i.type] && C.PARTS[i.type].slot === 'block') ? '' : ' (order one on the Order tab)'}.</p>`;
+  for (const s of C.SLOTS) {
+    if ((s.custom && !e.custom) || (e.custom && !e.base && s.id !== 'block')) continue;
+    const cur = e.parts[s.id];
+    const cands = inv.filter(it => (it.type === 'orig' ? it.slot : C.PARTS[it.type].slot) === s.id && (it.own === 'shop' || it.own === job.id));
+    if (!cur && s.optional && !cands.length) continue;
+    const need = !cur && (s.id === 'block' || (e.custom && !s.optional) || (s.id === 'pistons' && e.mach.needPistons));
+    h += `<div class="slot-row" data-part3d="${SLOT3D[s.id]}"><div class="part-name"><b>${esc(s.name)}</b><small class="${need ? 'is-missing' : ''}">${cur ? esc(itemName(cur)) + (cur.own === 'shop' ? '' : ' (customer\'s)') : need ? 'Missing' : 'None fitted'}</small></div>`;
+    for (const it of cands) { const why = C.itemFits(camp, job, it); h += `<button class="fit-btn" data-fit="${it.uid}" ${why ? 'disabled' : ''} title="${esc(why || '')}">Fit ${esc(itemName(it))}${it.used ? ' (used)' : ''} · ${why ? esc(why) : C.fmtHours(C.hoursFor(it))}</button>`; }
+    if (cur && e.custom && s.id !== 'block') h += `<button class="fit-btn" data-unfit="${s.id}">Remove</button>`;
+    h += '</div>';
+  }
+  return h;
+}
+function repairsHtml(job) {
+  const e = job.e, reps = camp.inv.filter(it => it.type !== 'orig' && !C.PARTS[it.type].slot && it.fam === e.fam);
+  let h = `<h3 class="insp-area">Repair parts</h3>`;
+  h += reps.length ? reps.map(it => { const why = C.itemFits(camp, job, it); return `<div class="slot-row" data-part3d="${C.PARTS[it.type].part3d}"><div class="part-name"><b>${esc(itemName(it))}</b><small>Used up when fitted</small></div><button class="fit-btn" data-fit="${it.uid}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Fit · ' + C.fmtHours(C.hoursFor(it))}</button></div>`; }).join('')
+      : '<p class="info">No repair parts in stock for this engine. Order them on the Order tab.</p>';
+  if (e.repairs.length) h += `<p class="info">Fitted so far: ${e.repairs.map(r => esc(lowerFirst(r.name))).join(', ')}.</p>`;
+  return h;
+}
+function campTunePane(job) {
+  const d = job.e.d, t = cui.tune || (cui.tune = { redline: d.redline, boost: d.boost });
+  const row = (f, title, lo, hi, st, fmtv, info) => `<div class="ctl"><div class="lab"><b>${title}</b><span class="val" data-tv="${f}">${fmtv(t[f])}</span></div><div class="sl"><button data-tdec="${f}" aria-label="Decrease">−</button><input type="range" data-tune="${f}" min="${lo}" max="${hi}" step="${st}" value="${t[f]}" aria-label="${title}"><button data-tinc="${f}" aria-label="Increase">+</button></div><p class="info">${info}</p></div>`;
+  let h = '<p class="info">Set the rev limit and boost, then apply the tune. Each tuning session takes 30 minutes.</p>';
+  h += row('redline', 'Redline', 2500, 13000, 100, VALFMT.redline, INFO.redline);
+  if (d.aspiration !== 'na') h += row('boost', 'Boost', 0.1, 2.5, 0.05, VALFMT.boost, INFO.boost);
+  const changed = t.redline !== d.redline || (d.aspiration !== 'na' && Math.abs(t.boost - d.boost) > 1e-9);
+  h += `<div class="ctl row-actions"><button class="pri" id="tapply" ${changed ? '' : 'disabled'}>Apply tune · 30 min</button><button id="treset" ${changed ? '' : 'disabled'}>Undo</button></div>`;
+  return h;
+}
+function campMachinePane(job) {
+  if (!camp.ups.machining) return `<p class="info">Machining needs machining tools (${fmt$(C.UPGRADES.machining.price)}, ${esc(C.LEVELS[C.UPGRADES.machining.level].name)}). Buy them in the shop upgrades.</p>`;
+  const e = job.e;
+  return Object.entries(C.MACHINING).map(([op, m]) => {
+    const n = op === 'overbore' ? e.mach.bore : Math.round(e.mach.cr * 2);
+    return `<div class="ctl"><div class="lab"><b>${esc(m.name)}</b><span class="val">done ${n} of ${m.max}</span></div><p class="info">${esc(m.desc)}</p><button data-mach="${op}" ${n >= m.max || (e.custom && !e.base) ? 'disabled' : ''}>Machine · ${C.fmtHours(m.h)} · ${fmt$(m.cost)}</button></div>`;
+  }).join('') + `<p class="info">Bore now ${e.d.bore.toFixed(1)} mm · compression ${e.d.cr.toFixed(1)} : 1.</p>`;
+}
+function campBindPane(p, job) {
+  p.querySelectorAll('[data-giveup]').forEach(b => b.onclick = () => giveUp(b.dataset.giveup));
+  p.querySelectorAll('[data-insp]').forEach(b => b.onclick = () => {
+    const r = C.inspect(camp, job.id, b.dataset.insp); if (!r.ok) return campNo(r);
+    w3Hook('highlight', r.pt.part3d); campAfter();
+    if (r.r.level === 'bad') chime(false);
+  });
+  p.querySelectorAll('[data-part3d]').forEach(el => { el.addEventListener('pointerenter', () => w3Hook('highlight', el.dataset.part3d || null)); el.addEventListener('pointerleave', () => w3Hook('highlight', null)); });
+  p.querySelectorAll('[data-fit]').forEach(b => b.onclick = () => {
+    const it = camp.inv.find(x => x.uid === b.dataset.fit), r = C.fit(camp, job.id, b.dataset.fit); if (!r.ok) return campNo(r);
+    toast(`Fitted: ${itemName(it)} (${C.fmtHours(r.h)}).${r.removed ? ' The old part is in stock.' : ''}`, 3200); campAfter();
+  });
+  p.querySelectorAll('[data-unfit]').forEach(b => b.onclick = () => { const r = C.remove(camp, job.id, b.dataset.unfit); if (!r.ok) return campNo(r); campAfter(); });
+  p.querySelectorAll('[data-mach]').forEach(b => b.onclick = () => {
+    const op = b.dataset.mach;
+    const go = () => { const r = C.machine(camp, job.id, op); if (!r.ok) return void campNo(r); toast(op === 'overbore' ? 'Bored out. Fit new pistons before it can run.' : 'Heads milled.', 3200); campAfter(); };
+    if (op === 'overbore' && job.e.parts.pistons) modal('Bore out the cylinders?', `<p>The pistons that are in it now${job.e.parts.pistons.own === 'shop' ? ', which you paid for,' : ''} will not fit afterwards and get scrapped. You will need new pistons.</p>`, [{ label: 'Cancel' }, { label: 'Bore it out', pri: true, act: go }]);
+    else go();
+  });
+  // tune drafts
+  const t = cui.tune;
+  if (t) {
+    const setv = (f, v) => { const [lo, hi, st] = f === 'redline' ? [2500, 13000, 100] : [0.1, 2.5, 0.05]; t[f] = Math.round(clamp(v, lo, hi) / st) * st; if (f === 'boost') t[f] = Math.round(t[f] * 100) / 100; const r = p.querySelector(`[data-tune="${f}"]`); if (r) r.value = t[f]; const l = p.querySelector(`[data-tv="${f}"]`); if (l) l.textContent = VALFMT[f](t[f]); const d = job.e.d, ch = t.redline !== d.redline || (d.aspiration !== 'na' && Math.abs(t.boost - d.boost) > 1e-9); const a = $('#tapply'), u = $('#treset'); if (a) a.disabled = !ch; if (u) u.disabled = !ch; };
+    p.querySelectorAll('[data-tune]').forEach(r => r.addEventListener('input', () => setv(r.dataset.tune, +r.value)));
+    p.querySelectorAll('[data-tdec]').forEach(b => hold(b, () => setv(b.dataset.tdec, t[b.dataset.tdec] - (b.dataset.tdec === 'redline' ? 100 : 0.05))));
+    p.querySelectorAll('[data-tinc]').forEach(b => hold(b, () => setv(b.dataset.tinc, t[b.dataset.tinc] + (b.dataset.tinc === 'redline' ? 100 : 0.05))));
+    const ap = $('#tapply'); if (ap) ap.onclick = () => { const r = C.tune(camp, job.id, t); if (!r.ok) return campNo(r); cui.tune = null; toast('Tune applied.'); campAfter(); };
+    const rs = $('#treset'); if (rs) rs.onclick = () => { cui.tune = null; renderPane(); };
+  }
+  bindShop(p, () => renderPane(), job.id);
+}
+// Workshop3D.onPick: the player clicked a part in the 3D view
+function campPick(part) {
+  if (!shop.camp || !part) return;
+  cui.flash = part; setTab('inspect');
+  const row = $('#pane').querySelector(`.insp-row[data-part3d="${CSS.escape(part)}"]`);
+  if (row) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(() => { cui.flash = null; }, 0);
+}
+function campDyno() {
+  const job = campJob(); if (shop.test) return;
+  if (!C.complete(job.e)) return toast('Finish the engine first. Missing: ' + C.missing(job.e).map(s => C.SLOTS.find(x => x.id === s).name.toLowerCase()).join(', ') + '.');
+  const go = () => { const r = C.dynoTime(camp); if (!r.ok) return void campNo(r); campPersist(); renderCampTop(); startDyno(); };
+  if (camp.ups.dyno) go();
+  else modal('Rent dyno time?', `<p>You do not have a dyno yet. City Dyno charges <b>${fmt$(C.RENT_DYNO.cost)}</b>, and the trip there and back takes <b>${C.RENT_DYNO.h} hours</b>.</p>`, [{ label: 'Cancel' }, { label: `Rent for ${fmt$(C.RENT_DYNO.cost)}`, pri: true, act: go }]);
+}
+function campFinishTest(t) {
+  const job = campJob(); if (!job || t.kind !== 'dyno') return;
+  C.recordPull(job, shop.a, t.fail); campPersist(); renderReqs(); renderPane();
+  const p = job.e.pull;
+  if (t.fail) modal('The pull was stopped', `<p style="font-size:18px"><b>${esc(t.fail.part)} trouble at ${t.fail.rpm.toLocaleString()} rpm.</b></p><p>${esc(t.fail.why)}</p><p class="dim">The dyno operator cut the throttle in time, so nothing broke. The customer will not accept an engine that does this.</p>`, [{ label: 'OK', pri: true }]);
+  else toast(`Dyno: ${p.kw.toFixed(1)} kW (${Math.round(p.kw * 1.341)} hp) @ ${p.kwRpm.toLocaleString()} rpm · ${Math.round(p.tq)} Nm · durability about ${C.fmtH(p.life)} h`, 5200);
+}
+function campDrive() {
+  const job = campJob(); if (shop.test) return;
+  const r = C.testDrive(camp, job.id, shop.a); if (!r.ok) return campNo(r);
+  campAfter();
+  modal('Test drive', r.syms.length ? `<ul class="drive-list">${r.syms.map(k => `<li><b>${esc(C.SYMPTOMS[k].name)}.</b> ${esc(C.SYMPTOMS[k].drive)}</li>`).join('')}</ul>` : '<p class="drive-ok">It drives perfectly. No problems at all.</p>', [{ label: 'Back to work', pri: true }]);
+}
+function campHand() {
+  const job = campJob(); if (shop.test) return;
+  modal('Hand it back?', `<p>${esc(firstName(job.from))} will check the ${esc(job.car)} ${job.kind === 'repair' ? 'on a drive' : 'on their own dyno'}. If something is wrong, they bring it straight back: you lose an hour and some reputation.</p>`,
+    [{ label: 'Not yet' }, { label: 'Hand it back', pri: true, act: () => {
+      const a = shop.a, r = C.handBack(camp, job.id, a, C.complete(job.e) ? dynoFailure(a) : null);
+      campPersist(); renderCampTop();
+      if (!r.ok) { chime(false); setTimeout(() => modal('They brought it back', `<p>${esc(firstName(job.from))} is not happy:</p><ul class="mlist">${r.problems.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul><p class="dim">Reputation ${C.REP_REJECTED}. That cost you an hour.</p>`, [{ label: 'Back to work', pri: true }]), 0); return; }
+      const s = r.res; chime(true); campLeaveShop();
+      setTimeout(() => modal('Job done', `<div class="big">${[0, 1, 2, 3, 4].map(i => `<span class="${i < s.stars ? 'on' : ''}">★</span>`).join('')}</div>
+        <ul class="mlist"><li class="${s.late ? 'no' : 'ok'}">${s.late ? `${s.late} day${s.late > 1 ? 's' : ''} late: paid ${Math.round(s.pay / job.budget * 100)}%` : 'On time'}</li>${job.bonus ? `<li class="${s.bonus ? 'ok' : 'no'}">${esc(C.bonusLabel(job.bonus))}</li>` : ''}${job.kind !== 'repair' ? `<li class="${s.over ? 'no' : 'ok'}">Parts ${fmt$(s.spent)} of the ${fmt$(job.budget)} budget</li>` : ''}</ul>
+        <div class="money">+${fmt$(s.paid)}</div><p class="dim center">${s.deposit ? `Plus the ${fmt$(s.deposit)} deposit: ${fmt$(s.pay)} in total. ` : ''}Parts you put in: ${fmt$(s.spent)} · reputation ${s.rep >= 0 ? '+' : ''}${s.rep}</p>`,
+        [{ label: 'Back to the shop', pri: true }]), 0);
+    } }]);
+}
+$('#bdrive').onclick = campDrive;
+$('#bhand').onclick = campHand;
+
 window.addEventListener('beforeunload', storeWork);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { storeWork(); engineSound(false); } });
-renderOffice();
+renderOffice(); renderHome();
 }
 </script>
 </body>
