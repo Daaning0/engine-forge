@@ -8,158 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0d1014;--p1:#14181e;--p2:#1a1f27;--p3:#232a35;--line:#2d3542;--ink:#eef1f5;--dim:#98a2b3;--or:#ff7a1a;--orl:#ffb070;--cy:#46c2ff;--ok:#56d98a;--bad:#ff5a52;--gold:#ffcd57;--head:'Saira Condensed',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;background:var(--p3);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
-[hidden]{display:none!important}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column}
-.pri{background:var(--or);color:#1d0c00;border:0;font-family:var(--head);font-weight:700;font-size:18px}
-.num{font-family:var(--mono)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- ─────────── CAMPAIGN AND HOME ─────────── -->
-<style>
-/* home: mode select */
-.home{overflow-y:auto;display:block;background:radial-gradient(ellipse at 70% 30%,#2a1a0e 0%,#0d1014 60%)}
-.home-inner{max-width:980px;margin:0 auto;padding:max(24px,6vh) 16px 48px}
-.home-title{font-size:clamp(48px,8vw,84px);text-transform:uppercase;margin-top:18px}
-.home-title span{color:var(--or);text-shadow:0 0 30px rgba(255,122,26,.45)}
-.home-sub{color:#c9d0db;font-size:18px;margin:8px 0 22px}
-.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.mode-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;background:var(--p2);border:1px solid var(--line)}
-.mode-card h2{font-size:34px;text-transform:uppercase}
-.mode-card p{margin:0;color:#c3cad6}
-.mode-campaign{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
-.mode-save{font-size:14px;color:var(--dim)!important;flex:1}
-.mode-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.mode-actions button{min-height:52px;padding:0 20px}
-/* campaign hub */
-.camp-bar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--p1);flex-wrap:wrap}
-.camp-name{display:flex;flex-direction:column;line-height:1.1}
-.camp-name b{font-family:var(--head);font-size:22px}
-.camp-name small{color:var(--dim);font-size:13px}
-.camp-day{font-size:16px}
-.camp-endday{min-height:44px;padding:0 16px}
-.camp-tabs{background:var(--p1)}
-.camp-tabs .count{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--or);color:#1d0c00;font-size:13px;line-height:20px;text-align:center}
-.camp-body{flex:1;min-height:0;overflow-y:auto;background:var(--p3)}
-.camp-wrap{max-width:1240px;margin:0 auto;padding:6px 14px 60px}
-.camp-wrap .sect{margin:16px 0 10px}
-.empty{color:var(--dim)}
-.dim{color:var(--dim)}
-.center{text-align:center}
-.badge{display:inline-block;padding:0 8px;border-radius:99px;background:var(--p3);border:1px solid var(--line);font-size:12px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:var(--dim);vertical-align:1px}
-.badge-new{background:#3a2413;border-color:var(--or);color:#ffd2ac}
-.stars{color:#3b4352;letter-spacing:1px}.stars .is-on{color:var(--gold)}
-/* inbox */
-.mail-layout{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
-.mail-list{display:flex;flex-direction:column;gap:4px}
-.mail-row{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-align:left;padding:8px 12px;min-height:56px;background:var(--p2);border-radius:10px}
-.mail-row.is-unread{border-color:#4a5568}.mail-row.is-unread .mail-subject,.mail-row.is-unread .mail-from{font-weight:600;color:#fff}
-.mail-row.is-unread .mail-from::before{content:"● ";color:var(--or)}
-.mail-row.is-open{border-color:var(--or);background:#2a1f17}
-.mail-from{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mail-day{font-size:12px;color:var(--dim)}
-.mail-subject{grid-column:1/-1;font-size:15px}
-.mail-view{background:var(--p2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.mail-empty{color:var(--dim)}
-.mail-close{display:none;margin-bottom:8px;min-height:38px}
-.mail-head b{display:block;font-family:var(--head);font-size:26px;line-height:1.1}
-.mail-head small{color:var(--dim)}
-.mail-body{margin:10px 0;line-height:1.55}
-@media (max-width:899px){
-  .mail-layout{grid-template-columns:1fr}
-  .mail-layout.has-open .mail-list{display:none}
-  .mail-layout:not(.has-open) .mail-view{display:none}
-  .mail-close{display:inline-flex;align-items:center}
-}
-/* job cards */
-.job-card{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--p1);border:1px solid var(--line)}
-.job-kind{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--orl);font-weight:600}
-.job-title{font-family:var(--head);font-weight:700;font-size:24px;line-height:1.1}
-.job-from{color:var(--dim);font-size:14px}
-.job-meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0;color:#c3cad6}
-.job-meta .pay{color:var(--ok)}
-.job-reqs{margin:6px 0;padding-left:20px;font-size:14px}
-.job-reqs .is-bonus{color:var(--gold);list-style:none;margin-left:-16px}
-.job-note{font-size:14px;color:#aab3c2;margin:6px 0}
-.job-warn{font-size:14px;color:#ffcfa6;background:#2a1a10;border:1px solid #6b3a17;border-radius:8px;padding:6px 10px;margin:6px 0}
-.job-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.job-expire{font-size:13px;color:var(--dim)}
-.job-closed{color:var(--dim)}
-.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-.job-tile{padding:12px 14px;border-radius:12px;background:var(--p2);border:1px solid var(--line);display:flex;flex-direction:column}
-.job-tile .job-actions{margin-top:auto;padding-top:8px}
-.job-tile.is-late{border-color:#7a2f2b}
-.hist{display:flex;flex-direction:column;gap:4px}
-.hist-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px 12px;border-radius:10px;background:var(--p2);font-size:14px}
-.hist-lost{color:var(--bad)}
-/* calendar */
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal-head{font-size:12px;color:var(--dim);text-align:center;text-transform:uppercase;letter-spacing:1px}
-.cal-day{min-height:86px;padding:4px 6px;border-radius:8px;background:var(--p2);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;overflow:hidden}
-.cal-day.is-today{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
-.cal-day.is-past{opacity:.45}
-.cal-num{font-family:var(--head);font-weight:700;font-size:18px;line-height:1}
-.cal-ev{font-size:11.5px;line-height:1.25;padding:2px 5px;border-radius:5px;background:var(--p3);overflow-wrap:anywhere}
-.ev-due{background:#3a2413;color:#ffd2ac}
-.ev-late{background:#3a1715;color:#ffaaa4}
-.ev-part{background:#132235;color:#9fd9ff}
-.ev-offer{background:#24262c;color:var(--dim)}
-/* parts and stock */
-.job-pick{margin-bottom:8px}
-.shop-for{font-size:14px;color:#c3cad6;margin:4px 0}
-.shop-cats{margin:8px 0}
-.part-row,.inv-row,.slot-row,.insp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:10px;background:var(--p2);border:1px solid var(--line)}
-.part-name{flex:1 1 220px;display:flex;flex-direction:column}
-.part-name b{font-weight:600}
-.part-name small{font-size:13px;color:var(--dim)}
-.part-name small.is-missing{color:var(--bad);font-weight:600}
-.brand-btns{display:flex;flex-wrap:wrap;gap:6px}
-.brand-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:118px;padding:4px 10px;line-height:1.2;text-align:left;background:var(--p3)}
-.brand-btn span{font-size:12px;color:var(--dim)}
-.brand-btn b{font-family:var(--head);font-size:18px;color:var(--ok)}
-.brand-btn small{font-size:11.5px;color:var(--dim)}
-.brand-btn.is-locked b{color:var(--dim)}
-.inv-list{display:flex;flex-direction:column}
-.up-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.up-card{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--p2);border:1px solid var(--line)}
-.up-card h3{font-size:22px}
-.up-card p{margin:0;font-size:14px;color:#c3cad6;flex:1}
-.up-card.is-owned{border-color:#2f5a42;background:#132019}
-.up-card.is-owned .up-buy b{color:var(--ok)}
-.lock{font-size:14px;color:var(--dim)}
-/* campaign workshop */
-.wclock{flex:none;font-family:var(--head);font-weight:700;font-size:15px;background:var(--p2);padding:0 10px}
-.rq.unknown i{color:var(--dim)}.rq.unknown .v{color:var(--dim)}
-.rq.stale{color:var(--gold);font-size:13px}
-.job-letter{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.job-letter .mail-head b{font-size:20px}
-.job-letter .mail-body{font-size:14.5px;margin:6px 0 0}
-.insp-area{font-size:17px;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);margin:14px 0 2px}
-.insp-res{font-size:14px;margin-top:2px}
-.insp-res small{color:var(--dim)}
-.res-ok{color:#a8e8c0}.res-clue{color:var(--gold)}.res-bad{color:#ff9d97;font-weight:600}
-.insp-row.is-flash{border-color:var(--cy);box-shadow:0 0 0 2px var(--cy)}
-.fit-btn{min-height:40px;font-size:14px;text-align:left}
-.drive-list{margin:6px 0;padding-left:20px}.drive-list li{margin:4px 0}
-.drive-ok{color:var(--ok);font-weight:600}
-.row-actions{display:flex;gap:8px;flex-wrap:wrap}
-.stand-empty{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--dim);font-size:16px;background:radial-gradient(ellipse at 50% 60%,#1f1a16 0%,#0d1014 70%)}
-.stand-empty b{display:block;font-family:var(--head);font-size:26px;color:var(--ink)}
-@media (max-width:899px){.camp-name small{display:none}.camp-day{font-size:14px}.wclock{font-size:13px}}
-/* phones: the campaign bar has more buttons, so the title takes its own row */
-@media (max-width:560px){.is-campaign .wtop{flex-wrap:wrap}.is-campaign .wtop .ttl{flex:1 1 calc(100% - 60px)}.is-campaign .wtop .sp{display:none}.wclock-money{display:none}}
-</style>
 <!-- ─────────── HOME: pick a mode ─────────── -->
 <section id="home" class="screen home">
   <div class="home-inner">
@@ -171,13 +24,13 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
         <h2>Campaign</h2>
         <p>Run a small engine repair shop. Jobs arrive by email: diagnose faults, order parts, beat the deadline, and grow from a back-street garage into a race engine builder.</p>
         <p class="mode-save" id="hcampsave"></p>
-        <div class="mode-actions"><button class="pri" id="hcont">Start campaign</button><button id="hnew" hidden>New campaign</button></div>
+        <div class="mode-actions"><button class="btn-primary" id="hcont">Start campaign</button><button id="hnew" hidden>New campaign</button></div>
       </div>
       <div class="mode-card mode-sandbox">
         <h2>Sandbox</h2>
         <p>Free engine design: Engine School, contracts, research and free build. Everything you had before is here.</p>
         <p class="mode-save" id="hsandsave"></p>
-        <div class="mode-actions"><button class="pri" id="hsand">Open Sandbox</button></div>
+        <div class="mode-actions"><button class="btn-primary" id="hsand">Open Sandbox</button></div>
       </div>
     </div>
   </div>
@@ -186,14 +39,14 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
 <!-- ─────────── CAMPAIGN HUB ─────────── -->
 <section id="camp" class="screen camp" hidden>
   <div class="camp-bar">
-    <button class="ib" id="cback" aria-label="Back to mode select">←</button>
+    <button class="btn-icon" id="cback" aria-label="Back to mode select">←</button>
     <div class="camp-name"><b>Halden Street Garage</b><small id="clevel"></small></div>
-    <div class="sp"></div>
+    <div class="spacer"></div>
     <span class="chip camp-day" id="cday"></span>
     <span class="chip money">$<b id="cmoney">0</b></span>
     <span class="chip">Rep <b id="crep">0</b></span>
-    <button class="ib" id="csound" aria-label="Sound on or off">♪</button>
-    <button class="pri camp-endday" id="cend">End day</button>
+    <button class="btn-icon" id="csound" aria-label="Sound on or off">♪</button>
+    <button class="btn-primary camp-endday" id="cend">End day</button>
   </div>
   <div class="tabs camp-tabs" role="tablist" id="ctabs">
     <button data-c="inbox" aria-selected="true">Inbox</button>
@@ -207,60 +60,11 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
 </section>
 
 <!-- ─────────── OFFICE ─────────── -->
-<style>
-#office{overflow-y:auto;display:block}
-.obar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 16px;background:rgba(13,16,20,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-family:var(--head);font-weight:700;font-size:24px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-.logo svg{width:26px;height:26px}
-.sp{flex:1}
-.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:18px;padding:4px 12px;border-radius:99px;background:var(--p2);border:1px solid var(--line)}
-.chip b{color:var(--gold)} .chip.money b{color:var(--ok)}
-.hero{position:relative;height:min(50vh,460px);min-height:300px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 70% 60%,#2a1a0e 0%,#0d1014 65%)}
-.hero canvas{position:absolute;right:0;top:0;height:100%;width:62%}
-.hero .txt{position:absolute;left:max(16px,4vw);top:50%;transform:translateY(-50%);max-width:480px}
-.hero h1{font-size:clamp(44px,7vw,72px);text-transform:uppercase}
-.hero h1 span{color:var(--or);text-shadow:0 0 30px rgba(255,122,26,.45)}
-.hero p{color:#c9d0db;font-size:18px;margin:10px 0 18px}
-.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
-.sect{display:flex;align-items:baseline;gap:12px;margin:24px 0 10px;flex-wrap:wrap}
-.sect h2{font-size:32px;text-transform:uppercase}
-.sect p{margin:0;color:var(--dim)}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-.ct{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:var(--p2);border:1px solid var(--line);min-height:150px}
-.ct:hover{border-color:#455063}
-.ct .ic{width:54px;height:36px;color:var(--orl)}
-.ct .cl{font-size:13px;color:var(--dim)}
-.ct h3{font-size:24px}
-.ct .pay{font-family:var(--head);font-weight:700;color:var(--ok);font-size:18px}
-.ct .st{color:#3b4352;font-size:20px;letter-spacing:2px}.ct .st .on{color:var(--gold)}
-.ct.lock{opacity:.5}
-.ct .lk{font-size:14px;color:var(--dim)}
-.ct.new{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.rs{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--p1);border:1px solid var(--line)}
-.rs h3{font-size:20px}
-.rs p{margin:0;font-size:14px;color:#c3cad6;flex:1}
-.rs .rb{display:flex;align-items:center;gap:8px}
-.rs.own{border-color:#2f5a42;background:#132019}
-.rs.own .rb b{color:var(--ok)}
-.rs .need{font-size:13px;color:var(--dim)}
-.garage{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.gd{padding:12px;border-radius:12px;background:var(--p1);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.gd b{font-family:var(--head);font-size:20px}.gd span{font-size:14px;color:var(--dim)}
-.gd .row{display:flex;gap:6px;margin-top:6px}.gd .row button{min-height:38px;font-size:14px}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.ls{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;background:var(--p1);border:1px solid var(--line);min-height:64px}
-.ls .ln{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:18px;background:var(--p3);border:1px solid var(--line)}
-.ls b{display:block;font-family:var(--head);font-size:19px;line-height:1.1}.ls small{color:var(--dim);font-size:13px}
-.ls.done .ln{background:#1d3a2a;border-color:#2f6b47;color:var(--ok)}
-.ls.nx{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}.ls.nx .ln{background:var(--cy);color:#04131b;border:0}
-.foot{color:var(--dim);font-size:14px;margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
-</style>
-<section id="office" class="screen" hidden>
-  <div class="obar">
-    <button class="ib" id="ohome" aria-label="Back to mode select">←</button>
+<section id="office" class="screen office" hidden>
+  <div class="office-bar">
+    <button class="btn-icon" id="ohome" aria-label="Back to mode select">←</button>
     <div class="logo"><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="11" rx="2" fill="#ff7a1a"/><rect x="8" y="6" width="16" height="1.6" fill="#0d1014"/><path d="M16 12 L13 23" stroke="#ffb070" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="25" r="5" fill="none" stroke="#ff7a1a" stroke-width="2.6"/><circle cx="13" cy="23" r="1.8" fill="#ffb070"/></svg>Engine Forge</div>
-    <div class="sp"></div>
+    <div class="spacer"></div>
     <span class="chip money">$<b id="omoney">0</b></span>
     <span class="chip">★ <b id="orep">0</b></span>
     <button id="osound">Sound on</button>
@@ -268,144 +72,45 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
   </div>
   <div class="hero">
     <canvas id="herocv" aria-label="Animated engine cutaway"></canvas>
-    <div class="txt">
+    <div class="hero-text">
       <h1>Engine <span>Forge</span></h1>
       <p>Design engines piston by piston. Every number matters: get it wrong and the dyno finds out.</p>
-      <button class="pri" id="ocont" style="min-height:52px;padding:0 22px">Start: Lawnmower engine</button> <button id="oskip" hidden style="min-height:52px;background:transparent">Skip to contracts</button>
+      <button class="btn-primary hero-btn" id="ocont">Start: Lawnmower engine</button> <button class="hero-btn hero-skip" id="oskip" hidden>Skip to contracts</button>
     </div>
   </div>
   <div class="wrap">
-    <div class="sect"><h2>Engine School</h2><p id="lprog"></p></div>
-    <div class="lgrid" id="llist"></div>
-    <div class="sect"><h2>Contracts</h2><p>Earn stars to build your reputation. More reputation brings bigger clients.</p></div>
-    <div class="cgrid" id="clist"></div>
-    <div class="sect"><h2>Research</h2><p>Spend profits to unlock new parts and technology.</p></div>
-    <div class="rgrid" id="rlist"></div>
-    <div class="sect"><h2>Garage</h2><p>Saved designs. Free build lets you design anything with the tech you own.</p></div>
+    <div class="section-head"><h2>Engine School</h2><p id="lprog"></p></div>
+    <div class="lesson-grid" id="llist"></div>
+    <div class="section-head"><h2>Contracts</h2><p>Earn stars to build your reputation. More reputation brings bigger clients.</p></div>
+    <div class="contract-grid" id="clist"></div>
+    <div class="section-head"><h2>Research</h2><p>Spend profits to unlock new parts and technology.</p></div>
+    <div class="research-grid" id="rlist"></div>
+    <div class="section-head"><h2>Garage</h2><p>Saved designs. Free build lets you design anything with the tech you own.</p></div>
     <div class="garage" id="glist"></div>
-    <div class="foot">Progress saves automatically. The physics is simplified, but it follows the same rules real engines do: volumetric efficiency, piston speed, knock, valve float, cylinder pressure and heat.</div>
+    <div class="office-foot">Progress saves automatically. The physics is simplified, but it follows the same rules real engines do: volumetric efficiency, piston speed, knock, valve float, cylinder pressure and heat.</div>
   </div>
 </section>
 
 <!-- ─────────── WORKSHOP ─────────── -->
-<style>
-.wtop{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--p1)}
-.wtop .ttl{display:flex;flex-direction:column;line-height:1.1;overflow:hidden}
-.wtop .ttl small{color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtop .ttl b{font-family:var(--head);font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:44px;padding:0;flex:none}
-.wbtn{flex:none;font-family:var(--head);font-weight:700;font-size:17px}
-.wmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.vis{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
-.engbox{flex:1.15 1 0;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 60%,#1f1a16 0%,#0d1014 70%)}
-.engbox canvas,.dynobox canvas{position:absolute;inset:0;width:100%;height:100%}
-.gauges{position:absolute;left:10px;top:10px;z-index:1;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
-.gg{background:rgba(10,12,16,.78);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.15}
-.gg small{display:block;color:var(--dim);font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:11px}
-.gg b{font-size:22px}
-.dynobox{flex:1 1 0;min-height:0;position:relative;border-top:1px solid var(--line);background:#0f1318}
-.side{display:flex;flex-direction:column;min-height:0;background:var(--p2)}
-.reqs{flex:none;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--p1);max-height:34%;overflow-y:auto}
-.reqs .rh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.reqs .rh b{font-family:var(--head);font-size:18px}
-.reqs .rh span{color:var(--dim);font-size:13px}
-.rq{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:1px 0}
-.rq i{font-style:normal;width:16px;flex:none;font-weight:700}
-.rq.ok i{color:var(--ok)}.rq.no i{color:var(--bad)}
-.rq .v{margin-left:auto;font-family:var(--mono);font-size:13px;white-space:nowrap}
-.rq.no .v{color:#ff9d97}.rq.ok .v{color:#a8e8c0}
-.rq.bonus{color:#8a8f99}.rq.bonus i{color:#4a505b}.rq.bonus.got{color:var(--gold)}.rq.bonus.got i{color:var(--gold)}.rq.bonus .v{color:inherit}
-.tabs{flex:none;display:flex;gap:2px;padding:6px 6px 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{flex:none;border-radius:10px 10px 0 0;border-bottom:0;background:transparent;border-color:transparent;color:var(--dim);font-family:var(--head);font-weight:700;font-size:17px;padding:0 12px}
-.tabs button[aria-selected=true]{background:var(--p3);border-color:var(--line);color:var(--ink)}
-.pane{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 40px;background:var(--p3)}
-.ctl{margin:0 0 16px}
-.ctl .lab{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
-.ctl .lab b{font-family:var(--head);font-size:19px}
-.ctl .lab .val{margin-left:auto;font-family:var(--mono);color:var(--orl);font-size:15px}
-.ctl .info{font-size:13.5px;color:#aab3c2;margin:4px 0 0;line-height:1.4}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-height:40px;padding:0 12px;font-size:15px;background:var(--p2)}
-.seg button[aria-pressed=true]{background:#3a2413;border-color:var(--or);color:#ffd2ac}
-.seg button.locked{opacity:.5}
-.seg button.locked::after{content:" 🔒";font-size:12px}
-.sl{display:flex;align-items:center;gap:8px}
-.sl input{flex:1;accent-color:var(--or);height:40px}
-.sl button{width:40px;min-height:40px;padding:0;font-size:20px;flex:none}
-.tog{display:flex;align-items:center;gap:10px;min-height:44px}
-.tog input{width:22px;height:22px;accent-color:var(--or)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.stat{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.stat small{display:block;color:var(--dim);font-size:12px}
-.stat b{font-family:var(--head);font-size:24px;line-height:1.15}
-.stat span{font-size:12px;color:var(--dim)}
-.lf{margin:6px 0}
-.lf .lt{display:flex;font-size:14px}.lf .lt span{margin-left:auto;font-family:var(--mono);font-size:13px}
-.lf .bar{height:8px;border-radius:4px;background:#11151b;overflow:hidden;margin-top:3px}
-.lf .bar u{display:block;height:100%}
-.warn{background:#2a1a10;border:1px solid #6b3a17;color:#ffcfa6;border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:6px}
-.coach{background:#132235;border:1px solid #2c5781;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:15px}
-.coach b{color:var(--cy);font-family:var(--head);font-size:18px}
-.coach.lesson{font-size:16px;line-height:1.45}.coach.lesson div b{color:#fff;font-family:inherit;font-size:inherit}
-.ltask{margin-top:8px;color:#9fd9ff;font-weight:600}
-.lres{margin-top:10px;background:#12301f;border:1px solid #2c6b46;border-radius:10px;padding:8px 10px;color:#c8f3d8}.lres b{color:#fff}
-.ldots{display:flex;gap:5px}.ldots i{width:8px;height:8px;border-radius:50%;background:#2c3a4d}.ldots i.on{background:var(--cy)}.ldots i.d{background:#2f6b47}
-.ctl.hl{border-radius:12px;padding:8px;margin:-8px -8px 8px;box-shadow:0 0 0 2px var(--cy),0 0 22px rgba(70,194,255,.35);animation:hlp 1.6s ease-in-out infinite}
-.engbox.hl,.dynobox.hl{box-shadow:inset 0 0 0 3px var(--cy);animation:hlp 1.6s ease-in-out infinite}
-.hlb{box-shadow:0 0 0 3px var(--cy),0 0 18px rgba(70,194,255,.6);animation:hlp 1.6s ease-in-out infinite}
-@keyframes hlp{50%{box-shadow:0 0 0 2px rgba(70,194,255,.4),0 0 4px rgba(70,194,255,.1)}}
-.delta{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);background:#11161d;font-size:13px}
-.delta b{font-family:var(--head);font-size:15px;color:var(--dim);margin-right:2px}
-.dc{padding:2px 8px;border-radius:99px;font-family:var(--mono);font-size:12.5px}
-.dc.good{background:#163323;color:#8ff0b5}.dc.bad{background:#3a1715;color:#ffaaa4}
-.coach .cn{display:flex;gap:8px;margin-top:8px;align-items:center}
-.coach .cn span{color:var(--dim);font-size:13px;margin-right:auto}
-.coach button{min-height:38px}
-@media (max-width:899px){
-  .wmain{display:flex;flex-direction:column;overflow-y:auto}
-  .vis{flex:none;flex-direction:row;height:min(46vh,340px);border-right:0;border-bottom:1px solid var(--line)}
-  .engbox,.dynobox{flex:1 1 0;border-top:0}
-  .dynobox{border-left:1px solid var(--line)}
-  .side{flex:none;min-height:auto}
-  .reqs{max-height:none}
-  .pane{overflow:visible;flex:none}
-  .wtop .ttl small{display:none}
-  .wbtn{font-size:15px;padding:0 10px}
-}
-@media (max-width:560px){.vis{flex-direction:column;height:auto}.engbox{height:240px;flex:none}.dynobox{height:200px;flex:none;border-left:0;border-top:1px solid var(--line)}}
-/* modal */
-#modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-.mbox{width:min(560px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--p2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.mbox h2{font-size:30px;padding:16px 16px 0;text-transform:uppercase}
-.mbody{padding:10px 16px;overflow:auto}
-.mfoot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
-.big{font-size:44px;letter-spacing:6px;color:#3b4352;text-align:center}.big .on{color:var(--gold);text-shadow:0 0 16px rgba(255,205,87,.5)}
-.mlist{list-style:none;padding:0;margin:8px 0}.mlist li{padding:3px 0}
-.mlist li.ok::before{content:"✓ ";color:var(--ok);font-weight:700}.mlist li.no::before{content:"✗ ";color:var(--bad);font-weight:700}
-.money{font-family:var(--head);font-size:34px;color:var(--ok);text-align:center}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:60;background:#262d39;border:1px solid #3b4557;border-radius:12px;padding:10px 16px;max-width:min(560px,92vw);pointer-events:none}
-#toast.on{opacity:1;transform:translateX(-50%)}
-.mbody input[type=text]{width:100%;font:inherit;color:inherit;background:var(--p3);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;font-size:16px}
-</style>
-<section id="shop" class="screen" hidden>
-  <div class="wtop">
-    <button class="ib" id="wback" aria-label="Back to the office">←</button>
-    <div class="ttl"><small id="wclient"></small><b id="wtitle"></b></div>
-    <div class="sp"></div>
+<section id="shop" class="screen shop" hidden>
+  <div class="shop-bar">
+    <button class="btn-icon" id="wback" aria-label="Back to the office">←</button>
+    <div class="shop-title"><small id="wclient"></small><b id="wtitle"></b></div>
+    <div class="spacer"></div>
     <button class="wclock" id="wclock" hidden></button>
-    <button class="ib" id="wsound" aria-label="Sound on or off">♪</button>
-    <button class="wbtn" id="bdyno">Dyno</button>
-    <button class="wbtn" id="bstress">Stress test</button>
-    <button class="wbtn" id="bdrive" hidden>Test drive</button>
-    <button class="wbtn pri" id="bdeliver">Deliver</button>
-    <button class="wbtn pri" id="bhand" hidden>Hand back</button>
+    <button class="btn-icon" id="wsound" aria-label="Sound on or off">♪</button>
+    <button class="btn-tool" id="bdyno">Dyno</button>
+    <button class="btn-tool" id="bstress">Stress test</button>
+    <button class="btn-tool" id="bdrive" hidden>Test drive</button>
+    <button class="btn-tool btn-primary" id="bdeliver">Deliver</button>
+    <button class="btn-tool btn-primary" id="bhand" hidden>Hand back</button>
   </div>
-  <div class="wmain">
-    <div class="vis">
+  <div class="shop-main">
+    <div class="shop-view">
       <div class="engbox" id="engbox"><canvas id="engcv" aria-label="Engine cutaway"></canvas><div class="gauges" id="gauges"></div><div class="stand-empty" id="engempty" hidden><div><b>Empty engine stand</b>Fit a short block to start the build.</div></div></div>
       <div class="dynobox" id="dynobox"><canvas id="dynocv" aria-label="Dyno chart of torque and power against RPM"></canvas></div>
     </div>
-    <div class="side">
+    <div class="shop-side">
       <div class="reqs" id="reqs"></div>
       <div class="delta" id="delta" hidden></div>
       <div class="tabs" role="tablist" id="tabs">
@@ -419,8 +124,8 @@ h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;font-weight:700}
     </div>
   </div>
 </section>
-<div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><h2 id="mt"></h2><div class="mbody" id="mb"></div><div class="mfoot" id="mf"></div></div></div>
-<div id="toast" role="status"></div>
+<div id="modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><h2 class="modal-title" id="mt"></h2><div class="modal-body" id="mb"></div><div class="modal-foot" id="mf"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
 <script>// Engine Forge physics model. Simplified but grounded in real engine relationships:
 // volumetric efficiency vs mean piston speed, IMEP/FMEP, Otto efficiency, knock vs octane,
 // valve float, bottom-end stress, thermal load, wear.
@@ -1797,12 +1502,12 @@ const owns = id => !id || !!(shop && shop.lesson) || !!save.research[id];
 const totalStars = () => Object.values(save.stars).reduce((a, b) => a + b, 0);
 
 // ═══════════ UI HELPERS ═══════════
-function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), ms || 2600); }
+function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('is-on'), ms || 2600); }
 function modal(title, html, buttons) {
   $('#mt').textContent = title; $('#mb').innerHTML = html;
   const f = $('#mf'); f.innerHTML = '';
-  for (const b of buttons) { const el = document.createElement('button'); el.textContent = b.label; if (b.pri) el.className = 'pri'; el.onclick = () => { if (b.act && b.act() === false) return; closeModal(); }; f.appendChild(el); }
-  $('#modal').hidden = false; setTimeout(() => { const p = f.querySelector('.pri') || f.lastChild; p && p.focus(); }, 30);
+  for (const b of buttons) { const el = document.createElement('button'); el.textContent = b.label; if (b.pri) el.className = 'btn-primary'; el.onclick = () => { if (b.act && b.act() === false) return; closeModal(); }; f.appendChild(el); }
+  $('#modal').hidden = false; setTimeout(() => { const p = f.querySelector('.btn-primary') || f.lastChild; p && p.focus(); }, 30);
 }
 function closeModal() { $('#modal').hidden = true; }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
@@ -2214,8 +1919,8 @@ function w3Fail(err) {
   if (!w3.api) return;
   console.warn('Workshop3D threw; switching to the 2D engine view.', err);
   w3.api = null; w3Keep();
-  for (const el of w3.box.children) if (!w3.keep.includes(el)) el.style.display = 'none';
-  w3.keep[0].style.display = ''; engView.resize(); shop.dirty = true;
+  for (const el of w3.box.children) if (!w3.keep.includes(el)) el.classList.add('is-hidden');
+  w3.box.classList.remove('is-3d'); engView.resize(); shop.dirty = true;
 }
 function w3Call(fn, ...args) {
   if (!w3.api) return;
@@ -2227,7 +1932,7 @@ function w3Sync() {
   if (!w3.api || !shop.d) return;
   if (!w3.mounted) {
     w3.mounted = true;
-    w3.keep[0].style.display = 'none';
+    w3.box.classList.add('is-3d');
     w3Call('mount', w3.box);
     if (!w3.api) return;
     w3Keep();
@@ -2254,7 +1959,7 @@ function renderDelta() {
     if (pct ? Math.abs(d) < Math.max(0.5, Math.abs(x) * 0.02) : Math.abs(d) < Math.max(eps, 1e-9)) continue;
     const good = d * dir > 0;
     const txt = pct ? (x > 0.01 ? (d > 0 ? '+' : '−') + Math.round(Math.abs(d / x) * 100) + '%' : (d > 0 ? '+' : '−')) : (d > 0 ? '+' : '−') + (f ? f(d) : (Math.abs(d) >= 10 ? Math.round(Math.abs(d)).toLocaleString() : (Math.round(Math.abs(d) * 10) / 10).toString()) + unit);
-    out.push(`<span class="dc ${good ? 'good' : 'bad'}">${lab} ${txt}</span>`);
+    out.push(`<span class="delta-chip ${good ? 'is-good' : 'is-bad'}">${lab} ${txt}</span>`);
   }
   if (!out.length) { el.hidden = true; return; }
   el.innerHTML = '<b>What changed</b>' + out.join('');
@@ -2293,21 +1998,21 @@ $('#wback').onclick = () => { if (shop.camp) return campLeaveShop(); storeWork()
 function renderReqs() {
   if (shop.camp) return campReqs();
   const el = $('#reqs'), a = shop.a, d = shop.d, ct = shop.ct;
-  if (shop.lesson) { el.innerHTML = `<div class="rh"><b>Engine School</b><span>Practice engine: every part is unlocked here, and nothing costs money.</span></div>`; return; }
-  if (!ct) { el.innerHTML = `<div class="rh"><b>Free build</b><span>No client. Test anything with the tech you own.</span></div>`; return; }
+  if (shop.lesson) { el.innerHTML = `<div class="reqs-head"><b>Engine School</b><span>Practice engine: every part is unlocked here, and nothing costs money.</span></div>`; return; }
+  if (!ct) { el.innerHTML = `<div class="reqs-head"><b>Free build</b><span>No client. Test anything with the tech you own.</span></div>`; return; }
   const ev = evalContract(ct, d, a);
-  el.innerHTML = `<div class="rh"><b>Client needs</b><span>Duty: ${esc(ct.duty.label)}</span></div>` +
-    ev.res.map(r => `<div class="rq ${r.ok ? 'ok' : 'no'}"><i>${r.ok ? '✓' : '✗'}</i><span>${esc(r.label)}</span><span class="v">${esc(r.val)}</span></div>`).join('') +
-    `<div class="rq bonus ${ev.bonusOk ? 'got' : ''}"><i>★</i><span>Bonus: ${esc(ct.bonusLabel)}</span><span class="v">${esc(ev.bonusVal)}</span></div>` +
-    `<div class="rq bonus ${ev.margin ? 'got' : ''}"><i>★</i><span>Bonus: build cost 70% of the price or less (${fmt$(ct.pay * 0.7)})</span><span class="v">${fmt$(a.cost)}</span></div>`;
+  el.innerHTML = `<div class="reqs-head"><b>Client needs</b><span>Duty: ${esc(ct.duty.label)}</span></div>` +
+    ev.res.map(r => `<div class="req ${r.ok ? 'is-pass' : 'is-fail'}"><i>${r.ok ? '✓' : '✗'}</i><span>${esc(r.label)}</span><span class="req-value">${esc(r.val)}</span></div>`).join('') +
+    `<div class="req bonus ${ev.bonusOk ? 'is-met' : ''}"><i>★</i><span>Bonus: ${esc(ct.bonusLabel)}</span><span class="req-value">${esc(ev.bonusVal)}</span></div>` +
+    `<div class="req bonus ${ev.margin ? 'is-met' : ''}"><i>★</i><span>Bonus: build cost 70% of the price or less (${fmt$(ct.pay * 0.7)})</span><span class="req-value">${fmt$(a.cost)}</span></div>`;
 }
 function renderGauges() {
   const a = shop.a; if (!a) return;
   if (shop.camp) return campGauges();
   const st = shop;
   const tq = a.tqAt(Math.min(st.rpm, a.d.redline)) * (st.test || st.rev ? 1 : 0.18);
-  $('#gauges').innerHTML = `<div class="gg"><small>RPM</small><b>${Math.round(st.rpm).toLocaleString()}</b></div><div class="gg"><small>Peak power @ ${a.peakKWrpm.toLocaleString()} rpm</small><b>${a.peakKW.toFixed(a.peakKW < 20 ? 1 : 0)}</b> kW</div><div class="gg"><small>Peak torque @ ${a.peakTqRpm.toLocaleString()} rpm</small><b>${a.peakTq < 20 ? a.peakTq.toFixed(1) : Math.round(a.peakTq)}</b> Nm</div>` +
-    (st.test && st.test.kind === 'stress' ? `<div class="gg"><small>Hours</small><b>${st.test.shown >= 100 ? Math.round(st.test.shown).toLocaleString() : st.test.shown.toFixed(1)}</b> / ${st.test.req.toLocaleString()}</div>` : '');
+  $('#gauges').innerHTML = `<div class="gauge"><small>RPM</small><b>${Math.round(st.rpm).toLocaleString()}</b></div><div class="gauge"><small>Peak power @ ${a.peakKWrpm.toLocaleString()} rpm</small><b>${a.peakKW.toFixed(a.peakKW < 20 ? 1 : 0)}</b> kW</div><div class="gauge"><small>Peak torque @ ${a.peakTqRpm.toLocaleString()} rpm</small><b>${a.peakTq < 20 ? a.peakTq.toFixed(1) : Math.round(a.peakTq)}</b> Nm</div>` +
+    (st.test && st.test.kind === 'stress' ? `<div class="gauge"><small>Hours</small><b>${st.test.shown >= 100 ? Math.round(st.test.shown).toLocaleString() : st.test.shown.toFixed(1)}</b> / ${st.test.req.toLocaleString()}</div>` : '');
 }
 
 // ═══════════ CONTROLS ═══════════
@@ -2337,12 +2042,12 @@ function seg(field, opts, labelFn) {
   return `<div class="seg" data-f="${field}">` + opts.map(v => {
     const gate = GATES[field] && GATES[field][v];
     const locked = gate && !owns(gate);
-    return `<button data-v="${v}" aria-pressed="${shop.d[field] === v}" class="${locked ? 'locked' : ''}" ${locked ? `data-lock="${gate}"` : ''}>${esc(labelFn(v))}</button>`;
+    return `<button data-v="${v}" aria-pressed="${shop.d[field] === v}" class="${locked ? 'is-locked' : ''}" ${locked ? `data-lock="${gate}"` : ''}>${esc(labelFn(v))}</button>`;
   }).join('') + '</div>';
 }
 function slider(field, min, max, step, unit, fmtv) {
   const v = shop.d[field];
-  return `<div class="sl"><button data-dec="${field}" aria-label="Decrease">−</button><input type="range" data-s="${field}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${field}"><button data-inc="${field}" aria-label="Increase">+</button></div>`;
+  return `<div class="slider"><button data-dec="${field}" aria-label="Decrease">−</button><input type="range" data-s="${field}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${field}"><button data-inc="${field}" aria-label="Increase">+</button></div>`;
 }
 const CAMNAME = c => c < 20 ? 'Economy' : c < 45 ? 'Street' : c < 70 ? 'Sport' : c < 88 ? 'Race' : 'Wild race';
 const VALFMT = {
@@ -2351,9 +2056,9 @@ const VALFMT = {
 };
 const STEPS = { bore: [40, 120, 0.5], stroke: [35, 120, 0.5], cam: [0, 100, 1], cr: [7, 14, 0.1], redline: [2500, 13000, 100], boost: [0.1, 2.5, 0.05] };
 function ctl(title, field, body, extra) {
-  const val = VALFMT[field] ? `<span class="val" data-val="${field}">${VALFMT[field](shop.d[field])}</span>` : (extra || '');
+  const val = VALFMT[field] ? `<span class="control-value" data-val="${field}">${VALFMT[field](shop.d[field])}</span>` : (extra || '');
   const hl = shop.lesson && shop.lesson.L.steps[shop.lesson.step].hl === field;
-  return `<div class="ctl${hl ? ' hl' : ''}" data-ctl="${field}"><div class="lab"><b>${title}</b>${val}</div>${body}<p class="info">${INFO[field] || ''}</p></div>`;
+  return `<div class="control${hl ? ' is-hint' : ''}" data-ctl="${field}"><div class="control-label"><b>${title}</b>${val}</div>${body}<p class="info">${INFO[field] || ''}</p></div>`;
 }
 const COACH = [
   ['Welcome to your workshop', 'On the left is your engine, drawn to scale. Press and hold it to rev it. Below is the dyno chart: orange is torque, blue is power.'],
@@ -2366,10 +2071,10 @@ function renderPane() {
   const p = $('#pane'), d = shop.d, a = shop.a;
   let h = '';
   if (shop.lesson) h += lessonHtml();
-  if (shop.coach >= 0) h += `<div class="coach"><b>${COACH[shop.coach][0]}</b><div>${COACH[shop.coach][1]}</div><div class="cn"><span>Tip ${shop.coach + 1} of ${COACH.length}</span>${shop.coach < COACH.length - 1 ? '<button id="cnext" class="pri">Next</button>' : '<button id="cdone" class="pri">Got it</button>'}</div></div>`;
+  if (shop.coach >= 0) h += `<div class="coach"><b>${COACH[shop.coach][0]}</b><div>${COACH[shop.coach][1]}</div><div class="coach-steps"><span>Tip ${shop.coach + 1} of ${COACH.length}</span>${shop.coach < COACH.length - 1 ? '<button id="cnext" class="btn-primary">Next</button>' : '<button id="cdone" class="btn-primary">Got it</button>'}</div></div>`;
   const L = F.LAYOUTS;
   if (shop.tab === 'block') {
-    h += ctl('Layout', 'layout', seg('layout', Object.keys(L), k => L[k].name), `<span class="val">${a.cyl} cyl · ${a.dispL.toFixed(2)} L</span>`);
+    h += ctl('Layout', 'layout', seg('layout', Object.keys(L), k => L[k].name), `<span class="control-value">${a.cyl} cyl · ${a.dispL.toFixed(2)} L</span>`);
     h += ctl('Bore', 'bore', slider('bore', ...STEPS.bore));
     h += ctl('Stroke', 'stroke', slider('stroke', ...STEPS.stroke));
     h += ctl('Block material', 'block', seg('block', ['iron', 'alu'], v => v === 'iron' ? 'Cast iron' : 'Aluminum'));
@@ -2377,11 +2082,11 @@ function renderPane() {
   } else if (shop.tab === 'bottom') {
     const P = F.PARTS;
     for (const [f, t] of [['crank', 'Crankshaft'], ['rods', 'Connecting rods'], ['pistons', 'Pistons']])
-      h += ctl(t, f, seg(f, Object.keys(P[f]), v => P[f][v].label), `<span class="val">${P[f][d[f]].s} bar · ${P[f][d[f]].v} m/s</span>`);
-    h += `<div class="ctl"><div class="lab"><b>Your limits</b></div><div class="stats"><div class="stat"><small>Piston speed at redline</small><b style="color:${a.psRed > a.psLimit ? 'var(--bad)' : 'inherit'}">${a.psRed.toFixed(1)}</b> <span>/ ${a.psLimit} m/s</span></div><div class="stat"><small>Peak cylinder pressure</small><b style="color:${a.maxBmep > a.strength ? 'var(--bad)' : 'inherit'}">${a.maxBmep.toFixed(1)}</b> <span>/ ${a.strength} bar</span></div></div><p class="info">Each part has a strength (bar of cylinder pressure) and a speed limit (meters per second of average piston speed). Your weakest part sets the limit.</p></div>`;
+      h += ctl(t, f, seg(f, Object.keys(P[f]), v => P[f][v].label), `<span class="control-value">${P[f][d[f]].s} bar · ${P[f][d[f]].v} m/s</span>`);
+    h += `<div class="control"><div class="control-label"><b>Your limits</b></div><div class="stats"><div class="stat"><small>Piston speed at redline</small><b class="${a.psRed > a.psLimit ? 'is-over' : ''}">${a.psRed.toFixed(1)}</b> <span>/ ${a.psLimit} m/s</span></div><div class="stat"><small>Peak cylinder pressure</small><b class="${a.maxBmep > a.strength ? 'is-over' : ''}">${a.maxBmep.toFixed(1)}</b> <span>/ ${a.strength} bar</span></div></div><p class="info">Each part has a strength (bar of cylinder pressure) and a speed limit (meters per second of average piston speed). Your weakest part sets the limit.</p></div>`;
   } else if (shop.tab === 'top') {
-    h += ctl('Valvetrain', 'valvetrain', seg('valvetrain', ['ohv', 'sohc', 'dohc'], v => F.VT[v].label), `<span class="val">floats at ${Math.round(a.floatRpm).toLocaleString()} rpm</span>`);
-    h += ctl('Variable valve timing', 'vvt', `<label class="tog"><input type="checkbox" data-t="vvt" ${d.vvt ? 'checked' : ''} ${owns('vvt') ? '' : 'disabled'}> ${owns('vvt') ? 'Enabled' : 'Needs research: Variable valve timing'}</label>`);
+    h += ctl('Valvetrain', 'valvetrain', seg('valvetrain', ['ohv', 'sohc', 'dohc'], v => F.VT[v].label), `<span class="control-value">floats at ${Math.round(a.floatRpm).toLocaleString()} rpm</span>`);
+    h += ctl('Variable valve timing', 'vvt', `<label class="toggle"><input type="checkbox" data-t="vvt" ${d.vvt ? 'checked' : ''} ${owns('vvt') ? '' : 'disabled'}> ${owns('vvt') ? 'Enabled' : 'Needs research: Variable valve timing'}</label>`);
     h += ctl('Cam profile', 'cam', slider('cam', ...STEPS.cam));
     h += ctl('Compression ratio', 'cr', slider('cr', ...STEPS.cr));
     h += ctl('Redline', 'redline', slider('redline', ...STEPS.redline));
@@ -2391,7 +2096,7 @@ function renderPane() {
     if (d.aspiration === 'turbo') h += ctl('Turbo size', 'turbo', seg('turbo', ['s', 'm', 'l'], v => F.TURBO[v].label));
     if (d.aspiration !== 'na') {
       h += ctl('Boost', 'boost', slider('boost', ...STEPS.boost));
-      h += ctl('Intercooler', 'intercooler', `<label class="tog"><input type="checkbox" data-t="intercooler" ${d.intercooler ? 'checked' : ''} ${owns('ic') ? '' : 'disabled'}> ${owns('ic') ? 'Fitted' : 'Needs research: Intercooling'}</label>`);
+      h += ctl('Intercooler', 'intercooler', `<label class="toggle"><input type="checkbox" data-t="intercooler" ${d.intercooler ? 'checked' : ''} ${owns('ic') ? '' : 'disabled'}> ${owns('ic') ? 'Fitted' : 'Needs research: Intercooling'}</label>`);
     }
     h += ctl('Fuel', 'fuel', seg('fuel', ['87', '93', '100', 'e85'], v => F.FUEL[v].label));
     h += ctl('Exhaust', 'exhaust', seg('exhaust', ['stock', 'sport', 'race'], v => F.EXH[v].label));
@@ -2400,7 +2105,7 @@ function renderPane() {
   }
   p.innerHTML = h;
   bindPane();
-  if (shop.lesson) { bindLesson(); const t = p.querySelector('.ctl.hl'); if (t && shop.lesson.scroll) { shop.lesson.scroll = false; setTimeout(() => t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); } }
+  if (shop.lesson) { bindLesson(); const t = p.querySelector('.control.is-hint'); if (t && shop.lesson.scroll) { shop.lesson.scroll = false; setTimeout(() => t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); } }
 }
 function specsHtml() {
   const a = shop.a, d = shop.d, lf = a.life;
@@ -2410,15 +2115,15 @@ function specsHtml() {
     stat('Economy', a.economy.toFixed(1), 'L/100 km at cruise') + stat('Emissions', a.emissions.toFixed(1), '/ 5 (higher is cleaner)') + stat('Smoothness', a.smooth.toFixed(1), '/ 10') +
     stat('Noise', Math.round(a.noise), 'dB') + stat('Lifespan', lf.hours >= 100 ? Math.round(lf.hours).toLocaleString() : lf.hours.toFixed(1), 'hours at duty') + `</div>`;
   const names = { speed: 'Piston speed', load: 'Cylinder pressure', heat: 'Heat', knock: 'Knock', valves: 'Valve float' };
-  h += `<div class="ctl"><div class="lab"><b>What limits the lifespan</b></div>`;
+  h += `<div class="control"><div class="control-label"><b>What limits the lifespan</b></div>`;
   for (const k of Object.keys(names)) {
-    const f = lf.factors[k], pct = clamp(f / 1.3, 0, 1) * 100, col = f >= 1 ? 'var(--ok)' : f > 0.4 ? 'var(--gold)' : 'var(--bad)';
-    h += `<div class="lf"><div class="lt">${names[k]}<span>${f >= 1 ? 'healthy' : f > 0.4 ? 'wearing' : 'critical'} (×${f < 0.01 ? f.toFixed(4) : f.toFixed(2)})</span></div><div class="bar"><u style="width:${Math.max(3, pct)}%;background:${col}"></u></div></div>`;
+    const f = lf.factors[k], pct = clamp(f / 1.3, 0, 1) * 100, lvl = f >= 1 ? 'is-good' : f > 0.4 ? 'is-warn' : 'is-bad';
+    h += `<div class="life-row"><div class="life-label">${names[k]}<span>${f >= 1 ? 'healthy' : f > 0.4 ? 'wearing' : 'critical'} (×${f < 0.01 ? f.toFixed(4) : f.toFixed(2)})</span></div><div class="life-bar"><u class="${lvl}" style="--fill:${Math.max(3, pct)}%"></u></div></div>`;
   }
   h += `<p class="info">Lifespan is the base life of the build multiplied by each factor. Anything below ×1 is wearing the engine out faster. Duty: ${esc(ctx4(shop.ct).duty.label || '')}.</p></div>`;
   if (a.fail) h += `<div class="warn"><b>Weakest point: ${esc(a.fail.part)}.</b> ${esc(a.fail.why)}</div>`;
   for (const w of a.warnings) h += `<div class="warn">${esc(w)}</div>`;
-  h += `<div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap"><button id="gsave">Save to garage</button><button id="gload">Load from garage</button><button id="greset">Start over</button></div>`;
+  h += `<div class="control garage-actions"><button id="gsave">Save to garage</button><button id="gload">Load from garage</button><button id="greset">Start over</button></div>`;
   return h;
 }
 function bindPane() {
@@ -2437,8 +2142,8 @@ function bindPane() {
     recomputeSoon(); storeSoon();
     if (shop.coach === 2 && f === 'bore') {}
   }));
-  p.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('change', () => { if (shop.tab === 'block') { const lab = p.querySelector('.ctl .val'); if (lab) lab.textContent = shop.a.cyl + ' cyl · ' + shop.a.dispL.toFixed(2) + ' L'; } }));
-  const nudge = (f, dir) => { noteChange(); const [lo, hi, st] = STEPS[f]; shop.d[f] = Math.round(clamp(shop.d[f] + dir * st, lo, hi) / st) * st; const r = p.querySelector(`input[data-s="${f}"]`); if (r) r.value = shop.d[f]; const lab = p.querySelector(`[data-val="${f}"]`); if (lab) lab.textContent = VALFMT[f](shop.d[f]); recompute(); storeSoon(); if (shop.tab === 'block') { const l2 = p.querySelector('.ctl .val'); if (l2) l2.textContent = shop.a.cyl + ' cyl · ' + shop.a.dispL.toFixed(2) + ' L'; } };
+  p.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('change', () => { if (shop.tab === 'block') { const lab = p.querySelector('.control .control-value'); if (lab) lab.textContent = shop.a.cyl + ' cyl · ' + shop.a.dispL.toFixed(2) + ' L'; } }));
+  const nudge = (f, dir) => { noteChange(); const [lo, hi, st] = STEPS[f]; shop.d[f] = Math.round(clamp(shop.d[f] + dir * st, lo, hi) / st) * st; const r = p.querySelector(`input[data-s="${f}"]`); if (r) r.value = shop.d[f]; const lab = p.querySelector(`[data-val="${f}"]`); if (lab) lab.textContent = VALFMT[f](shop.d[f]); recompute(); storeSoon(); if (shop.tab === 'block') { const l2 = p.querySelector('.control .control-value'); if (l2) l2.textContent = shop.a.cyl + ' cyl · ' + shop.a.dispL.toFixed(2) + ' L'; } };
   p.querySelectorAll('[data-dec]').forEach(b => hold(b, () => nudge(b.dataset.dec, -1)));
   p.querySelectorAll('[data-inc]').forEach(b => hold(b, () => nudge(b.dataset.inc, 1)));
   p.querySelectorAll('input[data-t]').forEach(c => c.onchange = () => { noteChange(); shop.d[c.dataset.t] = c.checked; recompute(); renderPane(); storeSoon(); });
@@ -2462,7 +2167,7 @@ function lockedPrompt(rid) {
   const r = RESEARCH.find(x => x.id === rid);
   const reqOk = researchAvailable(r);
   const can = reqOk && save.money >= r.cost;
-  modal('Needs research', `<p><b>${esc(r.name)}</b> (${fmt$(r.cost)}). ${esc(r.desc)}</p>${!reqOk ? `<p style="color:var(--dim)">Research ${esc(reqNames(r))} first.</p>` : !can ? `<p style="color:var(--dim)">You have ${fmt$(save.money)}. Complete more contracts to afford it.</p>` : ''}`,
+  modal('Needs research', `<p><b>${esc(r.name)}</b> (${fmt$(r.cost)}). ${esc(r.desc)}</p>${!reqOk ? `<p class="dim">Research ${esc(reqNames(r))} first.</p>` : !can ? `<p class="dim">You have ${fmt$(save.money)}. Complete more contracts to afford it.</p>` : ''}`,
     can ? [{ label: 'Not now' }, { label: 'Research for ' + fmt$(r.cost), pri: true, act: () => { buyResearch(r); renderPane(); recompute(); } }] : [{ label: 'OK', pri: true }]);
 }
 
@@ -2504,7 +2209,7 @@ $('#bstress').onclick = () => startStress(false);
 $('#bdeliver').onclick = () => {
   const ct = shop.ct, ev = evalContract(ct, shop.d, shop.a);
   if (!ev.all) {
-    modal('Not ready yet', `<p>${esc(ct.client)} won't accept this engine yet. These requirements aren't met:</p><ul class="mlist">${ev.res.filter(r => !r.ok).map(r => `<li class="no">${esc(r.label)} <span style="color:var(--dim)">(you have ${esc(r.val)})</span></li>`).join('')}</ul>`, [{ label: 'Back to work', pri: true }]);
+    modal('Not ready yet', `<p>${esc(ct.client)} won't accept this engine yet. These requirements aren't met:</p><ul class="check-list">${ev.res.filter(r => !r.ok).map(r => `<li class="is-fail">${esc(r.label)} <span class="dim">(you have ${esc(r.val)})</span></li>`).join('')}</ul>`, [{ label: 'Back to work', pri: true }]);
     return;
   }
   startStress(true);
@@ -2515,7 +2220,7 @@ function finishTest(t) {
   if (t.kind === 'dyno') {
     if (shop.lesson) { shop.lesson.f.dyno = true; shop.lesson.f.boom = !!t.fail; setTimeout(checkLesson, 0); }
     if (t.fail) {
-      modal('Engine destroyed', `<p style="font-size:18px"><b>${esc(t.fail.part)} failure at ${t.fail.rpm.toLocaleString()} rpm.</b></p><p>${esc(t.fail.why)}</p><p style="color:var(--dim)">Dyno tests are free, so nothing is lost. Fix it and run it again.</p>`, [{ label: 'Back to the design', pri: true, act: () => { shop.dead = false; } }]);
+      modal('Engine destroyed', `<p class="modal-lead"><b>${esc(t.fail.part)} failure at ${t.fail.rpm.toLocaleString()} rpm.</b></p><p>${esc(t.fail.why)}</p><p class="dim">Dyno tests are free, so nothing is lost. Fix it and run it again.</p>`, [{ label: 'Back to the design', pri: true, act: () => { shop.dead = false; } }]);
     } else toast(`Dyno pull: ${a.peakKW.toFixed(1)} kW (${Math.round(a.peakKW * 1.341)} hp) at ${a.peakKWrpm.toLocaleString()} rpm, ${Math.round(a.peakTq)} Nm at ${a.peakTqRpm.toLocaleString()} rpm`, 4200);
     return;
   }
@@ -2524,7 +2229,7 @@ function finishTest(t) {
   if (t.forDelivery && !failed) return deliverSuccess();
   if (failed) {
     const f = t.preFail || a.fail || { part: 'Engine', why: 'It wore out before the required lifespan.' };
-    modal(t.forDelivery ? 'Failed the client test' : 'Stress test failed', `<p style="font-size:18px"><b>${esc(f.part)} failure after ${t.preFail ? 'a few minutes' : fmtH(t.life) + ' of ' + t.req.toLocaleString()} hours.</b></p><p>${esc(t.preFail ? t.preFail.why : f.why)}</p><p style="color:var(--dim)">The Specs tab shows what is wearing it out. ${t.forDelivery ? 'The client didn\'t pay, but you lost nothing.' : ''}</p>`,
+    modal(t.forDelivery ? 'Failed the client test' : 'Stress test failed', `<p class="modal-lead"><b>${esc(f.part)} failure after ${t.preFail ? 'a few minutes' : fmtH(t.life) + ' of ' + t.req.toLocaleString()} hours.</b></p><p>${esc(t.preFail ? t.preFail.why : f.why)}</p><p class="dim">The Specs tab shows what is wearing it out. ${t.forDelivery ? 'The client didn\'t pay, but you lost nothing.' : ''}</p>`,
       [{ label: 'Show specs', act: () => { shop.dead = false; setTab('specs'); } }, { label: 'Back to the design', pri: true, act: () => { shop.dead = false; } }]);
   } else {
     modal('Stress test passed', `<p>The engine ran the full ${t.req.toLocaleString()} hours at ${esc(ctx4(shop.ct).duty.label || 'duty')}.</p><p>Predicted lifespan: <b>${fmtH(t.life)} hours</b>.</p>`, [{ label: 'Nice', pri: true }]);
@@ -2545,17 +2250,17 @@ function deliverSuccess() {
   if (!save.designs.some(x => x.name === name)) save.designs.unshift({ id: 'd' + Date.now(), name, d: JSON.parse(JSON.stringify(d)), t: Date.now(), kw: a.peakKW, disp: a.dispL });
   persist(); chime(true);
   const unlockedNow = CONTRACTS.filter(c => c.rep > totalStars() - (ev.stars > prev ? ev.stars - prev : 0) && c.rep <= totalStars());
-  modal('Delivered!', `<div class="big">${[0, 1, 2].map(i => `<span class="${i < ev.stars ? 'on' : ''}">★</span>`).join('')}</div>
-    <ul class="mlist"><li class="ok">Every requirement met</li><li class="${ev.margin ? 'ok' : 'no'}">Built for 70% of the price or less</li><li class="${ev.bonusOk ? 'ok' : 'no'}">${esc(ct.bonusLabel)}</li></ul>
-    <div class="money">+${fmt$(earned)}</div><p style="text-align:center;color:var(--dim);margin-top:0">${esc(note)}</p>
-    ${unlockedNow.length ? `<p style="text-align:center">New client${unlockedNow.length > 1 ? 's' : ''}: <b>${unlockedNow.map(c => esc(c.title)).join(', ')}</b></p>` : ''}`,
+  modal('Delivered!', `<div class="result-stars">${[0, 1, 2].map(i => `<span class="${i < ev.stars ? 'is-on' : ''}">★</span>`).join('')}</div>
+    <ul class="check-list"><li class="is-pass">Every requirement met</li><li class="${ev.margin ? 'is-pass' : 'is-fail'}">Built for 70% of the price or less</li><li class="${ev.bonusOk ? 'is-pass' : 'is-fail'}">${esc(ct.bonusLabel)}</li></ul>
+    <div class="money">+${fmt$(earned)}</div><p class="money-note">${esc(note)}</p>
+    ${unlockedNow.length ? `<p class="center">New client${unlockedNow.length > 1 ? 's' : ''}: <b>${unlockedNow.map(c => esc(c.title)).join(', ')}</b></p>` : ''}`,
     [{ label: 'Keep improving' }, { label: 'Back to the office', pri: true, act: () => $('#wback').click() }]);
 }
 
 // garage
 function saveDesign() {
   const a = shop.a;
-  modal('Save to garage', `<p style="margin-top:0">Name this design:</p><input type="text" id="dname" maxlength="40" value="${esc((shop.ct ? shop.ct.title : 'Custom') + ' ' + F.LAYOUTS[shop.d.layout].name)}">`, [{ label: 'Cancel' }, { label: 'Save', pri: true, act: () => {
+  modal('Save to garage', `<p class="modal-ask">Name this design:</p><input type="text" id="dname" maxlength="40" value="${esc((shop.ct ? shop.ct.title : 'Custom') + ' ' + F.LAYOUTS[shop.d.layout].name)}">`, [{ label: 'Cancel' }, { label: 'Save', pri: true, act: () => {
     const n = ($('#dname').value || 'Engine').trim().slice(0, 40);
     save.designs.unshift({ id: 'd' + Date.now(), name: n, d: JSON.parse(JSON.stringify(shop.d)), t: Date.now(), kw: a.peakKW, disp: a.dispL }); persist(); toast('Saved "' + n + '"');
   } }]);
@@ -2563,7 +2268,7 @@ function saveDesign() {
 }
 function loadDesignPicker() {
   if (!save.designs.length) { toast('No saved designs yet'); return; }
-  modal('Load a design', save.designs.map((x, i) => `<button data-i="${i}" style="display:block;width:100%;text-align:left;margin:6px 0"><b>${esc(x.name)}</b> <span style="color:var(--dim)">${esc(F.LAYOUTS[x.d.layout].name)} · ${(x.disp || 0).toFixed(2)} L · ${Math.round(x.kw || 0)} kW</span></button>`).join(''), [{ label: 'Cancel' }]);
+  modal('Load a design', save.designs.map((x, i) => `<button class="design-pick" data-i="${i}"><b>${esc(x.name)}</b> <span class="dim">${esc(F.LAYOUTS[x.d.layout].name)} · ${(x.disp || 0).toFixed(2)} L · ${Math.round(x.kw || 0)} kW</span></button>`).join(''), [{ label: 'Cancel' }]);
   $('#mb').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = save.designs[+b.dataset.i]; shop.d = sanitize(JSON.parse(JSON.stringify(x.d))); closeModal(); recompute(); renderPane(); storeSoon(); toast('Loaded "' + x.name + '". Anything you haven\'t researched was swapped out.'); });
 }
 
@@ -2667,7 +2372,7 @@ function enterStep(k) {
 }
 function updateHl() {
   const st = shop.lesson ? shop.lesson.L.steps[shop.lesson.step] : null, h = st && !shop.lesson.done ? st.hl : null;
-  $('#engbox').classList.toggle('hl', h === 'engine'); $('#dynobox').classList.toggle('hl', h === 'chart'); $('#bdyno').classList.toggle('hlb', h === 'dyno');
+  $('#engbox').classList.toggle('is-hint', h === 'engine'); $('#dynobox').classList.toggle('is-hint', h === 'chart'); $('#bdyno').classList.toggle('is-pulse', h === 'dyno');
 }
 function checkLesson() {
   const ls = shop.lesson; if (!ls || ls.done) return;
@@ -2681,13 +2386,13 @@ function checkLesson() {
 function lessonHtml() {
   const ls = shop.lesson, L = ls.L, st = L.steps[ls.step], n = L.steps.length, last = ls.step === n - 1;
   const need = st.task && !ls.done;
-  return `<div class="coach lesson"><b>Step ${ls.step + 1} of ${n}</b><div>${mdl(st.say)}</div>` +
-    (need ? `<div class="ltask">▶ ${esc(st.hint || 'Make the change to continue.')}</div>` : '') +
-    (ls.done && ls.after ? `<div class="lres">✓ ${mdl(ls.after)}</div>` : '') +
-    `<div class="cn"><span class="ldots">${L.steps.map((_, i) => `<i class="${i < ls.step ? 'd' : i === ls.step ? 'on' : ''}"></i>`).join('')}</span>` +
+  return `<div class="coach is-lesson"><b>Step ${ls.step + 1} of ${n}</b><div>${mdl(st.say)}</div>` +
+    (need ? `<div class="coach-task">▶ ${esc(st.hint || 'Make the change to continue.')}</div>` : '') +
+    (ls.done && ls.after ? `<div class="coach-result">✓ ${mdl(ls.after)}</div>` : '') +
+    `<div class="coach-steps"><span class="step-dots">${L.steps.map((_, i) => `<i class="${i < ls.step ? 'is-done' : i === ls.step ? 'is-on' : ''}"></i>`).join('')}</span>` +
     (ls.step > 0 ? '<button id="lback">Back</button>' : '') +
     (need ? '<button id="lskip">Skip</button>' : '') +
-    `<button id="lnext" class="pri" ${need ? 'disabled' : ''}>${last ? 'Finish' : 'Next'}</button></div></div>`;
+    `<button id="lnext" class="btn-primary" ${need ? 'disabled' : ''}>${last ? 'Finish' : 'Next'}</button></div></div>`;
 }
 function bindLesson() {
   const ls = shop.lesson;
@@ -2699,7 +2404,7 @@ function finishLesson() {
   const ls = shop.lesson, first = !save.school[ls.L.id];
   save.school[ls.L.id] = 1; if (first) save.money += 400; persist(); chime(true);
   const nextI = ls.idx + 1 < LESSONS.length ? ls.idx + 1 : -1;
-  modal('Lesson complete', `<p style="font-size:18px"><b>${esc(ls.L.title)}</b> ✓</p>${first ? '<div class="money">+$400</div><p style="text-align:center;color:var(--dim);margin-top:0">School grant for your shop</p>' : ''}`,
+  modal('Lesson complete', `<p class="modal-lead"><b>${esc(ls.L.title)}</b> ✓</p>${first ? '<div class="money">+$400</div><p class="money-note">School grant for your shop</p>' : ''}`,
     [{ label: 'Back to the office', act: () => $('#wback').click() }].concat(nextI >= 0 ? [{ label: 'Next: ' + LESSONS[nextI].title, pri: true, act: () => openLesson(nextI) }] : [{ label: 'Done', pri: true, act: () => $('#wback').click() }]));
 }
 
@@ -2724,22 +2429,22 @@ function renderOffice() {
   else { $('#ocont').textContent = next ? (save.delivered.mower ? 'Next: ' : 'Start: ') + next.title : 'Free build'; $('#ocont').onclick = () => openShop(next || null); $('#oskip').hidden = true; }
   $('#oskip').onclick = () => openShop(CONTRACTS[0]);
   $('#lprog').textContent = schoolN + ' of ' + LESSONS.length + ' lessons done' + (schoolN < LESSONS.length ? '. Each one pays a $400 grant.' : '. Nice work!');
-  $('#llist').innerHTML = LESSONS.map((l, i) => `<button class="ls${save.school[l.id] ? ' done' : ''}${i === nextLesson ? ' nx' : ''}" data-l="${i}"><span class="ln">${save.school[l.id] ? '✓' : i + 1}</span><span><b>${esc(l.title)}</b><small>${esc(l.blurb)}</small></span></button>`).join('');
+  $('#llist').innerHTML = LESSONS.map((l, i) => `<button class="lesson-card${save.school[l.id] ? ' is-done' : ''}${i === nextLesson ? ' is-next' : ''}" data-l="${i}"><span class="lesson-num">${save.school[l.id] ? '✓' : i + 1}</span><span><b>${esc(l.title)}</b><small>${esc(l.blurb)}</small></span></button>`).join('');
   $('#llist').querySelectorAll('[data-l]').forEach(b => b.onclick = () => openLesson(+b.dataset.l));
   $('#clist').innerHTML = CONTRACTS.map((c, i) => {
     const lock = c.rep > rep, st = save.stars[c.id] || 0;
-    return `<button class="ct${lock ? ' lock' : ''}${!lock && !save.delivered[c.id] ? ' new' : ''}" data-c="${i}"><svg class="ic" viewBox="0 0 52 32">${ICONS[c.icon] || ''}</svg><span class="cl">${esc(c.client)}</span><h3>${esc(c.title)}</h3>
-      ${lock ? `<span class="lk">Needs ${c.rep} reputation stars (you have ${rep})</span>` : `<span class="pay">${c.units} × ${fmt$(c.pay)}</span><span class="cl">${esc(c.blurb)}</span>`}
-      <span class="st">${[0, 1, 2].map(k => `<span class="${k < st ? 'on' : ''}">★</span>`).join('')}</span></button>`;
+    return `<button class="contract-card${lock ? ' is-locked' : ''}${!lock && !save.delivered[c.id] ? ' is-new' : ''}" data-c="${i}"><svg class="contract-icon" viewBox="0 0 52 32">${ICONS[c.icon] || ''}</svg><span class="contract-client">${esc(c.client)}</span><h3>${esc(c.title)}</h3>
+      ${lock ? `<span class="contract-lock">Needs ${c.rep} reputation stars (you have ${rep})</span>` : `<span class="pay">${c.units} × ${fmt$(c.pay)}</span><span class="contract-client">${esc(c.blurb)}</span>`}
+      <span class="contract-stars">${[0, 1, 2].map(k => `<span class="${k < st ? 'is-on' : ''}">★</span>`).join('')}</span></button>`;
   }).join('');
   $('#clist').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const c = CONTRACTS[+b.dataset.c]; if (c.rep > totalStars()) { toast('Earn ' + (c.rep - totalStars()) + ' more stars to unlock this client'); return; } openShop(c); });
   $('#rlist').innerHTML = RESEARCH.map((r, i) => {
     const own = owns(r.id), avail = researchAvailable(r);
-    return `<div class="rs${own ? ' own' : ''}"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p>${!avail && !own ? `<span class="need">Needs ${esc(reqNames(r))}</span>` : ''}<div class="rb">${own ? '<b>Researched</b>' : `<button data-r="${i}" ${avail && save.money >= r.cost ? '' : 'disabled'}>Research ${fmt$(r.cost)}</button>`}</div></div>`;
+    return `<div class="research-card${own ? ' is-owned' : ''}"><h3>${esc(r.name)}</h3><p>${esc(r.desc)}</p>${!avail && !own ? `<span class="research-need">Needs ${esc(reqNames(r))}</span>` : ''}<div class="research-buy">${own ? '<b>Researched</b>' : `<button data-r="${i}" ${avail && save.money >= r.cost ? '' : 'disabled'}>Research ${fmt$(r.cost)}</button>`}</div></div>`;
   }).join('');
   $('#rlist').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = RESEARCH[+b.dataset.r]; modal('Research ' + r.name + '?', `<p>${esc(r.desc)}</p><p>Cost: <b>${fmt$(r.cost)}</b>. You have ${fmt$(save.money)}.</p>`, [{ label: 'Cancel' }, { label: 'Research', pri: true, act: () => { buyResearch(r); renderOffice(); } }]); });
-  $('#glist').innerHTML = `<div class="gd"><b>Free build</b><span>Design anything with the tech you own. No client, no pressure.</span><div class="row"><button id="gfree" class="pri">Open</button></div></div>` +
-    save.designs.map((x, i) => `<div class="gd"><b>${esc(x.name)}</b><span>${esc(F.LAYOUTS[x.d.layout] ? F.LAYOUTS[x.d.layout].name : '')} · ${(x.disp || 0).toFixed(2)} L · ${Math.round(x.kw || 0)} kW (${Math.round((x.kw || 0) * 1.341)} hp)</span><div class="row"><button data-g="${i}">Open in free build</button><button data-x="${i}" aria-label="Delete ${esc(x.name)}">Delete</button></div></div>`).join('');
+  $('#glist').innerHTML = `<div class="design-card"><b>Free build</b><span>Design anything with the tech you own. No client, no pressure.</span><div class="design-actions"><button id="gfree" class="btn-primary">Open</button></div></div>` +
+    save.designs.map((x, i) => `<div class="design-card"><b>${esc(x.name)}</b><span>${esc(F.LAYOUTS[x.d.layout] ? F.LAYOUTS[x.d.layout].name : '')} · ${(x.disp || 0).toFixed(2)} L · ${Math.round(x.kw || 0)} kW (${Math.round((x.kw || 0) * 1.341)} hp)</span><div class="design-actions"><button data-g="${i}">Open in free build</button><button data-x="${i}" aria-label="Delete ${esc(x.name)}">Delete</button></div></div>`).join('');
   $('#gfree').onclick = () => openShop(null);
   $('#glist').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { save.work.free = save.designs[+b.dataset.g].d; openShop(null); });
   $('#glist').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const x = save.designs[+b.dataset.x]; modal('Delete "' + x.name + '"?', '<p>This removes it from your garage.</p>', [{ label: 'Cancel' }, { label: 'Delete', pri: true, act: () => { save.designs.splice(+b.dataset.x, 1); persist(); renderOffice(); } }]); });
@@ -2882,8 +2587,8 @@ function jobCardHtml(job) {
   else h += `<ul class="job-reqs">${reqLines(job).map(l => `<li>${esc(l)}</li>`).join('')}${job.bonus ? `<li class="is-bonus">★ Bonus: ${esc(C.bonusLabel(job.bonus))}</li>` : ''}</ul><p class="job-note">You buy the parts, helped by the deposit. If they cost more than ${fmt$(job.budget)}, the customer is less happy. If you fail the job, you keep the deposit but lose reputation.</p>`;
   if (job.kind === 'repair' && job.bonus) h += `<p class="job-note">★ Bonus: ${esc(C.bonusLabel(job.bonus))}.</p>`;
   if (need.length) h += `<p class="job-warn">You will need: ${need.map(u => esc(C.UPGRADES[u].name.toLowerCase())).join(', ')}${need.includes('dyno') ? ' (or rent dyno time)' : ''}.</p>`;
-  if (job.status === 'offer') h += `<div class="job-actions"><button class="pri" data-accept="${job.id}">Accept job</button>${job.story ? '' : `<button data-decline="${job.id}">Decline</button><span class="job-expire">Offer ends after ${esc(C.dayName(job.expires))}</span>`}</div>`;
-  else if (job.status === 'active') h += `<div class="job-actions"><button class="pri" data-work="${job.id}">Work on it</button></div>`;
+  if (job.status === 'offer') h += `<div class="job-actions"><button class="btn-primary" data-accept="${job.id}">Accept job</button>${job.story ? '' : `<button data-decline="${job.id}">Decline</button><span class="job-expire">Offer ends after ${esc(C.dayName(job.expires))}</span>`}</div>`;
+  else if (job.status === 'active') h += `<div class="job-actions"><button class="btn-primary" data-work="${job.id}">Work on it</button></div>`;
   else if (job.status === 'done') h += `<div class="job-actions">Finished ${stars(job.result.stars)} · paid ${fmt$(job.result.pay)}</div>`;
   else h += `<div class="job-actions job-closed">${job.status === 'failed' ? 'Lost this job.' : job.status === 'declined' ? 'Declined.' : 'This offer has ended.'}</div>`;
   return h + '</div>';
@@ -2891,21 +2596,21 @@ function jobCardHtml(job) {
 function jobsHtml() {
   const act = C.active(camp), off = C.offers(camp);
   const done = camp.order.map(id => camp.jobs[id]).filter(j => ['done', 'failed'].includes(j.status)).reverse();
-  let h = `<div class="sect"><h2>Active jobs</h2><p>${camp.stands.length} engine stand${camp.stands.length > 1 ? 's' : ''}. Swapping an engine onto a full stand takes an hour.</p></div>`;
+  let h = `<div class="section-head"><h2>Active jobs</h2><p>${camp.stands.length} engine stand${camp.stands.length > 1 ? 's' : ''}. Swapping an engine onto a full stand takes an hour.</p></div>`;
   h += act.length ? '<div class="job-grid">' + act.map(j => {
     const onStand = camp.stands.includes(j.id), late = camp.day > j.due;
     return `<div class="job-tile${late ? ' is-late' : ''}"><div class="job-kind">${KIND[j.kind]}</div><div class="job-title">${esc(j.car)}</div><div class="job-from">${esc(j.from)}</div>
       <div class="job-meta"><span>Due <b>${esc(C.dayName(j.due))}</b> (${dueText(j)})</span><span>Pays ${fmt$(j.budget)}</span><span>Parts so far ${fmt$(C.partsSpent(j.e))}</span><span>${onStand ? 'On the engine stand' : 'Parked outside'}</span></div>
-      <div class="job-actions"><button class="pri" data-work="${j.id}">Work on it</button><button data-giveup="${j.id}">Give up</button></div></div>`;
+      <div class="job-actions"><button class="btn-primary" data-work="${j.id}">Work on it</button><button data-giveup="${j.id}">Give up</button></div></div>`;
   }).join('') + '</div>' : `<p class="empty">No active jobs. ${off.length ? `You have ${off.length} offer${off.length > 1 ? 's' : ''} in the inbox.` : 'New jobs arrive in the inbox in the morning.'}</p>`;
   if (done.length) {
-    h += `<div class="sect"><h2>Finished</h2></div><div class="hist">` + done.map(j => `<div class="hist-row"><span><b>${esc(j.car)}</b> · ${esc(j.from)}</span><span>${j.status === 'done' ? `${stars(j.result.stars)} ${fmt$(j.result.pay)}${j.result.late ? ` · ${j.result.late} day${j.result.late > 1 ? 's' : ''} late` : ''}` : '<span class="hist-lost">Lost</span>'}</span></div>`).join('') + '</div>';
+    h += `<div class="section-head"><h2>Finished</h2></div><div class="hist">` + done.map(j => `<div class="hist-row"><span><b>${esc(j.car)}</b> · ${esc(j.from)}</span><span>${j.status === 'done' ? `${stars(j.result.stars)} ${fmt$(j.result.pay)}${j.result.late ? ` · ${j.result.late} day${j.result.late > 1 ? 's' : ''} late` : ''}` : '<span class="hist-lost">Lost</span>'}</span></div>`).join('') + '</div>';
   }
   return h;
 }
 function calendarHtml() {
   const start = camp.day - ((camp.day - 1) % 7);
-  let h = `<div class="sect"><h2>Calendar</h2><p>Deadlines and deliveries for the next three weeks. Each day has ${C.DAY_HOURS} working hours.</p></div><div class="cal-grid">`;
+  let h = `<div class="section-head"><h2>Calendar</h2><p>Deadlines and deliveries for the next three weeks. Each day has ${C.DAY_HOURS} working hours.</p></div><div class="cal-grid">`;
   h += ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="cal-head">${d}</div>`).join('');
   for (let i = 0; i < 21; i++) {
     const day = start + i, ev = [];
@@ -2922,15 +2627,15 @@ function calendarHtml() {
 }
 function partsTabHtml() {
   const act = C.active(camp);
-  if (!act.length) return `<div class="sect"><h2>Parts shop</h2></div><p class="empty">Accept a job first. Parts are made for one engine model, so you order them for a job.</p>`;
+  if (!act.length) return `<div class="section-head"><h2>Parts shop</h2></div><p class="empty">Accept a job first. Parts are made for one engine model, so you order them for a job.</p>`;
   if (!act.some(j => j.id === cui.shopJob)) cui.shopJob = (act.find(j => camp.stands.includes(j.id)) || act[0]).id;
-  return `<div class="sect"><h2>Parts shop</h2><p>Order for:</p></div><div class="seg job-pick">${act.map(j => `<button data-shopjob="${j.id}" aria-pressed="${j.id === cui.shopJob}">${esc(j.car)}</button>`).join('')}</div>` + shopHtml(camp.jobs[cui.shopJob]);
+  return `<div class="section-head"><h2>Parts shop</h2><p>Order for:</p></div><div class="seg job-pick">${act.map(j => `<button data-shopjob="${j.id}" aria-pressed="${j.id === cui.shopJob}">${esc(j.car)}</button>`).join('')}</div>` + shopHtml(camp.jobs[cui.shopJob]);
 }
 const CATS = [['all', 'All'], ['repair', 'Repair'], ['cam', 'Cams and valve timing'], ['internals', 'Internals'], ['air', 'Fuel, air and exhaust'], ['build', 'Heads and blocks']];
 function shopHtml(job) {
   const e = job.e, lvl = C.level(camp), noBlock = e.custom && !e.base;
   let h = `<p class="shop-for">Sized for: <b>${esc(C.famName(job, e))}</b>. Parts only fit the engine model they are made for.</p>
-    <label class="tog"><input type="checkbox" id="cexpress" ${cui.express ? 'checked' : ''}> Express shipping: arrives tomorrow, +25% (at least $15)</label>`;
+    <label class="toggle"><input type="checkbox" id="cexpress" ${cui.express ? 'checked' : ''}> Express shipping: arrives tomorrow, +25% (at least $15)</label>`;
   if (noBlock) h += `<p class="job-note">This is a custom build. Start with a short block: the other parts are sized to it.</p>`;
   else h += `<div class="seg shop-cats">${CATS.filter(c => c[0] !== 'build' || e.custom).map(([k, n]) => `<button data-cat="${k}" aria-pressed="${cui.cat === k}">${n}</button>`).join('')}</div>`;
   const rows = [];
@@ -2957,20 +2662,20 @@ const itemFam = it => {
 const lowerFirst = s => /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; // keeps SOHC, I4, VVT
 const itemName = it => it.type === 'orig' ? it.name : C.BRANDS[it.brand].name + ' ' + lowerFirst(it.name);
 function stockHtml() {
-  let h = `<div class="sect"><h2>Stock</h2><p>Parts you own. New parts sell back for half price, used ones for 30%.</p></div>`;
+  let h = `<div class="section-head"><h2>Stock</h2><p>Parts you own. New parts sell back for half price, used ones for 30%.</p></div>`;
   const mine = camp.inv;
   h += mine.length ? '<div class="inv-list">' + mine.map(it => {
     const cust = it.own !== 'shop' ? camp.jobs[it.own] : null;
     return `<div class="inv-row"><div class="part-name"><b>${esc(itemName(it))}</b><small>For ${itemFam(it)} · ${cust ? 'belongs to ' + esc(cust.from) : it.used ? 'used' : 'new'}${it.own === 'shop' ? ` · paid ${fmt$(it.paid)}` : ''}</small></div>${cust ? '' : `<button data-sell="${it.uid}" ${C.resale(it) ? '' : 'disabled'}>Sell ${fmt$(C.resale(it))}</button>`}</div>`;
   }).join('') + '</div>' : '<p class="empty">Nothing in stock.</p>';
-  if (camp.orders.length) h += `<div class="sect"><h2>On order</h2></div><div class="inv-list">` + camp.orders.map(o => `<div class="inv-row"><div class="part-name"><b>${esc(itemName(o.item))}</b><small>For ${itemFam(o.item)} · arrives ${esc(C.dayName(o.arrive))}</small></div></div>`).join('') + '</div>';
+  if (camp.orders.length) h += `<div class="section-head"><h2>On order</h2></div><div class="inv-list">` + camp.orders.map(o => `<div class="inv-row"><div class="part-name"><b>${esc(itemName(o.item))}</b><small>For ${itemFam(o.item)} · arrives ${esc(C.dayName(o.arrive))}</small></div></div>`).join('') + '</div>';
   return h;
 }
 function upgradesHtml() {
   const lvl = C.level(camp);
-  return `<div class="sect"><h2>Shop upgrades</h2><p>Better tools let you take bigger jobs.</p></div><div class="up-grid">` + Object.entries(C.UPGRADES).map(([id, u]) => {
+  return `<div class="section-head"><h2>Shop upgrades</h2><p>Better tools let you take bigger jobs.</p></div><div class="up-grid">` + Object.entries(C.UPGRADES).map(([id, u]) => {
     const own = camp.ups[id], locked = u.level > lvl;
-    return `<div class="up-card${own ? ' is-owned' : ''}"><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p><div class="up-buy">${own ? '<b>Owned</b>' : locked ? `<span class="lock">🔒 Needs reputation: ${esc(C.LEVELS[u.level].name)}</span>` : `<button class="pri" data-up="${id}" ${camp.money < u.price ? 'disabled' : ''}>Buy ${fmt$(u.price)}</button>`}</div></div>`;
+    return `<div class="up-card${own ? ' is-owned' : ''}"><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p><div class="up-buy">${own ? '<b>Owned</b>' : locked ? `<span class="up-lock">🔒 Needs reputation: ${esc(C.LEVELS[u.level].name)}</span>` : `<button class="btn-primary" data-up="${id}" ${camp.money < u.price ? 'disabled' : ''}>Buy ${fmt$(u.price)}</button>`}</div></div>`;
   }).join('') + '</div>';
 }
 function bindCamp(root) {
@@ -3097,24 +2802,24 @@ function pullA(job) {
 const STATIC_REQS = ['weight', 'disp', 'pump', 'regular', 'na', 'redline'];
 function campReqs() {
   const job = campJob(), e = job.e, p = e.pull, pa = pullA(job);
-  let h = `<div class="rh"><b>${KIND[job.kind]}</b><span>Due ${esc(C.dayName(job.due))} (${dueText(job)}) · pays ${fmt$(job.budget)} · parts in it ${fmt$(C.partsSpent(e))}</span></div>`;
-  if (job.kind === 'repair') h += `<div class="rq"><i>!</i><span>Complaint: ${esc(job.complaint.map(k => C.SYMPTOMS[k].name.toLowerCase()).join(', '))}</span></div>`;
+  let h = `<div class="reqs-head"><b>${KIND[job.kind]}</b><span>Due ${esc(C.dayName(job.due))} (${dueText(job)}) · pays ${fmt$(job.budget)} · parts in it ${fmt$(C.partsSpent(e))}</span></div>`;
+  if (job.kind === 'repair') h += `<div class="req"><i>!</i><span>Complaint: ${esc(job.complaint.map(k => C.SYMPTOMS[k].name.toLowerCase()).join(', '))}</span></div>`;
   for (const [k, v] of job.reqs) {
     // weight, size and fuel can be checked on the stand; power and the rest need a dyno pull
     const R = REQ[k], live = STATIC_REQS.includes(k), src = live ? (C.complete(e) ? shop.a : null) : pa;
     const known = !!src, val = known ? R.get(src, live ? e.d : p.d, v) : null, ok = known && R.ok(val, v);
-    h += `<div class="rq ${known ? (ok ? 'ok' : 'no') : 'unknown'}"><i>${known ? (ok ? '✓' : '✗') : '?'}</i><span>${esc(R.label(v))}</span><span class="v">${known ? esc(R.fmt(val)) : live ? 'finish the engine' : 'measure on the dyno'}</span></div>`;
+    h += `<div class="req ${known ? (ok ? 'is-pass' : 'is-fail') : 'is-unknown'}"><i>${known ? (ok ? '✓' : '✗') : '?'}</i><span>${esc(R.label(v))}</span><span class="req-value">${known ? esc(R.fmt(val)) : live ? 'finish the engine' : 'measure on the dyno'}</span></div>`;
   }
   const lifeOk = p && p.life >= job.minLife;
-  h += `<div class="rq ${p ? (lifeOk ? 'ok' : 'no') : 'unknown'}"><i>${p ? (lifeOk ? '✓' : '✗') : '?'}</i><span>Lasts ${job.minLife.toLocaleString()} h of ${esc(useText(job))}</span><span class="v">${p ? esc(C.fmtH(p.life) + ' h') : 'dyno estimate'}</span></div>`;
-  if (job.bonus) { const got = job.bonus.k && pa && REQ[job.bonus.k].ok(REQ[job.bonus.k].get(pa, p.d, job.bonus.v), job.bonus.v); h += `<div class="rq bonus${got ? ' got' : ''}"><i>★</i><span>Bonus: ${esc(C.bonusLabel(job.bonus))}</span></div>`; }
-  if (p && p.stale) h += `<div class="rq stale"><i>↻</i><span>You changed the engine after the last dyno pull.</span></div>`;
+  h += `<div class="req ${p ? (lifeOk ? 'is-pass' : 'is-fail') : 'is-unknown'}"><i>${p ? (lifeOk ? '✓' : '✗') : '?'}</i><span>Lasts ${job.minLife.toLocaleString()} h of ${esc(useText(job))}</span><span class="req-value">${p ? esc(C.fmtH(p.life) + ' h') : 'dyno estimate'}</span></div>`;
+  if (job.bonus) { const got = job.bonus.k && pa && REQ[job.bonus.k].ok(REQ[job.bonus.k].get(pa, p.d, job.bonus.v), job.bonus.v); h += `<div class="req bonus${got ? ' is-met' : ''}"><i>★</i><span>Bonus: ${esc(C.bonusLabel(job.bonus))}</span></div>`; }
+  if (p && p.stale) h += `<div class="req is-stale"><i>↻</i><span>You changed the engine after the last dyno pull.</span></div>`;
   $('#reqs').innerHTML = h;
 }
 function campGauges() {
   const job = campJob(), p = job.e.pull;
-  $('#gauges').innerHTML = `<div class="gg"><small>RPM</small><b>${Math.round(shop.rpm).toLocaleString()}</b></div>` +
-    (p ? `<div class="gg"><small>Last pull · ${p.stale ? 'before your changes' : 'current'}</small><b>${p.kw.toFixed(p.kw < 20 ? 1 : 0)}</b> kW · <b>${p.tq < 20 ? p.tq.toFixed(1) : Math.round(p.tq)}</b> Nm</div>` : `<div class="gg"><small>Power</small><b>?</b> <span>not measured yet</span></div>`);
+  $('#gauges').innerHTML = `<div class="gauge"><small>RPM</small><b>${Math.round(shop.rpm).toLocaleString()}</b></div>` +
+    (p ? `<div class="gauge"><small>Last pull · ${p.stale ? 'before your changes' : 'current'}</small><b>${p.kw.toFixed(p.kw < 20 ? 1 : 0)}</b> kW · <b>${p.tq < 20 ? p.tq.toFixed(1) : Math.round(p.tq)}</b> Nm</div>` : `<div class="gauge"><small>Power</small><b>?</b> <span>not measured yet</span></div>`);
 }
 function campPane() {
   const p = $('#pane'), job = campJob(), e = job.e;
@@ -3134,12 +2839,12 @@ function campJobPane(job) {
   let h = `<div class="job-letter"><div class="mail-head"><b>${esc(job.subject)}</b><small>From ${esc(job.from)}</small></div><div class="mail-body">${pbody(job.body)}</div></div>`;
   if (job.kind === 'repair') h += `<p class="info">Factory rating for this engine: <b>${C.refKW(job).toFixed(1)} kW</b> (${Math.round(C.refKW(job) * 1.341)} hp). Find what is wrong, fix it, and check your work with a test drive before you hand it back.</p>`;
   else h += `<ul class="job-reqs">${reqLines(job).map(l => `<li>${esc(l)}</li>`).join('')}${job.bonus ? `<li class="is-bonus">★ Bonus: ${esc(C.bonusLabel(job.bonus))}</li>` : ''}</ul>`;
-  h += `<div class="ctl"><div class="lab"><b>Last test drive</b>${dr ? `<span class="val">${esc(C.dayName(dr.day))}${dr.stale ? ' · before your changes' : ''}</span>` : ''}</div>` +
+  h += `<div class="control"><div class="control-label"><b>Last test drive</b>${dr ? `<span class="control-value">${esc(C.dayName(dr.day))}${dr.stale ? ' · before your changes' : ''}</span>` : ''}</div>` +
     (!dr ? '<p class="info">Not driven yet. A test drive takes an hour and shows what the customer will notice.</p>' : dr.syms.length ? `<ul class="drive-list">${dr.syms.map(k => `<li><b>${esc(C.SYMPTOMS[k].name)}.</b> ${esc(C.SYMPTOMS[k].drive)}</li>`).join('')}</ul>` : '<p class="drive-ok">Drives perfectly. No problems at all.</p>') + '</div>';
-  h += `<div class="ctl"><div class="lab"><b>Last dyno pull</b>${p ? `<span class="val">${p.stale ? 'before your changes' : 'current'}</span>` : ''}</div>` +
+  h += `<div class="control"><div class="control-label"><b>Last dyno pull</b>${p ? `<span class="control-value">${p.stale ? 'before your changes' : 'current'}</span>` : ''}</div>` +
     (!p ? `<p class="info">Not measured yet. ${camp.ups.dyno ? 'Your dyno takes an hour.' : `Without your own dyno, renting City Dyno costs ${fmt$(C.RENT_DYNO.cost)} and ${C.RENT_DYNO.h} hours.`}</p>` :
       `<div class="stats"><div class="stat"><small>Peak power</small><b>${p.kw.toFixed(1)}</b> <span>kW (${Math.round(p.kw * 1.341)} hp) @ ${p.kwRpm.toLocaleString()}</span></div><div class="stat"><small>Peak torque</small><b>${Math.round(p.tq)}</b> <span>Nm @ ${p.tqRpm.toLocaleString()}</span></div><div class="stat"><small>Durability estimate</small><b>${esc(C.fmtH(p.life))}</b> <span>hours of ${esc(C.USE[job.use].duty.label.split(':')[0].toLowerCase())}</span></div><div class="stat"><small>Pull</small><b>${p.fail ? 'Stopped' : 'Clean'}</b> <span>${p.fail ? esc(p.fail.part) + ' trouble at ' + p.fail.rpm.toLocaleString() + ' rpm' : 'to redline'}</span></div></div>`) + '</div>';
-  h += `<div class="ctl row-actions"><button data-giveup="${job.id}">Give up this job</button></div>`;
+  h += `<div class="control row-actions"><button data-giveup="${job.id}">Give up this job</button></div>`;
   return h;
 }
 function campInspectPane(job) {
@@ -3182,12 +2887,12 @@ function repairsHtml(job) {
 }
 function campTunePane(job) {
   const d = job.e.d, t = cui.tune || (cui.tune = { redline: d.redline, boost: d.boost });
-  const row = (f, title, lo, hi, st, fmtv, info) => `<div class="ctl"><div class="lab"><b>${title}</b><span class="val" data-tv="${f}">${fmtv(t[f])}</span></div><div class="sl"><button data-tdec="${f}" aria-label="Decrease">−</button><input type="range" data-tune="${f}" min="${lo}" max="${hi}" step="${st}" value="${t[f]}" aria-label="${title}"><button data-tinc="${f}" aria-label="Increase">+</button></div><p class="info">${info}</p></div>`;
+  const row = (f, title, lo, hi, st, fmtv, info) => `<div class="control"><div class="control-label"><b>${title}</b><span class="control-value" data-tv="${f}">${fmtv(t[f])}</span></div><div class="slider"><button data-tdec="${f}" aria-label="Decrease">−</button><input type="range" data-tune="${f}" min="${lo}" max="${hi}" step="${st}" value="${t[f]}" aria-label="${title}"><button data-tinc="${f}" aria-label="Increase">+</button></div><p class="info">${info}</p></div>`;
   let h = '<p class="info">Set the rev limit and boost, then apply the tune. Each tuning session takes 30 minutes.</p>';
   h += row('redline', 'Redline', 2500, 13000, 100, VALFMT.redline, INFO.redline);
   if (d.aspiration !== 'na') h += row('boost', 'Boost', 0.1, 2.5, 0.05, VALFMT.boost, INFO.boost);
   const changed = t.redline !== d.redline || (d.aspiration !== 'na' && Math.abs(t.boost - d.boost) > 1e-9);
-  h += `<div class="ctl row-actions"><button class="pri" id="tapply" ${changed ? '' : 'disabled'}>Apply tune · 30 min</button><button id="treset" ${changed ? '' : 'disabled'}>Undo</button></div>`;
+  h += `<div class="control row-actions"><button class="btn-primary" id="tapply" ${changed ? '' : 'disabled'}>Apply tune · 30 min</button><button id="treset" ${changed ? '' : 'disabled'}>Undo</button></div>`;
   return h;
 }
 function campMachinePane(job) {
@@ -3195,7 +2900,7 @@ function campMachinePane(job) {
   const e = job.e;
   return Object.entries(C.MACHINING).map(([op, m]) => {
     const n = op === 'overbore' ? e.mach.bore : Math.round(e.mach.cr * 2);
-    return `<div class="ctl"><div class="lab"><b>${esc(m.name)}</b><span class="val">done ${n} of ${m.max}</span></div><p class="info">${esc(m.desc)}</p><button data-mach="${op}" ${n >= m.max || (e.custom && !e.base) ? 'disabled' : ''}>Machine · ${C.fmtHours(m.h)} · ${fmt$(m.cost)}</button></div>`;
+    return `<div class="control"><div class="control-label"><b>${esc(m.name)}</b><span class="control-value">done ${n} of ${m.max}</span></div><p class="info">${esc(m.desc)}</p><button data-mach="${op}" ${n >= m.max || (e.custom && !e.base) ? 'disabled' : ''}>Machine · ${C.fmtHours(m.h)} · ${fmt$(m.cost)}</button></div>`;
   }).join('') + `<p class="info">Bore now ${e.d.bore.toFixed(1)} mm · compression ${e.d.cr.toFixed(1)} : 1.</p>`;
 }
 function campBindPane(p, job) {
@@ -3248,7 +2953,7 @@ function campFinishTest(t) {
   const job = campJob(); if (!job || t.kind !== 'dyno') return;
   C.recordPull(job, shop.a, t.fail); campPersist(); renderReqs(); renderPane();
   const p = job.e.pull;
-  if (t.fail) modal('The pull was stopped', `<p style="font-size:18px"><b>${esc(t.fail.part)} trouble at ${t.fail.rpm.toLocaleString()} rpm.</b></p><p>${esc(t.fail.why)}</p><p class="dim">The dyno operator cut the throttle in time, so nothing broke. The customer will not accept an engine that does this.</p>`, [{ label: 'OK', pri: true }]);
+  if (t.fail) modal('The pull was stopped', `<p class="modal-lead"><b>${esc(t.fail.part)} trouble at ${t.fail.rpm.toLocaleString()} rpm.</b></p><p>${esc(t.fail.why)}</p><p class="dim">The dyno operator cut the throttle in time, so nothing broke. The customer will not accept an engine that does this.</p>`, [{ label: 'OK', pri: true }]);
   else toast(`Dyno: ${p.kw.toFixed(1)} kW (${Math.round(p.kw * 1.341)} hp) @ ${p.kwRpm.toLocaleString()} rpm · ${Math.round(p.tq)} Nm · durability about ${C.fmtH(p.life)} h`, 5200);
 }
 function campDrive() {
@@ -3263,10 +2968,10 @@ function campHand() {
     [{ label: 'Not yet' }, { label: 'Hand it back', pri: true, act: () => {
       const a = shop.a, r = C.handBack(camp, job.id, a, C.complete(job.e) ? dynoFailure(a) : null);
       campPersist(); renderCampTop();
-      if (!r.ok) { chime(false); setTimeout(() => modal('They brought it back', `<p>${esc(firstName(job.from))} is not happy:</p><ul class="mlist">${r.problems.map(x => `<li class="no">${esc(x)}</li>`).join('')}</ul><p class="dim">Reputation ${C.REP_REJECTED}. That cost you an hour.</p>`, [{ label: 'Back to work', pri: true }]), 0); return; }
+      if (!r.ok) { chime(false); setTimeout(() => modal('They brought it back', `<p>${esc(firstName(job.from))} is not happy:</p><ul class="check-list">${r.problems.map(x => `<li class="is-fail">${esc(x)}</li>`).join('')}</ul><p class="dim">Reputation ${C.REP_REJECTED}. That cost you an hour.</p>`, [{ label: 'Back to work', pri: true }]), 0); return; }
       const s = r.res; chime(true); campLeaveShop();
-      setTimeout(() => modal('Job done', `<div class="big">${[0, 1, 2, 3, 4].map(i => `<span class="${i < s.stars ? 'on' : ''}">★</span>`).join('')}</div>
-        <ul class="mlist"><li class="${s.late ? 'no' : 'ok'}">${s.late ? `${s.late} day${s.late > 1 ? 's' : ''} late: paid ${Math.round(s.pay / job.budget * 100)}%` : 'On time'}</li>${job.bonus ? `<li class="${s.bonus ? 'ok' : 'no'}">${esc(C.bonusLabel(job.bonus))}</li>` : ''}${job.kind !== 'repair' ? `<li class="${s.over ? 'no' : 'ok'}">Parts ${fmt$(s.spent)} of the ${fmt$(job.budget)} budget</li>` : ''}</ul>
+      setTimeout(() => modal('Job done', `<div class="result-stars">${[0, 1, 2, 3, 4].map(i => `<span class="${i < s.stars ? 'is-on' : ''}">★</span>`).join('')}</div>
+        <ul class="check-list"><li class="${s.late ? 'is-fail' : 'is-pass'}">${s.late ? `${s.late} day${s.late > 1 ? 's' : ''} late: paid ${Math.round(s.pay / job.budget * 100)}%` : 'On time'}</li>${job.bonus ? `<li class="${s.bonus ? 'is-pass' : 'is-fail'}">${esc(C.bonusLabel(job.bonus))}</li>` : ''}${job.kind !== 'repair' ? `<li class="${s.over ? 'is-fail' : 'is-pass'}">Parts ${fmt$(s.spent)} of the ${fmt$(job.budget)} budget</li>` : ''}</ul>
         <div class="money">+${fmt$(s.paid)}</div><p class="dim center">${s.deposit ? `Plus the ${fmt$(s.deposit)} deposit: ${fmt$(s.pay)} in total. ` : ''}Parts you put in: ${fmt$(s.spent)} · reputation ${s.rep >= 0 ? '+' : ''}${s.rep}</p>`,
         [{ label: 'Back to the shop', pri: true }]), 0);
     } }]);
